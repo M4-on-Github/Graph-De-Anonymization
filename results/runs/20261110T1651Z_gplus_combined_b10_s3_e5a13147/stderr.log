@@ -1,0 +1,5 @@
+phase 1: cached embeddings (read only)
+  reusing Z1.npz (107,069 nodes, 600 epochs)
+  reusing Z2.npz (107,002 nodes, 600 epochs)
+  z1 6ac81b7e  z2 3755cd4b
+  hash rule: abort  (1 align-seed records, seeds [0], flags ['align_seeds_incomplete'])
