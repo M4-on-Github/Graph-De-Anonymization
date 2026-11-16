@@ -1,0 +1,320 @@
+{
+  "kind": "adv_gd_w_control",
+  "pair": "gplus_combined_b10_s3",
+  "status": "exploratory",
+  "note": "G1 gplus pilot: E3 arm B (Procrustes on composite anchors, Adv-GD refinement) on the cached pilot embeddings; one align seed exists, hash rule not applied | E3 W-control task 0: arm B (composite_centrality_anchors), nominal beta=0.1, pair seed 3, gae seed 0",
+  "supersedes": null,
+  "started_utc": "2026-11-10T16:56:29+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/adv_gd/w_control.py",
+    "--task-id",
+    "0",
+    "--arms",
+    "B",
+    "--betas",
+    "0.1",
+    "--pair-seeds",
+    "3",
+    "--pair-root",
+    "runs/pilot_gplus",
+    "--dataset",
+    "gplus",
+    "--status",
+    "exploratory",
+    "--allow-incomplete-records",
+    "--note",
+    "G1 gplus pilot: E3 arm B (Procrustes on composite anchors, Adv-GD refinement) on the cached pilot embeddings; one align seed exists, hash rule not applied"
+  ],
+  "git": {
+    "head": "42589b017354",
+    "head_full": "42589b0173540ee9fee77ad15f8a8f6a50ed4ccc",
+    "branch": "moe-dev",
+    "dirty": true,
+    "dirty_paths": [
+      "results/runs/20261110T1651Z_gplus_combined_b10_s3_e5a13147/",
+      "results/runs/index.jsonl"
+    ],
+    "untracked_inlined": [],
+    "untracked_hashed": [
+      {
+        "path": "results/runs/20261110T1651Z_gplus_combined_b10_s3_e5a13147",
+        "tree": true,
+        "files": 3,
+        "bytes": 7810,
+        "listing_sha256": "9c0c3f0f603cf209ebbd3c98c06dc6a56b5b93ed316e0bdeec2a6e0812ab3fd5"
+      }
+    ],
+    "diff_sha256": "366154c638e585d0ca33842e8f2a490a415f9078091461e3a878ec303027b7fd",
+    "diff_bytes": 1978
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-0-23",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": true,
+      "device": "NVIDIA RTX 6000 Ada Generation",
+      "capability": "8.9",
+      "version": "13.0"
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/G1.edgelist",
+      "bytes": 131289772,
+      "sha256": "0e37e7b71815cf8506c6472d674f9f487649643ec7dc54b39ba921d248d7ba5c"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/G2.edgelist",
+      "bytes": 131419391,
+      "sha256": "29d66366fc6ce079c90a9428d2eaafa361c370a23cb95addfdc4d6a07dbf6920"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/mapping.txt",
+      "bytes": 1270016,
+      "sha256": "3ad4c309309f8422660e47f89da132139ecae6ef421deca5ee966aaae04ac4fd"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/stats.json",
+      "bytes": 670,
+      "sha256": "65c61cf91965f73e0200fae619c387fce7e03492e674708b14c9d97eb58809a7"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/Z1.npz",
+      "bytes": 119961446,
+      "sha256": "fa98beb19cbd569cc83d9ba73196fe594f3e380a0753805136596fa93a043b82"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/Z2.npz",
+      "bytes": 119916743,
+      "sha256": "2265f9f4bde915ace318a6cefe34f3aa8305b52de7a8553645cd811d70bc4131"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/out_mapping_adv_gd_w_control_20261110T1656Z_gplus_combined_b10_s3_3c3ece55.txt",
+      "bytes": 1063828,
+      "sha256": "4a9d22bae2692b661bcc38e66156a26ac3420406653f6818fbbff79396aacc07"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s3/seed_anchors_adv_gd_w_control_20261110T1656Z_gplus_combined_b10_s3_3c3ece55.txt",
+      "bytes": 51733,
+      "sha256": "5b12b30c82736de13248b9e298c957a0a31dd54868c1c535f3420ddedb3bcb6b"
+    }
+  ],
+  "metrics": {
+    "z1_sha256": "6ac81b7eb9d47008dfd1dcf3c3cdba295afc009ec005576f04570ddef3d5520d",
+    "z2_sha256": "3755cd4b32144be80a60471b5aa6b2dae5ba4acf855304a89e7ca31c52020b64",
+    "auc_g1": 0.9902536625,
+    "auc_g2": 0.989945035,
+    "seed_anchors_found": 4339,
+    "seed_anchors_correct": 4201,
+    "seed_anchor_precision": 0.9681954367365753,
+    "anchors_found": 3576,
+    "anchors_correct": 3353,
+    "anchor_precision": 0.9376398210290827,
+    "mapped": 89216,
+    "correct": 87842,
+    "chi": 0.8247145861499173,
+    "gamma": 0.984599175035868,
+    "ignited": true
+  },
+  "seed": 0,
+  "arm": "B",
+  "w0_source": "composite_centrality_anchors",
+  "w0_uses_ground_truth": false,
+  "deterministic": true,
+  "gae_seed": 0,
+  "beta": 0.1,
+  "beta_nominal": 0.1,
+  "beta_mode": "nominal",
+  "pair_seed": 3,
+  "dataset": "gplus",
+  "phases": "123",
+  "params": {
+    "dim": 300,
+    "n_adv": 20000,
+    "n_anch": 5000,
+    "m": 50000
+  },
+  "config": {
+    "csls_k": 10,
+    "disc_hidden": 2048,
+    "disc_layers": 2,
+    "disc_dropout": 0.1,
+    "disc_input_dropout": 0.1,
+    "disc_leaky": 0.2,
+    "label_smooth": 0.2,
+    "adv_epochs": 5,
+    "adv_steps": 2000,
+    "refine_rounds": 5,
+    "ortho_beta": 0.01,
+    "normalize": "none",
+    "n_restarts": 1,
+    "skip_adversarial": true
+  },
+  "gae_epochs": 600,
+  "theta": 0.5,
+  "eccen_support": "all",
+  "matchable_nodes": 106512,
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 11014849,
+    "edges_u": 11014494,
+    "shared_edges": 9914003,
+    "retention_a": 0.9000320714871406,
+    "retention_u": 0.9000030641548223,
+    "retention_predicted": 0.9,
+    "overlap_ratio": 0.8100810693655197,
+    "overlap_predicted": 0.81,
+    "overlap_sigma": 0.00011213960670035253,
+    "jaccard": 0.8183016737458462,
+    "jaccard_predicted": 0.8181818181818181,
+    "beta": 0.1,
+    "beta_nominal": 0.1,
+    "beta_mode": "nominal",
+    "seed": 3,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 107069,
+    "nodes_u": 107002,
+    "isolated_dropped_a": 545,
+    "isolated_dropped_u": 612,
+    "matchable_nodes": 106512
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/pilot_gplus/gplus_combined_b10_s3",
+  "composite_csls_k": 10,
+  "run_id": "20261110T1656Z_gplus_combined_b10_s3_3c3ece55",
+  "config_sha256": "3c3ece55",
+  "hash_check": {
+    "rule": "Log 3 E3 hash rule",
+    "disk": {
+      "z1": "6ac81b7eb9d47008dfd1dcf3c3cdba295afc009ec005576f04570ddef3d5520d",
+      "z2": "3755cd4b32144be80a60471b5aa6b2dae5ba4acf855304a89e7ca31c52020b64"
+    },
+    "recorded": {
+      "z1": "6ac81b7eb9d47008dfd1dcf3c3cdba295afc009ec005576f04570ddef3d5520d",
+      "z2": "3755cd4b32144be80a60471b5aa6b2dae5ba4acf855304a89e7ca31c52020b64"
+    },
+    "used": {
+      "z1": "6ac81b7eb9d47008dfd1dcf3c3cdba295afc009ec005576f04570ddef3d5520d",
+      "z2": "3755cd4b32144be80a60471b5aa6b2dae5ba4acf855304a89e7ca31c52020b64"
+    },
+    "n_align_records": 1,
+    "align_seeds_found": [
+      0
+    ],
+    "distinct_align_hash_pairs": [
+      {
+        "z1": "6ac81b7eb9d47008dfd1dcf3c3cdba295afc009ec005576f04570ddef3d5520d",
+        "z2": "3755cd4b32144be80a60471b5aa6b2dae5ba4acf855304a89e7ca31c52020b64",
+        "align_seeds": [
+          0
+        ],
+        "run_ids": [
+          "20261109T0059Z_gplus_combined_b10_s3_18bd87b4"
+        ]
+      }
+    ],
+    "n_no_adversary_records": 1,
+    "arm_a_run_ids": [
+      "20261109T0059Z_gplus_combined_b10_s3_18bd87b4"
+    ],
+    "arm_d_run_ids": [
+      "20261109T0059Z_gplus_combined_b10_s3_4266f05d"
+    ],
+    "records_of_other_pair_content": 0,
+    "expect": {
+      "z1": null,
+      "z2": null
+    },
+    "flags": [
+      "align_seeds_incomplete"
+    ],
+    "verdict": "pass_flagged",
+    "records_dir": "/home/mmyatmau/Graph-De-Anonymization/results/runs",
+    "record_files_scanned": 1116
+  },
+  "refine_history": [
+    {
+      "round": 0,
+      "anchors": 3637,
+      "mean_cosine": 0.9794871211051941
+    },
+    {
+      "round": 1,
+      "anchors": 3581,
+      "mean_cosine": 0.9797818660736084
+    },
+    {
+      "round": 2,
+      "anchors": 3569,
+      "mean_cosine": 0.9797888398170471
+    },
+    {
+      "round": 3,
+      "anchors": 3576,
+      "mean_cosine": 0.979788601398468
+    },
+    {
+      "round": 4,
+      "anchors": 3580,
+      "mean_cosine": 0.9798066020011902
+    },
+    {
+      "round": 5,
+      "anchors": 3576,
+      "mean_cosine": 0.9798052310943604
+    }
+  ],
+  "refine_scored": [
+    {
+      "round": 0,
+      "anchors": 3637,
+      "correct": 3398,
+      "precision": 0.9342864998625241
+    },
+    {
+      "round": 1,
+      "anchors": 3581,
+      "correct": 3353,
+      "precision": 0.9363306339011449
+    },
+    {
+      "round": 2,
+      "anchors": 3569,
+      "correct": 3346,
+      "precision": 0.9375175119080975
+    },
+    {
+      "round": 3,
+      "anchors": 3576,
+      "correct": 3356,
+      "precision": 0.9384787472035794
+    },
+    {
+      "round": 4,
+      "anchors": 3580,
+      "correct": 3360,
+      "precision": 0.9385474860335196
+    },
+    {
+      "round": 5,
+      "anchors": 3576,
+      "correct": 3353,
+      "precision": 0.9376398210290827
+    }
+  ],
+  "status_exit": "ok",
+  "seconds": 32784.3,
+  "finished_utc": "2026-11-11T02:02:53+00:00"
+}
