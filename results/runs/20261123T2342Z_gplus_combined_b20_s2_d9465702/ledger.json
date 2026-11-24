@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T2342Z_gplus_combined_b20_s2_d9465702",
+  "started_utc": "2026-11-23T23:42:47+00:00",
+  "kind": "adv_gd_w_control",
+  "pair": "gplus_combined_b20_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.2,
+  "n_restarts": null,
+  "anchor_precision": 0.9450124343741365,
+  "chi": 0.780435877695722,
+  "gamma": 0.9637445569887677,
+  "seconds": 18337.3,
+  "git": "8cc1479cd377+dirty",
+  "note": "G3 gplus: pipeline B (Procrustes on composite anchors, Adv-GD refinement); one align seed exists, hash rule not applied | E3 W-control task 2: arm B (composite_centrality_anchors), nominal beta=0.2, pair seed 2, gae seed 0"
+}

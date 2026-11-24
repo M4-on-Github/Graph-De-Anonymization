@@ -1,0 +1,17 @@
+{
+  "run_id": "20261124T0306Z_gplus_combined_b50_s1_becd0c78",
+  "started_utc": "2026-11-24T03:06:19+00:00",
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b50_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": 4,
+  "anchor_precision": 0.5308324768756424,
+  "chi": 0.5314806514268638,
+  "gamma": 0.80492992804236,
+  "seconds": 26905.5,
+  "git": "8cc1479cd377+dirty",
+  "note": "G3 gplus: pipeline A, full Adv-GD; rerun of 61143 tasks 10 and 11, which lost CUDA on pleiades-1-10 and trained the GAE on CPU"
+}

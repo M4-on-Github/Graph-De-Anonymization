@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T0334Z_gplus_combined_b10_s1_a1772481",
+  "started_utc": "2026-11-23T03:34:19+00:00",
+  "kind": "adv_gd_w_control",
+  "pair": "gplus_combined_b10_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.9752346193952033,
+  "chi": 0.8277442316902532,
+  "gamma": 0.9873202204399839,
+  "seconds": 23490.3,
+  "git": "747a248e2fd9+dirty",
+  "note": "G3 gplus: pipeline B at beta 0.1 on the G2 embeddings; one align seed exists, hash rule not applied | E3 W-control task 1: arm B (composite_centrality_anchors), nominal beta=0.1, pair seed 1, gae seed 0"
+}
