@@ -78,6 +78,14 @@ from provenance import ARCHIVE, RunRecord, capture_stderr, sha256_file  # noqa: 
 from sweep import PARENTS, divergence_beta, pair_name  # noqa: E402
 
 KIND = "adv_gd_w_control"
+# G5 (overleaf_writeups/exp_G5.tex, K13): every ablation record, row B0
+# included, has this kind, so the queries that select KIND never see one.
+KIND_ABLATION = "adv_gd_w_control_ablation"
+# A G5 seed file FILE comes with FILE + SEED_META_SUFFIX, which says whether the
+# ground truth was used to build it (scripts/g5_seed_files.py writes both).
+SEED_META_SUFFIX = ".meta.json"
+CANDIDATE_SOURCES = ("embeddings", "composite")
+ANCHOR_SOURCES = ("refined", "seeds")
 ARMS = {"B": "composite_centrality_anchors", "C": "ground_truth_pool_pairs"}
 IGNITION_CHI = 0.10                     # Log 3, Shared: a run ignites if chi >= 0.10
 ALIGN_SEEDS = (0, 1, 2, 3)
@@ -107,6 +115,15 @@ class RecordsIncomplete(ControlError):
 
 class PairMismatch(ControlError):
     exit_code = 6
+
+
+class DeviceUnavailable(ControlError):
+    """G5: CUDA was asked for and torch cannot see it (raised before any record)."""
+    exit_code = 7
+
+
+class SeedFileError(ControlError):
+    exit_code = 8
 
 
 # --------------------------------------------------------------------------------------
@@ -295,6 +312,48 @@ def oracle_seed_pairs(Ga, Gu, nodes_a: list, nodes_u: list, truth: dict,
     return [(a, truth[a]) for a in pool_a if truth.get(a) in pool_u]
 
 
+def read_seed_file(path: Path) -> tuple:
+    """G5 (K10): (seed pairs, meta) from a file of "<a> <u>" lines and its
+    FILE + SEED_META_SUFFIX sidecar. The sidecar must say, as a bool
+    `uses_ground_truth`, whether the ground truth was used to build the seeds:
+    a seed file that does not say so is refused, so that a ground-truth
+    control can never be recorded as a seed-free run."""
+    path = Path(path)
+    meta_path = Path(str(path) + SEED_META_SUFFIX)
+    if not path.exists() or not meta_path.exists():
+        raise SeedFileError(f"seed file {path} or its {meta_path.name} is missing "
+                            f"(scripts/g5_seed_files.py writes both)")
+    seeds = []
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        parts = line.split()
+        if not parts:
+            continue
+        if len(parts) != 2:
+            raise SeedFileError(f"{path}:{n}: expected '<a> <u>', got {line!r}")
+        seeds.append((parts[0], parts[1]))
+    meta = json.loads(meta_path.read_text())
+    if not isinstance(meta.get("uses_ground_truth"), bool):
+        raise SeedFileError(f"{meta_path} has no boolean 'uses_ground_truth'")
+    return seeds, meta
+
+
+def composite_candidates(Ga, Gu, pair: Path, n_anch: int, m: int, csls_k: int,
+                         verbose: bool = True) -> dict:
+    """G5 row B7 (K12): the candidate sets of pipeline C, from
+    composite_centrality.match on the pair's cached fingerprints, exactly as
+    composite_centrality.run builds them."""
+    sys.path.insert(0, str(REPO_ROOT / "src" / "baselines"))
+    import composite_centrality
+    nodes_a, nodes_u = sorted(Ga.nodes()), sorted(Gu.nodes())
+    Fa = composite_centrality.fingerprint_cached(Ga, nodes_a, pair / "G1.edgelist",
+                                                 verbose=verbose, label="G1")
+    Fu = composite_centrality.fingerprint_cached(Gu, nodes_u, pair / "G2.edgelist",
+                                                 verbose=verbose, label="G2")
+    return composite_centrality.match(Fa, nodes_a, Fu, nodes_u, Ga, Gu,
+                                      n_anch=n_anch, m=m, csls_k=csls_k,
+                                      verbose=verbose)["candidates"]
+
+
 # --------------------------------------------------------------------------------------
 # One run
 # --------------------------------------------------------------------------------------
@@ -306,7 +365,11 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
         records_dir: Path = ARCHIVE, out_dir: Path | None = None,
         reference_root: Path | None = None, expect: tuple = (None, None),
         allow_incomplete: bool = False, device: str | None = None,
-        verbose: bool = True) -> dict:
+        verbose: bool = True, phases: str = "123",
+        refine_rounds: int | None = None, seed_file: Path | None = None,
+        candidates_from: str | None = None, anchors_from: str | None = None,
+        ablation_row: str | None = None, loaded: tuple | None = None,
+        embeddings: tuple | None = None) -> dict:
     """Run arm `arm` on one pair and score it; write one record.
 
     `archive` is where the record goes and `records_dir` where the pair's arm-A
@@ -314,14 +377,66 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
     output mapping and the seed list (default: the pair directory).
     `reference_root`, for the GAE-replication roots, names the root that holds
     the original of this pair: its G1/G2/mapping must hash the same.
+
+    G5 (exp_G5, K8-K13), all off by default and arm B only: `phases="12"`
+    stops before propagation, `refine_rounds` overrides DEFAULTS'
+    (5), `seed_file` replaces the composite seeds by the file's (with its
+    ground-truth flag), `candidates_from="composite"` hands propagation the
+    candidate sets of pipeline C, `anchors_from="seeds"` hands it the seeds in
+    place of the refined anchors. Each needs `ablation_row` (e.g. "B3"); with
+    it the record has kind KIND_ABLATION, the fields `ablation_row` and
+    `ablation` (the row's full parameter set), the final anchor list as an
+    output, and the result file is `<KIND_ABLATION>_result_<row>.json`.
+    With `ablation_row` and device="cuda", a torch without CUDA raises
+    DeviceUnavailable before the record is built. `loaded` (load_pair's tuple)
+    and `embeddings` (load_cached_embeddings' tuple) let a caller load a pair
+    once for many rows.
     """
     params = DATASETS[dataset]
-    Ga, Gu, truth, stats = load_pair(pair)
+    Ga, Gu, truth, stats = load_pair(pair) if loaded is None else loaded
     cfg = {**DEFAULTS, "skip_adversarial": True, "n_restarts": 1}
+
+    seed_pairs = seed_meta = abl = None
+    if ablation_row is not None:
+        if arm != "B":
+            raise ValueError("the G5 ablation rows are rows of arm B")
+        if phases not in ("12", "123"):
+            raise ValueError(f"phases must be 12 or 123, got {phases!r}")
+        if candidates_from not in (None,) + CANDIDATE_SOURCES:
+            raise ValueError(f"candidates_from {candidates_from!r}")
+        if anchors_from not in (None,) + ANCHOR_SOURCES:
+            raise ValueError(f"anchors_from {anchors_from!r}")
+        if refine_rounds is not None:
+            if int(refine_rounds) < 0:
+                raise ValueError(f"refine_rounds {refine_rounds} < 0")
+            cfg["refine_rounds"] = int(refine_rounds)
+        if device == "cuda":
+            import torch
+            if not torch.cuda.is_available():
+                raise DeviceUnavailable("--device cuda, but torch.cuda.is_available() "
+                                        "is False on this node; no record written")
+        if seed_file is not None:
+            seed_file = Path(seed_file)
+            seed_pairs, seed_meta = read_seed_file(seed_file)
+        abl = {"arm": arm, "phases": phases, "refine_rounds": cfg["refine_rounds"],
+               "seed_file": str(seed_file) if seed_file is not None else None,
+               "seed_file_sha256": (sha256_file(seed_file)
+                                    if seed_file is not None else None),
+               "w0_uses_ground_truth": (seed_meta["uses_ground_truth"]
+                                        if seed_meta else arm == "C"),
+               "candidates_from": candidates_from or "embeddings",
+               "anchors_from": anchors_from or "refined",
+               "csls_k": cfg["csls_k"], "n_anch": params["n_anch"], "m": params["m"],
+               "theta": theta, "eccen_support": eccen_support}
+    elif (phases != "123" or refine_rounds is not None or seed_file is not None
+          or candidates_from is not None or anchors_from is not None):
+        raise ValueError("the G5 ablation options (phases, refine_rounds, seed_file, "
+                         "candidates_from, anchors_from) need ablation_row")
+    kind = KIND if abl is None else KIND_ABLATION
 
     rec = None
     if record:
-        rec = RunRecord(KIND, pair.name, status, note, archive=Path(archive))
+        rec = RunRecord(kind, pair.name, status, note, archive=Path(archive))
         rec.set(seed=0, arm=arm, w0_source=ARMS[arm],
                 w0_uses_ground_truth=(arm == "C"), deterministic=True,
                 gae_seed=gae_seed, beta=stats["beta"],
@@ -335,9 +450,22 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
             rec.set(composite_csls_k=cfg["csls_k"])
         if any(expect):
             rec.set(expect_z1=expect[0], expect_z2=expect[1])
+        if abl is not None:
+            rec.set(ablation_row=ablation_row, ablation=abl, phases=phases,
+                    refine_rounds=cfg["refine_rounds"],
+                    candidates_from=abl["candidates_from"],
+                    anchors_from=abl["anchors_from"], device_requested=device)
+            if seed_file is not None:
+                rec.set(w0_source="seed_file",
+                        w0_uses_ground_truth=seed_meta["uses_ground_truth"],
+                        seed_file=str(seed_file),
+                        seed_file_sha256=abl["seed_file_sha256"],
+                        seed_file_meta=seed_meta)
         rec.add_inputs(pair / "G1.edgelist", pair / "G2.edgelist",
                        pair / "mapping.txt", pair / "stats.json",
                        pair / "Z1.npz", pair / "Z2.npz")
+        if seed_file is not None:
+            rec.add_inputs(seed_file, Path(str(seed_file) + SEED_META_SUFFIX))
         rec.seal_id()
 
     print(f"pair {pair.name}  beta={stats['beta']}  arm {arm} ({ARMS[arm]})  "
@@ -352,7 +480,11 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
                            gae_seed, gae_epochs, theta, eccen_support, cfg,
                            Path(records_dir), out_dir, reference_root, expect,
                            allow_incomplete, device, verbose,
-                           rec.run_id if rec else "unrecorded", t0)
+                           rec.run_id if rec else "unrecorded", t0,
+                           kind=kind, phases=phases, seed_pairs=seed_pairs,
+                           candidates_from=candidates_from,
+                           anchors_from=anchors_from, ablation_row=ablation_row,
+                           embeddings=embeddings)
             exit_status, error = "ok", None
         except BaseException as exc:      # a killed run is recorded, as in adv_gd.run
             import traceback
@@ -364,6 +496,8 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
                 for key in ("mapping_path", "seed_path"):
                     if key in out:
                         rec.add_outputs(Path(out.pop(key)))
+                if "anchors_path" in out:
+                    rec.add_outputs(Path(out.pop("anchors_path")))
                 rec.set(refine_history=out.get("refine_history"),
                         refine_scored=out.get("refine_scored"),
                         config=out.get("config", cfg))
@@ -373,23 +507,40 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
                     "seed_anchor_precision", "anchors_found", "anchors_correct",
                     "anchor_precision", "mapped", "correct", "chi", "gamma",
                     "ignited")})
+                if abl is not None:
+                    rec.metric(**{k: out.get(k) for k in (
+                        "propagated_anchors_found", "propagated_anchors_correct",
+                        "candidate_keys", "candidate_keys_matchable",
+                        "candidate_hits", "candidate_recall",
+                        "candidate_recall_all", "candidates_sha256")})
                 rec.finish(exit_status, error, console.getvalue(), verbose)
                 out["run_id"] = rec.run_id
 
     result_dir = Path(out_dir) if out_dir else pair
-    (result_dir / f"{KIND}_result_arm{arm}.json").write_text(
-        json.dumps(out, indent=2))
+    if abl is None:
+        (result_dir / f"{KIND}_result_arm{arm}.json").write_text(
+            json.dumps(out, indent=2))
+    else:
+        (result_dir / f"{KIND_ABLATION}_result_{ablation_row}.json").write_text(
+            json.dumps(out, indent=2))
     return out
 
 
 def _execute(rec, pair, dataset, params, Ga, Gu, truth, stats, arm, gae_seed,
              gae_epochs, theta, eccen_support, cfg, records_dir, out_dir,
              reference_root, expect, allow_incomplete, device, verbose, run_id,
-             t0) -> dict:
-    """Embeddings, hash rule, seed set, align_from_seeds, propagate, score."""
+             t0, kind=KIND, phases="123", seed_pairs=None, candidates_from=None,
+             anchors_from=None, ablation_row=None, embeddings=None) -> dict:
+    """Embeddings, hash rule, seed set, align_from_seeds, propagate, score.
+
+    The keyword arguments after `t0` are G5's (see `run`); their defaults are
+    the code path as it was."""
     print("phase 1: cached embeddings (read only)", file=sys.stderr)
-    Za, nodes_a, Zu, nodes_u = load_cached_embeddings(
-        pair, Ga, Gu, params["dim"], gae_seed, gae_epochs, verbose)
+    if embeddings is None:
+        Za, nodes_a, Zu, nodes_u = load_cached_embeddings(
+            pair, Ga, Gu, params["dim"], gae_seed, gae_epochs, verbose)
+    else:
+        Za, nodes_a, Zu, nodes_u = embeddings
     z1, z2 = z_sha256(Za), z_sha256(Zu)
     print(f"  z1 {z1[:8]}  z2 {z2[:8]}", file=sys.stderr)
     if rec:
@@ -428,7 +579,11 @@ def _execute(rec, pair, dataset, params, Ga, Gu, truth, stats, arm, gae_seed,
     print(f"  reconstruction AUC  G1 {auc_a:.4f}  G2 {auc_u:.4f}", file=sys.stderr)
 
     print(f"W_0 source: {ARMS[arm]}", file=sys.stderr)
-    if arm == "B":
+    if seed_pairs is not None:
+        print(f"  G5 row {ablation_row}: seeds read from the seed file",
+              file=sys.stderr)
+        seeds = list(seed_pairs)
+    elif arm == "B":
         seeds = composite_seed_pairs(Ga, Gu, params["n_anch"], cfg["csls_k"],
                                      verbose, pair=pair)
     else:
@@ -453,16 +608,33 @@ def _execute(rec, pair, dataset, params, Ga, Gu, truth, stats, arm, gae_seed,
                            verbose=verbose, on_round=on_round)
     score = evaluate_anchors(res["anchors"], truth)
 
-    print("phase 3: propagation", file=sys.stderr)
-    mapping = propagate(Ga, Gu, res["anchors"], res["candidates"], theta=theta,
-                        support=eccen_support, verbose=verbose)
-    final = evaluate(mapping, truth, stats.get("matchable_nodes"))
+    anchors_used, candidates_used = res["anchors"], res["candidates"]
+    if anchors_from == "seeds":                  # G5 row B8
+        print(f"  G5 row {ablation_row}: propagation starts from the seeds",
+              file=sys.stderr)
+        anchors_used = seeds
+    if candidates_from == "composite":           # G5 row B7
+        print(f"  G5 row {ablation_row}: candidate sets of composite_centrality",
+              file=sys.stderr)
+        candidates_used = composite_candidates(Ga, Gu, pair, params["n_anch"],
+                                               params["m"], cfg["csls_k"], verbose)
+
+    if "3" in phases:
+        print("phase 3: propagation", file=sys.stderr)
+        mapping = propagate(Ga, Gu, anchors_used, candidates_used, theta=theta,
+                            support=eccen_support, verbose=verbose)
+        final = evaluate(mapping, truth, stats.get("matchable_nodes"))
+    else:                                        # G5 stage 1 (--phases 12)
+        print("phase 3: not run (--phases 12)", file=sys.stderr)
+        mapping = None
+        final = {"mapped": None, "correct": None, "chi": None, "gamma": None}
 
     result_dir = Path(out_dir) if out_dir else pair
     result_dir.mkdir(parents=True, exist_ok=True)
-    mpath = result_dir / f"out_mapping_{KIND}_{run_id}.txt"
-    mpath.write_text("".join(f"{u} {v}\n" for u, v in mapping.items()))
-    spath = result_dir / f"seed_anchors_{KIND}_{run_id}.txt"
+    mpath = result_dir / f"out_mapping_{kind}_{run_id}.txt"
+    if mapping is not None:
+        mpath.write_text("".join(f"{u} {v}\n" for u, v in mapping.items()))
+    spath = result_dir / f"seed_anchors_{kind}_{run_id}.txt"
     spath.write_text("".join(f"{a} {u}\n" for a, u in seeds))
 
     out = {
@@ -479,20 +651,42 @@ def _execute(rec, pair, dataset, params, Ga, Gu, truth, stats, arm, gae_seed,
         "anchor_precision": score["precision"],
         "mapped": final["mapped"], "correct": final["correct"],
         "chi": final["chi"], "gamma": final["gamma"],
-        "ignited": bool(final["chi"] >= IGNITION_CHI),
+        "ignited": (bool(final["chi"] >= IGNITION_CHI)
+                    if final["chi"] is not None else None),
         "theta": theta, "eccen_support": eccen_support,
         "refine_history": res["history"], "refine_scored": scored,
         "config": res["config"], "seconds": round(time.time() - t0, 1),
         "mapping_path": str(mpath), "seed_path": str(spath),
     }
+    if mapping is None:
+        del out["mapping_path"]
+    if ablation_row is not None:
+        sys.path.insert(0, str(REPO_ROOT / "src" / "baselines"))
+        import composite_centrality
+        apath = result_dir / f"anchors_{kind}_{run_id}.txt"
+        apath.write_text("".join(f"{a} {u}\n" for a, u in res["anchors"]))
+        used = evaluate_anchors(anchors_used, truth)
+        out.update({
+            "ablation_row": ablation_row, "phases": phases,
+            "refine_rounds": cfg["refine_rounds"],
+            "anchors_from": anchors_from or "refined",
+            "candidates_from": candidates_from or "embeddings",
+            "propagated_anchors_found": used["found"] if mapping is not None else None,
+            "propagated_anchors_correct": (used["correct"]
+                                           if mapping is not None else None),
+            **composite_centrality.candidate_recall(candidates_used, truth, Gu),
+            "candidates_sha256": composite_centrality.candidates_sha256(candidates_used),
+            "anchors_path": str(apath),
+        })
     print("", file=sys.stderr)
     print(f"  seed pairs       {seed_score['correct']}/{seed_score['found']}  "
           f"precision {seed_score['precision']:.4f}", file=sys.stderr)
     print(f"  anchors (final)  {score['correct']}/{score['found']}  "
           f"precision {score['precision']:.4f}", file=sys.stderr)
-    print(f"  de-anonymized    {final['correct']:,}/{final['mapped']:,} mapped  "
-          f"chi {final['chi']:.4f}  gamma {final['gamma']:.4f}  "
-          f"ignited {out['ignited']}", file=sys.stderr)
+    if final["chi"] is not None:
+        print(f"  de-anonymized    {final['correct']:,}/{final['mapped']:,} mapped  "
+              f"chi {final['chi']:.4f}  gamma {final['gamma']:.4f}  "
+              f"ignited {out['ignited']}", file=sys.stderr)
     print(f"  {time.time() - t0:.0f}s total", file=sys.stderr)
     return out
 
@@ -562,7 +756,7 @@ def _run_one(pair: Path, dataset: str, arm: str, gae_seed: int,
                   reference_root=args.reference_root,
                   expect=(args.expect_z1, args.expect_z2),
                   allow_incomplete=args.allow_incomplete_records,
-                  device=args.device)
+                  device=args.device, **ablation_kwargs(args, pair))
     except ControlError as exc:
         print(f"ABORT ({type(exc).__name__}): {exc}", file=sys.stderr)
         return exc.exit_code
@@ -570,6 +764,19 @@ def _run_one(pair: Path, dataset: str, arm: str, gae_seed: int,
           f"anchors={out.get('anchors_correct')}/{out.get('anchors_found')}  "
           f"seeds={out.get('seed_anchors_correct')}/{out.get('seed_anchors_found')}")
     return 0
+
+
+def ablation_kwargs(args, pair: Path) -> dict:
+    """run() keyword arguments from the G5 flags; with none given, run()'s own
+    defaults. A --seed-file holding "{pair}" is filled in with the pair
+    directory, so one flag serves every cell of a plan."""
+    seed_file = args.seed_file
+    if seed_file is not None and "{pair}" in seed_file:
+        seed_file = seed_file.replace("{pair}", str(pair))
+    return dict(phases=args.phases, refine_rounds=args.refine_rounds,
+                seed_file=Path(seed_file) if seed_file is not None else None,
+                candidates_from=args.candidates_from,
+                anchors_from=args.anchors_from, ablation_row=args.ablation_row)
 
 
 def check_hash_pairs(paths: list, args) -> int:
@@ -679,6 +886,24 @@ def make_parser() -> argparse.ArgumentParser:
                         "exist; the check is then flagged, not made.")
     r.add_argument("--device", default=None, help="cuda or cpu (default: auto).")
     r.add_argument("--allow-unset-hashseed", action="store_true")
+    a = ap.add_argument_group("G5 ablation (arm B only; every flag needs "
+                              "--ablation-row; all off by default)")
+    a.add_argument("--ablation-row", default=None,
+                   help=f"G5 row id, e.g. B3: record kind {KIND_ABLATION}, "
+                        "result file named by the row.")
+    a.add_argument("--phases", choices=("12", "123"), default="123",
+                   help="12: stop before propagation (K8).")
+    a.add_argument("--refine-rounds", type=int, default=None,
+                   help=f"Refinement rounds (K9; default {DEFAULTS['refine_rounds']}).")
+    a.add_argument("--seed-file", default=None,
+                   help="Seeds from this file of '<a> <u>' lines and its "
+                        f"FILE{SEED_META_SUFFIX} (K10); '{{pair}}' in the path is "
+                        "replaced by the pair directory.")
+    a.add_argument("--candidates-from", choices=CANDIDATE_SOURCES, default=None,
+                   help="composite: propagate with pipeline C's candidate sets (K12, B7).")
+    a.add_argument("--anchors-from", choices=ANCHOR_SOURCES, default=None,
+                   help="seeds: propagate from the seeds, not the refined "
+                        "anchors (K12, B8).")
     m = ap.add_argument_group("modes")
     m.add_argument("--plan", action="store_true", help="Print the cells and exit.")
     m.add_argument("--check-hash", action="store_true",
