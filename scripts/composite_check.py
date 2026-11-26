@@ -31,6 +31,25 @@ Usage (in the container, from the repo root, on a compute node):
 the pair's G1/G2 sha256 match the record's inputs). --ref-anchors FILE compares the anchor
 list with a "<a> <u>" per line file (an arm-B seed_anchors_adv_gd_w_control_*.txt).
 --skip-cache leaves the pair directory untouched (no composite_fingerprint_G*.npz written).
+
+--g5-default (overleaf_writeups/exp_G5.tex, K15): the default path of the G5 code
+against the existing records, on the three pairs of G5_CASES (cit-HepTh b10_s0 and
+b30_s1, gplus_combined b50_s0). --side C (CPU) runs composite_centrality.run as it is
+called by default and as row C0 (ablation path, kind ..._ablation); --side B (GPU,
+--device cuda) runs w_control.run arm B by default (HepTh only: the default path always
+propagates, which takes hours on gplus) and as row B0. Compared with the C record:
+anchors found/correct and, on HepTh, mapped/correct/chi/gamma and the mapping sha256;
+the C0 anchor list against the B record's seed file (sha256); on HepTh the C0
+candidate sets against the old code's (embedded copy, full CSLS matrix). Compared with
+the B record: z1/z2, seed anchors found/correct, the seed file sha256, final anchors
+found/correct, refine_scored and, on HepTh, mapped/correct/chi/gamma and the mapping
+sha256. Also, side C: the synthetic G5 checks of the new helpers, and on HepTh K1
+(every drop-one feature subset of the cached fingerprint == a fingerprint computed from
+those features only) and K2 (raw features == the unscaled columns). No record is
+written; outputs go to a temporary directory. Prints a PASS/FAIL table; exit 1 on any
+FAIL. --task-id N runs case N only (one array task per case).
+    python3 scripts/composite_check.py --g5-default --side C --task-id 0
+    python3 scripts/composite_check.py --g5-default --side B --device cuda --task-id 2
 """
 import argparse
 import importlib.util
@@ -334,6 +353,295 @@ def compare_records(old_id, new_id) -> None:
     say(f"  seconds: old {ro.get('seconds')}  new {rn.get('seconds')}")
 
 
+# ---------------------------------------------------------------------------------------
+# G5 (exp_G5.tex, K15): the default path of the new code against the existing records
+# ---------------------------------------------------------------------------------------
+
+# The pairs of the check and their existing records (results/runs/index.jsonl): the C
+# record (ours_composite_centrality) and the arm-B record (adv_gd_w_control, gae seed 0,
+# pair root as given). `full`: the records' chi and mapping are compared too (both
+# paths propagate); on gplus only the anchor stage is run.
+G5_CASES = (
+    {"name": "hepth_b10_s0", "dataset": "hepth",
+     "pair": "runs/sweep_nominal/cit-HepTh_b10_s0",
+     "c_record": "20261019T0414Z_cit-HepTh_b10_s0_4654b45c",
+     "b_record": "20261029T0304Z_cit-HepTh_b10_s0_35c8d0fe",
+     "full": True, "allow_incomplete": False},
+    {"name": "hepth_b30_s1", "dataset": "hepth",
+     "pair": "runs/sweep_nominal/cit-HepTh_b30_s1",
+     "c_record": "20261019T1342Z_cit-HepTh_b30_s1_4a0de7c1",
+     "b_record": "20261029T0337Z_cit-HepTh_b30_s1_bf4d6ee2",
+     "full": True, "allow_incomplete": False},
+    {"name": "gplus_b50_s0", "dataset": "gplus",
+     "pair": "runs/pilot_gplus/gplus_combined_b50_s0",
+     "c_record": "20261123T0436Z_gplus_combined_b50_s0_86eccf4f",
+     "b_record": "20261124T0305Z_gplus_combined_b50_s0_34bfcf13",
+     "full": False, "allow_incomplete": True},
+)
+G5_FEATURE_ROWS = {"C1": "degree", "C2": "clustering", "C3": "egonet_size",
+                   "C4": "k_core", "C5": "pagerank", "C6": "eigenvector"}
+G5_TABLE: list = []
+
+
+def _short(v) -> str:
+    s = v if isinstance(v, str) else repr(v)
+    if isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v):
+        return v[:12]
+    return s if len(s) <= 44 else s[:41] + "..."
+
+
+def g5_row(case, side, path, what, want, got, ok=None, info=False):
+    """One line of the PASS/FAIL table. ok defaults to want == got (exact)."""
+    ok = (want == got) if ok is None else bool(ok)
+    result = "INFO" if info else ("PASS" if ok else "FAIL")
+    G5_TABLE.append((case, side, path, what, _short(want), _short(got), result))
+    say(f"  [{result}] {case} {side} {path}: {what}  want {_short(want)}  "
+        f"got {_short(got)}")
+    if not ok and not info:
+        FAILS.append(f"{case} {side} {path}: {what}")
+
+
+def _record(run_id: str) -> dict:
+    return json.loads((RECORDS_DIR / run_id / "record.json").read_text())
+
+
+def _output_sha(rec: dict, prefix: str):
+    for o in rec.get("outputs", []):
+        if Path(o["path"]).name.startswith(prefix):
+            return o.get("sha256")
+    return None
+
+
+def _check_inputs(case, side, pair, rec) -> None:
+    from provenance import sha256_file
+    ins = {Path(i["path"]).name: i.get("sha256") for i in rec.get("inputs", [])}
+    for f in ("G1.edgelist", "G2.edgelist", "mapping.txt"):
+        g5_row(case, side, "inputs", f"{f} sha256 == record's", ins.get(f),
+               sha256_file(pair / f))
+
+
+def _raw_columns(G, nodes) -> dict:
+    """The six raw feature dicts of `fingerprint`, by name."""
+    clu, ego = new._clustering_and_egonet(G)
+    return {"degree": dict(G.degree()), "clustering": clu, "egonet_size": ego,
+            "k_core": k_core_scores(G), "pagerank": pagerank_scores(G),
+            "eigenvector": eigenvector_scores(G)}
+
+
+def _fingerprint_of(cols: dict, nodes, features) -> np.ndarray:
+    """A fingerprint computed from `features` only: `fingerprint`'s z-scoring,
+    line for line, on those columns."""
+    X = np.array([[cols[f][n] for f in features] for n in nodes], dtype=np.float64)
+    mean = X.mean(axis=0, keepdims=True)
+    std = X.std(axis=0, keepdims=True)
+    std[std == 0] = 1.0
+    return ((X - mean) / std).astype(np.float32)
+
+
+def _k1_k2(case, label, G, nodes, F) -> None:
+    """K1: each drop-one subset of F == a fingerprint of those features only.
+    K2: fingerprint(zscore=False) == the raw columns as float32."""
+    cols = _raw_columns(G, nodes)
+    full = _fingerprint_of(cols, nodes, new.FEATURES)
+    g5_row(case, "C", "K1", f"{label}: reference builder == given fingerprint (6 cols)",
+           True, full.dtype == F.dtype and np.array_equal(full, F))
+    for row, drop in G5_FEATURE_ROWS.items():
+        feats = [f for f in new.FEATURES if f != drop]
+        sub = F[:, new.feature_columns(feats)]
+        ref = _fingerprint_of(cols, nodes, feats)
+        g5_row(case, "C", "K1", f"{label} {row}: columns == fingerprint of 5 features",
+               True, ref.dtype == sub.dtype and np.array_equal(ref, sub))
+    raw = new.fingerprint(G, nodes, zscore=False)
+    want = np.array([[cols[f][n] for f in new.FEATURES] for n in nodes],
+                    dtype=np.float64).astype(np.float32)
+    g5_row(case, "C", "K2", f"{label}: fingerprint(zscore=False) == raw float32",
+           True, raw.dtype == want.dtype and np.array_equal(raw, want))
+
+
+def _g5_synthetic(case) -> None:
+    """The G5 helpers on synthetic inputs: forward rule, cosine top-10, subsets."""
+    import torch
+    gen = torch.Generator().manual_seed(0)
+    ok_sup = ok_one = True
+    for ns, nt, rnd in ((300, 300, None), (400, 250, 1), (60, 90, 0)):
+        s = torch.randn(ns, nt, generator=gen)
+        if rnd is not None:
+            s = s.round(decimals=rnd)          # heavy ties
+        fwd = new.forward_anchors(s)
+        mut = mutual_anchors(s)
+        ok_sup &= set(mut) <= set(fwd)
+        ok_one &= (len({j for _, j in fwd}) == len(fwd)
+                   and len({i for i, _ in fwd}) == len(fwd) and fwd == sorted(fwd))
+    g5_row(case, "C", "synthetic", "forward anchors contain the mutual ones (ties incl.)",
+           True, ok_sup)
+    g5_row(case, "C", "synthetic", "forward anchors: one per column and per row, sorted",
+           True, ok_one)
+    bad = []
+    for ns, nt, rnd in ((300, 300, None), (5000, 700, 1), (50, 7, None)):
+        src = torch.randn(ns, 6, generator=gen)
+        tgt = torch.randn(nt, 6, generator=gen)
+        if rnd is not None:
+            src, tgt = src.round(decimals=rnd), tgt.round(decimals=rnd)
+        if not torch.equal(new._cosine_top10(src, tgt, TOP10),
+                           candidate_sets(new._cosine_matrix(src, tgt), TOP10)):
+            bad.append((ns, nt))
+    g5_row(case, "C", "synthetic", "_cosine_top10 == candidate_sets(cosine matrix)",
+           [], bad)
+    G = nx.relabel_nodes(nx.powerlaw_cluster_graph(500, 4, 0.5, seed=7), str)
+    nodes = sorted(G)
+    _k1_k2(case, "synthetic powerlaw 500", G, nodes, new.fingerprint(G, nodes))
+    e = Path("x") / "G1.edgelist"
+    g5_row(case, "C", "synthetic", "default cache file name unchanged",
+           "composite_fingerprint_G1.npz", new.fingerprint_cache_path(e).name)
+    g5_row(case, "C", "synthetic", "raw features cache file name",
+           "composite_fingerprint_raw_G1.npz",
+           new.fingerprint_cache_path(e, zscore=False).name)
+
+
+def g5_side_c(case, args) -> None:
+    from provenance import sha256_file, sha256_text
+    tag, ds, full = case["name"], case["dataset"], case["full"]
+    pair = REPO_ROOT / case["pair"]
+    rc, rb = _record(case["c_record"]), _record(case["b_record"])
+    g5_row(tag, "C", "record", "C record kind", "ours_composite_centrality", rc.get("kind"))
+    g5_row(tag, "C", "record", "B record kind and arm", ("adv_gd_w_control", "B"),
+           (rb.get("kind"), rb.get("arm")))
+    _check_inputs(tag, "C", pair, rc)
+    _g5_synthetic(tag)
+    params = DATASETS[ds]
+    phases = "123" if full else "12"
+    loaded = timed(f"load_pair {pair.name}", load_pair, pair)
+    Ga, Gu, truth, stats = loaded
+    tmp = Path(tempfile.mkdtemp(prefix="g5_k15_c_"))
+    try:
+        keys = ["anchors_found", "anchors_correct"] + (
+            ["mapped", "correct", "chi", "gamma"] if full else [])
+        outs = {}
+        for path, kw in (("default", {}), ("C0", {"ablation_row": "C0", "loaded": loaded})):
+            out = timed(f"composite_centrality.run, {path} path, phases {phases}",
+                        new.run, pair, ds, phases=phases, record=False,
+                        out_dir=tmp / path, **kw)
+            outs[path] = out
+            for k in keys:
+                g5_row(tag, "C", path, k, rc["metrics"].get(k), out.get(k))
+            if full:
+                g5_row(tag, "C", path, "mapping sha256 == record's output",
+                       _output_sha(rc, "out_mapping_"), sha256_file(out["mapping_path"]))
+        c0 = outs["C0"]
+        g5_row(tag, "C", "C0", "result carries ablation_row", "C0", c0.get("ablation_row"))
+        g5_row(tag, "C", "C0", "result file named by the row", True,
+               (tmp / "C0" / f"{new.KIND_ABLATION}_C0_result.json").exists()
+               and not (tmp / "C0" / "composite_centrality_result.json").exists())
+        g5_row(tag, "C", "C0", "anchor list sha256 == B record's seed file",
+               _output_sha(rb, "seed_anchors_"), sha256_file(c0["anchors_path"]))
+        fa = timed("find_anchors (default, pair cache: arm B's seed call)",
+                   new.find_anchors, Ga, Gu, params["n_anch"], DEFAULTS["csls_k"],
+                   None, None, None, None, False, pair)
+        g5_row(tag, "C", "default", "find_anchors == C0 anchor list (sha256)",
+               sha256_file(c0["anchors_path"]),
+               sha256_text("".join(f"{a} {u}\n" for a, u in fa)))
+        if full:
+            nodes_a, nodes_u = sorted(Ga.nodes()), sorted(Gu.nodes())
+            Fa = new.fingerprint_cached(Ga, nodes_a, pair / "G1.edgelist", False, "G1")
+            Fu = new.fingerprint_cached(Gu, nodes_u, pair / "G2.edgelist", False, "G2")
+            mo = timed("old match (embedded copy, full CSLS matrix)", _EmbeddedOld.match,
+                       Fa, nodes_a, Fu, nodes_u, Ga, Gu, params["n_anch"], params["m"],
+                       DEFAULTS["csls_k"], False)
+            g5_row(tag, "C", "C0", "candidate sets sha256 == old code's",
+                   new.candidates_sha256(mo["candidates"]), c0.get("candidates_sha256"))
+            g5_row(tag, "C", "C0", "anchor list == old code's (sha256)",
+                   sha256_text("".join(f"{a} {u}\n" for a, u in mo["anchors"])),
+                   sha256_file(c0["anchors_path"]))
+            timed("K1/K2 G1", _k1_k2, tag, "G1", Ga, nodes_a, Fa)
+            timed("K1/K2 G2", _k1_k2, tag, "G2", Gu, nodes_u, Fu)
+        g5_row(tag, "C", "C0", "candidate recall (not in the record)", None,
+               c0.get("candidate_recall"), info=True)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def g5_side_b(case, args) -> None:
+    import torch
+    from provenance import sha256_file
+    tag, ds, full = case["name"], case["dataset"], case["full"]
+    pair = REPO_ROOT / case["pair"]
+    rb = _record(case["b_record"])
+    g5_row(tag, "B", "record", "B record kind, arm, gae seed",
+           ("adv_gd_w_control", "B", 0), (rb.get("kind"), rb.get("arm"), rb.get("gae_seed")))
+    _check_inputs(tag, "B", pair, rb)
+    if args.device == "cuda" and not torch.cuda.is_available():
+        g5_row(tag, "B", "setup", "torch.cuda.is_available() (--device cuda)", True, False)
+        return
+    if torch.cuda.is_available():
+        g5_row(tag, "B", "setup", "CUDA device (records: RTX 6000 Ada)",
+               (rb.get("env") or {}).get("cuda", {}).get("device"),
+               torch.cuda.get_device_name(0), info=True)
+    import w_control
+    params = DATASETS[ds]
+    loaded = timed(f"load_pair {pair.name}", load_pair, pair)
+    Ga, Gu, _, _ = loaded
+    emb = timed("load_cached_embeddings", w_control.load_cached_embeddings, pair, Ga, Gu,
+                params["dim"], 0, w_control.GAE_EPOCHS, True)
+    tmp = Path(tempfile.mkdtemp(prefix="g5_k15_b_"))
+    want = rb["metrics"]
+    keys = ["z1_sha256", "z2_sha256", "seed_anchors_found", "seed_anchors_correct",
+            "anchors_found", "anchors_correct"] + (
+        ["mapped", "correct", "chi", "gamma", "ignited"] if full else [])
+    # The default path always propagates (hours on gplus), so it runs on HepTh only.
+    paths = ([("default", {})] if full else []) + [
+        ("B0", {"ablation_row": "B0", "phases": "123" if full else "12",
+                "loaded": loaded, "embeddings": emb})]
+    try:
+        for path, kw in paths:
+            out = timed(f"w_control.run arm B, {path} path", w_control.run, pair, ds, "B",
+                        record=False, out_dir=tmp / path,
+                        allow_incomplete=case["allow_incomplete"], device=args.device,
+                        **kw)
+            for k in keys:
+                g5_row(tag, "B", path, k, want.get(k), out.get(k))
+            g5_row(tag, "B", path, "seed file sha256 == record's output",
+                   _output_sha(rb, "seed_anchors_"), sha256_file(out["seed_path"]))
+            g5_row(tag, "B", path, "refine_scored == record's", rb.get("refine_scored"),
+                   out.get("refine_scored"))
+            g5_row(tag, "B", path, "refine_history (mean cosines) == record's",
+                   rb.get("refine_history"), out.get("refine_history"), info=True)
+            if full:
+                g5_row(tag, "B", path, "mapping sha256 == record's output",
+                       _output_sha(rb, "out_mapping_"), sha256_file(out["mapping_path"]))
+            else:
+                g5_row(tag, "B", path, "no propagation (--phases 12)", True,
+                       "mapping_path" not in out and out.get("chi") is None)
+            g5_row(tag, "B", path, "hash rule verdict", None, out.get("hash_verdict"),
+                   info=True)
+        g5_row(tag, "B", "B0", "result file named by the row", True,
+               (tmp / "B0" / f"{w_control.KIND_ABLATION}_result_B0.json").exists())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def g5_default(args) -> None:
+    import traceback
+    cases = (list(enumerate(G5_CASES)) if args.task_id is None
+             else [(args.task_id, G5_CASES[args.task_id])])
+    for i, case in cases:
+        say(f"\n=== G5 K15 case {i}: {case['name']}  side {args.side} ===")
+        try:
+            (g5_side_c if args.side == "C" else g5_side_b)(case, args)
+        except Exception as exc:
+            traceback.print_exc()
+            g5_row(case["name"], args.side, "setup", "ran to the end", None,
+                   f"{type(exc).__name__}: {exc}", ok=False)
+    w = [max(len(str(r[k])) for r in G5_TABLE + [("case", "side", "path", "quantity",
+                                                   "expected", "got", "result")])
+         for k in range(7)]
+    print("\nG5 K15: default path of the new code against the existing records")
+    for r in [("case", "side", "path", "quantity", "expected", "got", "result")] + G5_TABLE:
+        print("  ".join(str(c).ljust(n) for c, n in zip(r, w)))
+    n = {k: sum(r[6] == k for r in G5_TABLE) for k in ("PASS", "FAIL", "INFO")}
+    print(f"{n['PASS']} PASS, {n['FAIL']} FAIL, {n['INFO']} INFO -> "
+          f"{'K15 FAIL' if n['FAIL'] else 'K15 PASS'}", flush=True)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--pair", type=str)
@@ -354,13 +662,28 @@ def main(argv=None) -> int:
                     help="Do not read or write composite_fingerprint_G*.npz.")
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--records", nargs=2, metavar=("OLD_RUN_ID", "NEW_RUN_ID"))
+    g = ap.add_argument_group("G5 K15 (--g5-default)")
+    g.add_argument("--g5-default", action="store_true",
+                   help="Default path of the G5 code against the existing C and B "
+                        "records on the pairs of G5_CASES.")
+    g.add_argument("--side", choices=("C", "B"), default="C",
+                   help="C: composite_centrality (CPU). B: w_control arm B (GPU).")
+    g.add_argument("--task-id", type=int, default=None,
+                   help=f"Run case N of G5_CASES only (0-{len(G5_CASES) - 1}); "
+                        "default all.")
+    g.add_argument("--device", default=None, choices=("cuda", "cpu"),
+                   help="Side B: cuda fails the check when torch sees no CUDA.")
     args = ap.parse_args(argv)
+    if args.task_id is not None and not 0 <= args.task_id < len(G5_CASES):
+        ap.error(f"--task-id must be in [0, {len(G5_CASES)})")
 
     import torch
     say(f"torch {torch.__version__} threads {torch.get_num_threads()}  "
         f"networkx {nx.__version__}  numpy {np.__version__}")
 
-    if args.records:
+    if args.g5_default:
+        g5_default(args)
+    elif args.records:
         compare_records(*args.records)
     elif args.synthetic:
         synthetic(args, load_old(args.old))
