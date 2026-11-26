@@ -386,7 +386,7 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
     place of the refined anchors. Each needs `ablation_row` (e.g. "B3"); with
     it the record has kind KIND_ABLATION, the fields `ablation_row` and
     `ablation` (the row's full parameter set), the final anchor list as an
-    output, and the result file is `<KIND_ABLATION>_result_<row>.json`.
+    output, and the result file is `<KIND_ABLATION>_result_<row>_phases<phases>.json`.
     With `ablation_row` and device="cuda", a torch without CUDA raises
     DeviceUnavailable before the record is built. `loaded` (load_pair's tuple)
     and `embeddings` (load_cached_embeddings' tuple) let a caller load a pair
@@ -521,7 +521,7 @@ def run(pair: Path, dataset: str, arm: str, gae_seed: int = 0,
         (result_dir / f"{KIND}_result_arm{arm}.json").write_text(
             json.dumps(out, indent=2))
     else:
-        (result_dir / f"{KIND_ABLATION}_result_{ablation_row}.json").write_text(
+        (result_dir / f"{KIND_ABLATION}_result_{ablation_row}_phases{phases}.json").write_text(
             json.dumps(out, indent=2))
     return out
 

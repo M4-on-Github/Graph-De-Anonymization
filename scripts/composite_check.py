@@ -530,7 +530,7 @@ def g5_side_c(case, args) -> None:
         c0 = outs["C0"]
         g5_row(tag, "C", "C0", "result carries ablation_row", "C0", c0.get("ablation_row"))
         g5_row(tag, "C", "C0", "result file named by the row", True,
-               (tmp / "C0" / f"{new.KIND_ABLATION}_C0_result.json").exists()
+               (tmp / "C0" / f"{new.KIND_ABLATION}_C0_phases{phases}_result.json").exists()
                and not (tmp / "C0" / "composite_centrality_result.json").exists())
         g5_row(tag, "C", "C0", "anchor list sha256 == B record's seed file",
                _output_sha(rb, "seed_anchors_"), sha256_file(c0["anchors_path"]))
@@ -614,7 +614,8 @@ def g5_side_b(case, args) -> None:
             g5_row(tag, "B", path, "hash rule verdict", None, out.get("hash_verdict"),
                    info=True)
         g5_row(tag, "B", "B0", "result file named by the row", True,
-               (tmp / "B0" / f"{w_control.KIND_ABLATION}_result_B0.json").exists())
+               (tmp / "B0" / f"{w_control.KIND_ABLATION}_result_B0_phases"
+                             f"{'123' if full else '12'}.json").exists())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -525,7 +525,7 @@ def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
     KIND_ABLATION, the fields `ablation_row` and `ablation` (the row's full
     parameter set), the anchor list as an output file, the candidate recall
     and the candidate sets' sha256; the result file is
-    `<KIND_ABLATION>_<row>_result.json`. `out_dir` (default the pair
+    `<KIND_ABLATION>_<row>_phases<phases>_result.json`. `out_dir` (default the pair
     directory) takes the result file, the mapping and the anchor list.
     `loaded` is load_pair(pair)'s tuple, to load a pair once for many rows.
     """
@@ -648,7 +648,7 @@ def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
     if abl is None:
         (out_dir / "composite_centrality_result.json").write_text(json.dumps(out, indent=2))
     else:
-        (out_dir / f"{KIND_ABLATION}_{ablation_row}_result.json").write_text(
+        (out_dir / f"{KIND_ABLATION}_{ablation_row}_phases{phases}_result.json").write_text(
             json.dumps(out, indent=2))
     if verbose:
         print(f"  anchors {out['anchors_correct']}/{out['anchors_found']}  "
