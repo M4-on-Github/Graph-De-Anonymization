@@ -340,10 +340,16 @@ def feature_columns(features) -> list:
     return [i for i, f in enumerate(FEATURES) if f in want]
 
 
-def _cosine_matrix(src, tgt):
-    """Plain cosine, the G5 row C8 twin of `csls_matrix` (K3)."""
+def _cosine_matrix(src, tgt, chunk: int = CSLS_CHUNK):
+    """Plain cosine, the G5 row C8 twin of `csls_matrix` (K3). Row chunks of
+    CSLS_CHUNK, so that each row is the same floats `_cosine_top10` sees."""
+    import torch
     from alignment import _unit
-    return _unit(src) @ _unit(tgt).t()
+    src, tgt = _unit(src), _unit(tgt)
+    out = torch.empty(src.shape[0], tgt.shape[0], device=src.device)
+    for lo in range(0, src.shape[0], chunk):
+        out[lo:lo + chunk] = src[lo:lo + chunk] @ tgt.t()
+    return out
 
 
 def _cosine_top10(src, tgt, top: int = TOP10, chunk: int = CSLS_CHUNK):
