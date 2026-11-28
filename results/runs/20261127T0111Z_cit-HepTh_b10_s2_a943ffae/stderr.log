@@ -1,0 +1,22 @@
+phase 1: cached embeddings (read only)
+  z1 d075eb14  z2 a43c36dc
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9956  G2 0.9959
+W_0 source: composite_centrality_anchors
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 645 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+  seed pairs 488/645  precision 0.7566
+phase 2: refinement from W_0
+W_0: Procrustes fit to 645 seed pairs
+    refine 0/5  anchors 873  mean cosine 0.9502
+    refine 1/5  anchors 874  mean cosine 0.9539
+    refine 2/5  anchors 872  mean cosine 0.9540
+    refine 3/5  anchors 871  mean cosine 0.9540
+    refine 4/5  anchors 871  mean cosine 0.9540
+    refine 5/5  anchors 871  mean cosine 0.9540
+phase 3: not run (--phases 12)
+
+  seed pairs       488/645  precision 0.7566
+  anchors (final)  852/871  precision 0.9782
+  3s total

@@ -1,0 +1,36 @@
+pair cit-HepTh_b20_s2  beta=0.2  G1 27,383n  G2 27,371n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  G5 ablation: similarity cosine, anchor rule mutual (the line below names the default rule)
+  anchors: 576 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,371: 0.9s
+    fingerprints + anchors + candidates: 1s
+  sweep   1  stage 0  +156 -> 732 mapped  18s
+  sweep   2  stage 0  +137 -> 869 mapped  36s
+  sweep   3  stage 0  +123 -> 992 mapped  54s
+  sweep   4  stage 0  +108 -> 1,100 mapped  72s
+  sweep   5  stage 0  +103 -> 1,203 mapped  91s
+  sweep   6  stage 0  +65 -> 1,268 mapped  108s
+  sweep   7  stage 0  +47 -> 1,315 mapped  125s
+  sweep   8  stage 0  +44 -> 1,359 mapped  143s
+  sweep   9  stage 0  +24 -> 1,383 mapped  159s
+  sweep  10  stage 0  +12 -> 1,395 mapped  175s
+  sweep  11  stage 0  +7 -> 1,402 mapped  187s
+  sweep  12  stage 0  +2 -> 1,404 mapped  190s
+  sweep  13  stage 0  +0 -> 1,404 mapped  190s
+  sweep  14  stage 1  +6,426 -> 7,830 mapped  210s
+  sweep  15  stage 1  +6,967 -> 14,797 mapped  219s
+  sweep  16  stage 1  +3,969 -> 18,766 mapped  221s
+  sweep  17  stage 1  +2,735 -> 21,501 mapped  222s
+  sweep  18  stage 1  +1,534 -> 23,035 mapped  222s
+  sweep  19  stage 1  +729 -> 23,764 mapped  223s
+  sweep  20  stage 1  +233 -> 23,997 mapped  223s
+  sweep  21  stage 1  +110 -> 24,107 mapped  223s
+  sweep  22  stage 1  +21 -> 24,128 mapped  223s
+  sweep  23  stage 1  +14 -> 24,142 mapped  223s
+  sweep  24  stage 1  +2 -> 24,144 mapped  223s
+  sweep  25  stage 1  +7 -> 24,151 mapped  223s
+  sweep  26  stage 1  +3 -> 24,154 mapped  223s
+  sweep  27  stage 1  +2 -> 24,156 mapped  223s
+  sweep  28  stage 1  +0 -> 24,156 mapped  223s

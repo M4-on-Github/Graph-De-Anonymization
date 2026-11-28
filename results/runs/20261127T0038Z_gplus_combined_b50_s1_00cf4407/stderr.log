@@ -1,0 +1,8 @@
+pair gplus_combined_b50_s1  beta=0.5  G1 103,109n  G2 103,174n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.4s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.4s)
+  G5 ablation: similarity csls, anchor rule forward (the line below names the default rule)
+  anchors: 3,553 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+    anchor CSLS 5,000 x 5,000: 0.9s
+    candidate CSLS top-10 50,000 x 103,174: 73.4s
+    fingerprints + anchors + candidates: 75s

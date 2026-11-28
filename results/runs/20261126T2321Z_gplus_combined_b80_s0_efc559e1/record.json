@@ -1,0 +1,194 @@
+{
+  "kind": "perturbation",
+  "pair": "gplus_combined_b80_s0",
+  "status": "confirmatory",
+  "note": "sweep cell for nominal beta=0.8 in nominal mode",
+  "supersedes": null,
+  "started_utc": "2026-11-26T23:21:14+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/beta_noise_generator/perturbation.py",
+    "--parent",
+    "/home/mmyatmau/Graph-De-Anonymization/gplus_combined.txt",
+    "--beta",
+    "0.8",
+    "--beta-nominal",
+    "0.8",
+    "--beta-mode",
+    "nominal",
+    "--seed",
+    "0",
+    "--out",
+    "runs/pilot_gplus",
+    "--status",
+    "confirmatory",
+    "--note",
+    "sweep cell for nominal beta=0.8 in nominal mode"
+  ],
+  "git": {
+    "head": "948898f97a80",
+    "head_full": "948898f97a80b819faae4655c0f9879fc04d4001",
+    "branch": "moe-dev",
+    "dirty": true,
+    "dirty_paths": [
+      "results/runs/20261126T2301Z_gplus_combined_b60_s0_78fecc1d/",
+      "results/runs/20261126T2304Z_gplus_combined_b60_s1_b0da7afd/",
+      "results/runs/20261126T2308Z_gplus_combined_b60_s2_72ff5a05/",
+      "results/runs/20261126T2311Z_gplus_combined_b70_s0_0fb61aef/",
+      "results/runs/20261126T2315Z_gplus_combined_b70_s1_09bc053c/",
+      "results/runs/20261126T2318Z_gplus_combined_b70_s2_99047b45/",
+      "results/runs/index.jsonl"
+    ],
+    "untracked_inlined": [],
+    "untracked_hashed": [
+      {
+        "path": "results/runs/20261126T2301Z_gplus_combined_b60_s0_78fecc1d",
+        "tree": true,
+        "files": 2,
+        "bytes": 4544,
+        "listing_sha256": "8edbba12b4247d450a9e22a3229bb6db0497232d27d4f9e12013faa2e7a94e5e"
+      },
+      {
+        "path": "results/runs/20261126T2304Z_gplus_combined_b60_s1_b0da7afd",
+        "tree": true,
+        "files": 3,
+        "bytes": 7417,
+        "listing_sha256": "3be24f3152fa4e7436157de27d34d6d039d6c582d3fdeb487303bf4048fdba77"
+      },
+      {
+        "path": "results/runs/20261126T2308Z_gplus_combined_b60_s2_72ff5a05",
+        "tree": true,
+        "files": 3,
+        "bytes": 8149,
+        "listing_sha256": "852c60b52fed86e5d14dafd5fbbca2aeb21226caa35b2237ba57fc55156975dd"
+      },
+      {
+        "path": "results/runs/20261126T2311Z_gplus_combined_b70_s0_0fb61aef",
+        "tree": true,
+        "files": 3,
+        "bytes": 8906,
+        "listing_sha256": "63c92a14a5deaac5821cf8fae772c45cb48272c42a829f9d34be7769f602edbc"
+      },
+      {
+        "path": "results/runs/20261126T2315Z_gplus_combined_b70_s1_09bc053c",
+        "tree": true,
+        "files": 3,
+        "bytes": 9636,
+        "listing_sha256": "3ed5c974d986a9f782726ae2e200acbd6c18f14d362f277f94716e4743553fd2"
+      },
+      {
+        "path": "results/runs/20261126T2318Z_gplus_combined_b70_s2_99047b45",
+        "tree": true,
+        "files": 3,
+        "bytes": 10362,
+        "listing_sha256": "f6d646db29b478478651a6012c03880c2721e0b4aad16ffb7307826ab7ba6924"
+      }
+    ],
+    "diff_sha256": "16bda019ee546b604d2ac235d1b025d47adfa8977ab570584cfee7310caf8959",
+    "diff_bytes": 4477
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-1-3",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": false
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "gplus_combined.txt",
+      "bytes": 1341774104,
+      "sha256": "c3b6e5fa980c688ef783cd6afabc0c17a635e5e7ad8f3edf8396907d3f1ab451"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/G1.edgelist",
+      "bytes": 28786273,
+      "sha256": "b468549f3bc25791839a8932dd38c8186d44af9f14c5fb34d886a7e7af442db8"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/G2.edgelist",
+      "bytes": 28797658,
+      "sha256": "b2fefc78c76271c4aaef59e529790da696916267d9b7b328e8f42a43a5bc40bd"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/mapping.txt",
+      "bytes": 1052061,
+      "sha256": "db282db2ad1e482ef30154195ee279f933287fe77f280adb2bf6e7fd7a5268e3"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/stats.json",
+      "bytes": 703,
+      "sha256": "845f29b2fd13b4efa9a44f610ac2265f134b8e7b21afa604d7895af5b9d01a8c"
+    }
+  ],
+  "metrics": {
+    "overlap_ratio": 0.03995134939250067,
+    "overlap_predicted": 0.03999999999999998,
+    "overlap_sigma": 5.601512776101421e-05,
+    "jaccard": 0.11094551567146026,
+    "retention_a": 0.19996216790179344,
+    "retention_u": 0.20008800252649778,
+    "matchable_nodes": 89409,
+    "edges_a": 2447194,
+    "edges_u": 2448734,
+    "parent_edges": 12238285
+  },
+  "seed": 0,
+  "beta": 0.8,
+  "beta_nominal": 0.8,
+  "beta_mode": "nominal",
+  "mode": "bernoulli",
+  "permute": true,
+  "node_sample": null,
+  "compat_layout": false,
+  "n_restarts": 1,
+  "selection": "none (single draw, accepted on (1-beta)^2 overlap check)",
+  "selected_seed": 0,
+  "parent": "/home/mmyatmau/Graph-De-Anonymization/gplus_combined.txt",
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 2447194,
+    "edges_u": 2448734,
+    "shared_edges": 488936,
+    "retention_a": 0.19996216790179344,
+    "retention_u": 0.20008800252649778,
+    "retention_predicted": 0.19999999999999996,
+    "overlap_ratio": 0.03995134939250067,
+    "overlap_predicted": 0.03999999999999998,
+    "overlap_sigma": 5.601512776101421e-05,
+    "jaccard": 0.11094551567146026,
+    "jaccard_predicted": 0.11111111111111108,
+    "beta": 0.8,
+    "beta_nominal": 0.8,
+    "beta_mode": "nominal",
+    "seed": 0,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 95018,
+    "nodes_u": 95006,
+    "isolated_dropped_a": 12596,
+    "isolated_dropped_u": 12608,
+    "matchable_nodes": 89409
+  },
+  "matchable_nodes": 89409,
+  "verify_passed": true,
+  "verify_message": "overlap 0.0400 vs predicted 0.0400 (delta 0.0000, tol 0.0100)",
+  "overwrote_existing": null,
+  "out_dir": "runs/pilot_gplus/gplus_combined_b80_s0",
+  "run_id": "20261126T2321Z_gplus_combined_b80_s0_efc559e1",
+  "config_sha256": "efc559e1",
+  "status_exit": "ok",
+  "seconds": 6.3,
+  "finished_utc": "2026-11-26T23:21:21+00:00"
+}

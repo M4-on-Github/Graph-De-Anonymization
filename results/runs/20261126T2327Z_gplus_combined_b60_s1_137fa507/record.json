@@ -1,0 +1,298 @@
+{
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b60_s1",
+  "status": "exploratory",
+  "note": "G4 gplus stage 1: pipeline A, full Adv-GD, beta 0.6",
+  "supersedes": null,
+  "started_utc": "2026-11-26T23:27:56+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/adv_gd/sweep.py",
+    "--task-id",
+    "1",
+    "--betas",
+    "0.6",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--beta-mode",
+    "nominal",
+    "--out",
+    "runs/pilot_gplus",
+    "--dataset",
+    "gplus",
+    "--align-seeds",
+    "0",
+    "--status",
+    "exploratory",
+    "--note",
+    "G4 gplus stage 1: pipeline A, full Adv-GD, beta 0.6"
+  ],
+  "git": {
+    "head": "c7c9688a9606",
+    "head_full": "c7c9688a9606c2616a4d70658244c898145dd85c",
+    "branch": "moe-dev",
+    "dirty": true,
+    "dirty_paths": [
+      "results/runs/20261126T2301Z_gplus_combined_b60_s0_78fecc1d/",
+      "results/runs/20261126T2304Z_gplus_combined_b60_s1_b0da7afd/",
+      "results/runs/20261126T2308Z_gplus_combined_b60_s2_72ff5a05/",
+      "results/runs/20261126T2311Z_gplus_combined_b70_s0_0fb61aef/",
+      "results/runs/20261126T2315Z_gplus_combined_b70_s1_09bc053c/",
+      "results/runs/20261126T2318Z_gplus_combined_b70_s2_99047b45/",
+      "results/runs/20261126T2321Z_gplus_combined_b80_s0_efc559e1/",
+      "results/runs/20261126T2324Z_gplus_combined_b80_s1_edbdf334/",
+      "results/runs/20261126T2326Z_gplus_combined_b80_s2_f7f5e13b/",
+      "results/runs/index.jsonl"
+    ],
+    "untracked_inlined": [],
+    "untracked_hashed": [
+      {
+        "path": "results/runs/20261126T2301Z_gplus_combined_b60_s0_78fecc1d",
+        "tree": true,
+        "files": 2,
+        "bytes": 4544,
+        "listing_sha256": "8edbba12b4247d450a9e22a3229bb6db0497232d27d4f9e12013faa2e7a94e5e"
+      },
+      {
+        "path": "results/runs/20261126T2304Z_gplus_combined_b60_s1_b0da7afd",
+        "tree": true,
+        "files": 3,
+        "bytes": 7417,
+        "listing_sha256": "3be24f3152fa4e7436157de27d34d6d039d6c582d3fdeb487303bf4048fdba77"
+      },
+      {
+        "path": "results/runs/20261126T2308Z_gplus_combined_b60_s2_72ff5a05",
+        "tree": true,
+        "files": 3,
+        "bytes": 8149,
+        "listing_sha256": "852c60b52fed86e5d14dafd5fbbca2aeb21226caa35b2237ba57fc55156975dd"
+      },
+      {
+        "path": "results/runs/20261126T2311Z_gplus_combined_b70_s0_0fb61aef",
+        "tree": true,
+        "files": 3,
+        "bytes": 8906,
+        "listing_sha256": "63c92a14a5deaac5821cf8fae772c45cb48272c42a829f9d34be7769f602edbc"
+      },
+      {
+        "path": "results/runs/20261126T2315Z_gplus_combined_b70_s1_09bc053c",
+        "tree": true,
+        "files": 3,
+        "bytes": 9636,
+        "listing_sha256": "3ed5c974d986a9f782726ae2e200acbd6c18f14d362f277f94716e4743553fd2"
+      },
+      {
+        "path": "results/runs/20261126T2318Z_gplus_combined_b70_s2_99047b45",
+        "tree": true,
+        "files": 3,
+        "bytes": 10362,
+        "listing_sha256": "f6d646db29b478478651a6012c03880c2721e0b4aad16ffb7307826ab7ba6924"
+      },
+      {
+        "path": "results/runs/20261126T2321Z_gplus_combined_b80_s0_efc559e1",
+        "tree": true,
+        "files": 3,
+        "bytes": 11100,
+        "listing_sha256": "9542310d693534e77ca7b9f446ccb4caf7d078745b09c51391ef6d57be7a5f66"
+      },
+      {
+        "path": "results/runs/20261126T2324Z_gplus_combined_b80_s1_edbdf334",
+        "tree": true,
+        "files": 3,
+        "bytes": 11828,
+        "listing_sha256": "1979dc2092723271929b05706d504dc0802e3ba70622a8482c94edb7f6a2c6d1"
+      },
+      {
+        "path": "results/runs/20261126T2326Z_gplus_combined_b80_s2_f7f5e13b",
+        "tree": true,
+        "files": 3,
+        "bytes": 12563,
+        "listing_sha256": "da31b47632471576edfacaab144b8929831f2e622ddf45913d6bbe1d3a1e8256"
+      }
+    ],
+    "diff_sha256": "090180ca812ecda979ecfa249bf1b74d919ab87be5ef69b8520fb12e12efe4a1",
+    "diff_bytes": 5702
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-0-23",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": true,
+      "device": "NVIDIA RTX 6000 Ada Generation",
+      "capability": "8.9",
+      "version": "13.0"
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b60_s1/G1.edgelist",
+      "bytes": 57804987,
+      "sha256": "db0322ad39cd8622bd712f8b1a70c53140cfee3fd3248b0890796135e36e4b5d"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b60_s1/G2.edgelist",
+      "bytes": 57777577,
+      "sha256": "f7b21f6f517536f49915ab9da391669a9cb59f8ad2dad4e5ebf8e3036e1c7d06"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b60_s1/mapping.txt",
+      "bytes": 1157599,
+      "sha256": "a9afa8fe476f70e87525f83de0c9d54b8299b6902d0995bb9109c066fe7ab50b"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b60_s1/stats.json",
+      "bytes": 672,
+      "sha256": "1c635d95e408f023b0604408fdfd17510f6da4d6c046aa3d27fcb171261a72bc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b60_s1/out_mapping_20261126T2327Z_gplus_combined_b60_s1_137fa507.txt",
+      "bytes": 22310,
+      "sha256": "1c4b3dc0e2980a328e941f3a7de1dd5847c8626af174b7a82b599505c0ab56b0"
+    }
+  ],
+  "metrics": {
+    "auc_g1": 0.9892230725,
+    "auc_g2": 0.988824155,
+    "z1_sha256": "3effc3af7a6bda24fe8d4c380d3d85c626f50ef547804736739d1909642b7713",
+    "z2_sha256": "bf60fa0fe6f2743bb90a1be451dbf6e86548f5cf9f2401e2b37c4df362174ab0",
+    "anchors_found": 1256,
+    "anchors_correct": 6,
+    "anchor_precision": 0.004777070063694267,
+    "mapped": 1891,
+    "correct": 6,
+    "chi": 6.121137307311699e-05,
+    "gamma": 0.0031729243786356425
+  },
+  "seed": 0,
+  "gae_seed": 0,
+  "beta": 0.6,
+  "dataset": "gplus",
+  "phases": "123",
+  "params": {
+    "dim": 300,
+    "n_adv": 20000,
+    "n_anch": 5000,
+    "m": 50000
+  },
+  "config": {
+    "csls_k": 10,
+    "disc_hidden": 2048,
+    "disc_layers": 2,
+    "disc_dropout": 0.1,
+    "disc_input_dropout": 0.1,
+    "disc_leaky": 0.2,
+    "label_smooth": 0.2,
+    "adv_epochs": 5,
+    "adv_steps": 2000,
+    "refine_rounds": 5,
+    "ortho_beta": 0.01,
+    "normalize": "none",
+    "n_restarts": 4,
+    "skip_adversarial": false
+  },
+  "gae_epochs": 600,
+  "theta": 0.5,
+  "eccen_support": "all",
+  "n_restarts": 4,
+  "selection": "mean_match_cosine",
+  "matchable_nodes": 98021,
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 4894093,
+    "edges_u": 4897479,
+    "shared_edges": 1959050,
+    "retention_a": 0.3999002311189844,
+    "retention_u": 0.4001769038717435,
+    "retention_predicted": 0.4,
+    "overlap_ratio": 0.16007553345914072,
+    "overlap_predicted": 0.16000000000000003,
+    "overlap_sigma": 0.00010479470827904247,
+    "jaccard": 0.25011739513786235,
+    "jaccard_predicted": 0.25,
+    "beta": 0.6,
+    "beta_nominal": 0.6,
+    "beta_mode": "nominal",
+    "seed": 1,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 101451,
+    "nodes_u": 101480,
+    "isolated_dropped_a": 6163,
+    "isolated_dropped_u": 6134,
+    "matchable_nodes": 98021
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/pilot_gplus/gplus_combined_b60_s1",
+  "run_id": "20261126T2327Z_gplus_combined_b60_s1_137fa507",
+  "config_sha256": "137fa507",
+  "selected_seed": 1,
+  "restarts": [
+    {
+      "seed": 0,
+      "anchors": 722,
+      "mean_cosine": 0.9299951791763306
+    },
+    {
+      "seed": 1,
+      "anchors": 1256,
+      "mean_cosine": 0.9558188915252686
+    },
+    {
+      "seed": 2,
+      "anchors": 850,
+      "mean_cosine": 0.9338961839675903
+    },
+    {
+      "seed": 3,
+      "anchors": 672,
+      "mean_cosine": 0.9194479584693909
+    }
+  ],
+  "refine_history": [
+    {
+      "round": 0,
+      "anchors": 689,
+      "mean_cosine": 0.8985304832458496
+    },
+    {
+      "round": 1,
+      "anchors": 1127,
+      "mean_cosine": 0.94663006067276
+    },
+    {
+      "round": 2,
+      "anchors": 1210,
+      "mean_cosine": 0.9526044130325317
+    },
+    {
+      "round": 3,
+      "anchors": 1237,
+      "mean_cosine": 0.9538676738739014
+    },
+    {
+      "round": 4,
+      "anchors": 1272,
+      "mean_cosine": 0.9552341103553772
+    },
+    {
+      "round": 5,
+      "anchors": 1256,
+      "mean_cosine": 0.9558188915252686
+    }
+  ],
+  "status_exit": "ok",
+  "seconds": 14395.1,
+  "finished_utc": "2026-11-27T03:27:51+00:00"
+}

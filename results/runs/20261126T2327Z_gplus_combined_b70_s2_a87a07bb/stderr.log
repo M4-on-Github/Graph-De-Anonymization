@@ -1,0 +1,24 @@
+pair gplus_combined_b70_s2  beta=0.7  G1 98,984n  G2 99,033n
+    fingerprint G1: degree 0.1s
+    fingerprint G1: clustering + egonet size 57.8s
+    fingerprint G1: k_core 55.6s
+    fingerprint G1: pagerank 7.7s
+    fingerprint G1: eigenvector 33.4s
+    fingerprint G1: wrote composite_fingerprint_G1.npz (155.0s)
+    fingerprint G2: degree 0.1s
+    fingerprint G2: clustering + egonet size 54.7s
+    fingerprint G2: k_core 55.7s
+    fingerprint G2: pagerank 6.1s
+    fingerprint G2: eigenvector 31.8s
+    fingerprint G2: wrote composite_fingerprint_G2.npz (148.9s)
+  anchors: 2,788 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+    anchor CSLS 5,000 x 5,000: 1.0s
+    candidate CSLS top-10 50,000 x 99,033: 45.7s
+    fingerprints + anchors + candidates: 351s
+  sweep   1  stage 0  +9 -> 2,797 mapped  963s
+  sweep   2  stage 0  +0 -> 2,797 mapped  1716s
+  sweep   3  stage 1  +652 -> 3,449 mapped  2497s
+  sweep   4  stage 1  +90 -> 3,539 mapped  3454s
+  sweep   5  stage 1  +9 -> 3,548 mapped  4348s
+  sweep   6  stage 1  +2 -> 3,550 mapped  5155s
+  sweep   7  stage 1  +0 -> 3,550 mapped  5356s

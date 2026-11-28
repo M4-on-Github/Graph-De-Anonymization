@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0155Z_cit-HepTh_b30_s0_32a64401",
+  "started_utc": "2026-11-27T01:55:07+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b30_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.3,
+  "n_restarts": null,
+  "anchor_precision": 0.9474358974358974,
+  "chi": 0.6963274186892748,
+  "gamma": 0.8625063891083128,
+  "seconds": 42.8,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 2 row B4: 50% of the correct seeds and all wrong seeds; GROUND-TRUTH CONTROL (seeds built from the ground truth); pair cit-HepTh_b30_s0, nominal beta 0.3, pair seed 0, driver task 6"
+}

@@ -1,0 +1,21 @@
+pair cit-HepTh_b40_s2  beta=0.4  G1 26,816n  G2 26,756n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  G5 ablation: similarity csls, anchor rule forward (the line below names the default rule)
+  anchors: 661 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 26,756: 3.8s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +2 -> 663 mapped  9s
+  sweep   2  stage 0  +0 -> 663 mapped  14s
+  sweep   3  stage 1  +291 -> 954 mapped  21s
+  sweep   4  stage 1  +169 -> 1,123 mapped  30s
+  sweep   5  stage 1  +92 -> 1,215 mapped  38s
+  sweep   6  stage 1  +73 -> 1,288 mapped  45s
+  sweep   7  stage 1  +56 -> 1,344 mapped  52s
+  sweep   8  stage 1  +58 -> 1,402 mapped  57s
+  sweep   9  stage 1  +46 -> 1,448 mapped  63s
+  sweep  10  stage 1  +38 -> 1,486 mapped  68s
+  sweep  11  stage 1  +19 -> 1,505 mapped  72s
+  sweep  12  stage 1  +6 -> 1,511 mapped  73s
+  sweep  13  stage 1  +0 -> 1,511 mapped  74s

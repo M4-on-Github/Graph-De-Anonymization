@@ -1,0 +1,17 @@
+pair gplus_combined_b10_s1  beta=0.1  G1 107,025n  G2 107,026n
+    fingerprint G1: degree 0.1s
+    fingerprint G1: clustering + egonet size 709.9s
+    fingerprint G1: k_core 564.9s
+    fingerprint G1: pagerank 26.2s
+    fingerprint G1: eigenvector 106.4s
+    fingerprint G1: wrote composite_fingerprint_raw_G1.npz (1408.2s)
+    fingerprint G2: degree 0.1s
+    fingerprint G2: clustering + egonet size 714.3s
+    fingerprint G2: k_core 586.2s
+    fingerprint G2: pagerank 21.3s
+    fingerprint G2: eigenvector 109.4s
+    fingerprint G2: wrote composite_fingerprint_raw_G2.npz (1432.1s)
+  anchors: 1,033 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+    anchor CSLS 5,000 x 5,000: 1.2s
+    candidate CSLS top-10 50,000 x 107,026: 74.8s
+    fingerprints + anchors + candidates: 2916s

@@ -1,0 +1,17 @@
+{
+  "run_id": "20261126T2328Z_cit-HepTh_b20_s0_9c1758c9",
+  "started_utc": "2026-11-26T23:28:57+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b20_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.2,
+  "n_restarts": null,
+  "anchor_precision": 0.4386459802538787,
+  "chi": null,
+  "gamma": null,
+  "seconds": 1.7,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 1 row C11: forward anchor rule (no mutual test); pair cit-HepTh_b20_s0, nominal beta 0.2, pair seed 0, driver task 3"
+}

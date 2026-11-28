@@ -1,0 +1,12 @@
+pair gplus_combined_b50_s2  beta=0.5  G1 103,133n  G2 103,184n
+    fingerprint G1: reusing composite_fingerprint_raw_G1.npz (0.2s)
+    fingerprint G2: reusing composite_fingerprint_raw_G2.npz (0.2s)
+  anchors: 990 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+    anchor CSLS 5,000 x 5,000: 0.8s
+    candidate CSLS top-10 50,000 x 103,184: 42.3s
+    fingerprints + anchors + candidates: 44s
+  sweep   1  stage 0  +0 -> 990 mapped  920s
+  sweep   2  stage 1  +247 -> 1,237 mapped  1014s
+  sweep   3  stage 1  +38 -> 1,275 mapped  1874s
+  sweep   4  stage 1  +2 -> 1,277 mapped  2652s
+  sweep   5  stage 1  +0 -> 1,277 mapped  2783s

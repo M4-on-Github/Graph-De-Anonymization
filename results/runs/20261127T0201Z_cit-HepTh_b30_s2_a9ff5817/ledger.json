@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0201Z_cit-HepTh_b30_s2_a9ff5817",
+  "started_utc": "2026-11-27T02:01:26+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b30_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.3,
+  "n_restarts": null,
+  "anchor_precision": 0.9584905660377359,
+  "chi": 0.6967126988892225,
+  "gamma": 0.8586227627988716,
+  "seconds": 39.5,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 2 row B3: a random 10% of the composite seeds; pair cit-HepTh_b30_s2, nominal beta 0.3, pair seed 2, driver task 8"
+}

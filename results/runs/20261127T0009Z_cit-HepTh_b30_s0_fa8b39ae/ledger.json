@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0009Z_cit-HepTh_b30_s0_fa8b39ae",
+  "started_utc": "2026-11-27T00:09:22+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b30_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.3,
+  "n_restarts": null,
+  "anchor_precision": 0.26846846846846845,
+  "chi": 0.5641294969426417,
+  "gamma": 0.7444923015990891,
+  "seconds": 132.8,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 2 row C4: drop k_core; pair cit-HepTh_b30_s0, nominal beta 0.3, pair seed 0, driver task 6"
+}

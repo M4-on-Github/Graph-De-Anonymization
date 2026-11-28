@@ -1,0 +1,37 @@
+phase 1: cached embeddings (read only)
+  z1 b170fa29  z2 f2eaaed4
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9959
+W_0 source: composite_centrality_anchors
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 613 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+  seed pairs 285/613  precision 0.4649
+phase 2: refinement from W_0
+W_0: Procrustes fit to 613 seed pairs
+    refine 0/0  anchors 823  mean cosine 0.9465
+phase 3: propagation
+  sweep   1  stage 0  +5,487 -> 6,310 mapped  19s
+  sweep   2  stage 0  +1,630 -> 7,940 mapped  24s
+  sweep   3  stage 0  +193 -> 8,133 mapped  27s
+  sweep   4  stage 0  +52 -> 8,185 mapped  30s
+  sweep   5  stage 0  +20 -> 8,205 mapped  32s
+  sweep   6  stage 0  +7 -> 8,212 mapped  32s
+  sweep   7  stage 0  +0 -> 8,212 mapped  32s
+  sweep   8  stage 1  +7,247 -> 15,459 mapped  36s
+  sweep   9  stage 1  +3,514 -> 18,973 mapped  37s
+  sweep  10  stage 1  +2,784 -> 21,757 mapped  38s
+  sweep  11  stage 1  +1,534 -> 23,291 mapped  38s
+  sweep  12  stage 1  +642 -> 23,933 mapped  38s
+  sweep  13  stage 1  +247 -> 24,180 mapped  38s
+  sweep  14  stage 1  +109 -> 24,289 mapped  38s
+  sweep  15  stage 1  +58 -> 24,347 mapped  38s
+  sweep  16  stage 1  +22 -> 24,369 mapped  38s
+  sweep  17  stage 1  +7 -> 24,376 mapped  38s
+  sweep  18  stage 1  +2 -> 24,378 mapped  38s
+  sweep  19  stage 1  +0 -> 24,378 mapped  38s
+
+  seed pairs       285/613  precision 0.4649
+  anchors (final)  801/823  precision 0.9733
+  de-anonymized    22,590/24,378 mapped  chi 0.8333  gamma 0.9267  ignited True
+  41s total

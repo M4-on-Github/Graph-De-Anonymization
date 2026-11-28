@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0122Z_gplus_combined_b10_s1_7251514d",
+  "started_utc": "2026-11-27T01:22:32+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "gplus_combined_b10_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.9743723849372385,
+  "chi": null,
+  "gamma": null,
+  "seconds": 15.7,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 1 row B5: 25% of the correct seeds and all wrong seeds; GROUND-TRUTH CONTROL (seeds built from the ground truth); pair gplus_combined_b10_s1, nominal beta 0.1, pair seed 1, driver task 1"
+}
