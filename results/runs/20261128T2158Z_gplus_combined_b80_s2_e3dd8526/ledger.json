@@ -1,0 +1,17 @@
+{
+  "run_id": "20261128T2158Z_gplus_combined_b80_s2_e3dd8526",
+  "started_utc": "2026-11-28T21:58:51+00:00",
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b80_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.8,
+  "n_restarts": 4,
+  "anchor_precision": 0.7021439509954058,
+  "chi": 0.02283161128176487,
+  "gamma": 0.5567965132116589,
+  "seconds": 5465.4,
+  "git": "5a25c80733fe+dirty",
+  "note": "G4 gplus stage 3: pipeline A, full Adv-GD, beta 0.8"
+}

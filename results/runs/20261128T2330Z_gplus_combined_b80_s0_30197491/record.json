@@ -1,0 +1,386 @@
+{
+  "kind": "adv_gd_w_control",
+  "pair": "gplus_combined_b80_s0",
+  "status": "exploratory",
+  "note": "G4 gplus stage 3: pipeline B (Procrustes on composite anchors, Adv-GD refinement), beta 0.8; one align seed exists, hash rule not applied | E3 W-control task 0: arm B (composite_centrality_anchors), nominal beta=0.8, pair seed 0, gae seed 0",
+  "supersedes": null,
+  "started_utc": "2026-11-28T23:30:19+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/adv_gd/w_control.py",
+    "--task-id",
+    "0",
+    "--arms",
+    "B",
+    "--betas",
+    "0.8",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--pair-root",
+    "runs/pilot_gplus",
+    "--dataset",
+    "gplus",
+    "--status",
+    "exploratory",
+    "--allow-incomplete-records",
+    "--device",
+    "cuda",
+    "--note",
+    "G4 gplus stage 3: pipeline B (Procrustes on composite anchors, Adv-GD refinement), beta 0.8; one align seed exists, hash rule not applied"
+  ],
+  "git": {
+    "head": "5a25c80733fe",
+    "head_full": "5a25c80733fe13c5bbd047a5841fa621c34b64ba",
+    "branch": "moe-dev",
+    "dirty": true,
+    "dirty_paths": [
+      "results/runs/20261128T0529Z_gplus_combined_b70_s0_462ebad9/",
+      "results/runs/20261128T0531Z_gplus_combined_b70_s1_bc51bb9a/",
+      "results/runs/20261128T0532Z_gplus_combined_b70_s2_6401e8a7/",
+      "results/runs/20261128T1631Z_gplus_combined_b70_s0_3e3cbdf9/",
+      "results/runs/20261128T1642Z_gplus_combined_b70_s1_2aeff876/",
+      "results/runs/20261128T1644Z_gplus_combined_b70_s2_48a1e64c/",
+      "results/runs/20261128T2142Z_gplus_combined_b80_s0_5b790848/",
+      "results/runs/20261128T2154Z_gplus_combined_b80_s1_b6988bf9/",
+      "results/runs/20261128T2158Z_gplus_combined_b80_s2_e3dd8526/",
+      "results/runs/index.jsonl"
+    ],
+    "untracked_inlined": [],
+    "untracked_hashed": [
+      {
+        "path": "results/runs/20261128T0529Z_gplus_combined_b70_s0_462ebad9",
+        "tree": true,
+        "files": 4,
+        "bytes": 649615,
+        "listing_sha256": "9aaab5b9323cc51bac282cae46ea488bd2386878971a5eeb7b9a1203228f76e3"
+      },
+      {
+        "path": "results/runs/20261128T0531Z_gplus_combined_b70_s1_bc51bb9a",
+        "tree": true,
+        "files": 4,
+        "bytes": 650964,
+        "listing_sha256": "5c9b3e06380f7d3dab8ae8d6ef246b6751fb79d71a6dbf0a69cd06c2ec203d7d"
+      },
+      {
+        "path": "results/runs/20261128T0532Z_gplus_combined_b70_s2_6401e8a7",
+        "tree": true,
+        "files": 4,
+        "bytes": 650744,
+        "listing_sha256": "f984564bdc5223a10a21dd4976cd2d60e2f7e49646b47775d82bca60d1733990"
+      },
+      {
+        "path": "results/runs/20261128T1631Z_gplus_combined_b70_s0_3e3cbdf9",
+        "tree": true,
+        "files": 4,
+        "bytes": 16599,
+        "listing_sha256": "25f42917e735d78dcbdb802990c1b9821f42bc6d387021af0f879eb11f1a3cbc"
+      },
+      {
+        "path": "results/runs/20261128T1642Z_gplus_combined_b70_s1_2aeff876",
+        "tree": true,
+        "files": 4,
+        "bytes": 16460,
+        "listing_sha256": "b52126b5bf992ce6be275bb66b184ce0182542b13125db059abc8d17f0886962"
+      },
+      {
+        "path": "results/runs/20261128T1644Z_gplus_combined_b70_s2_48a1e64c",
+        "tree": true,
+        "files": 4,
+        "bytes": 16451,
+        "listing_sha256": "3e72a3b150fa70ccd63f38bbb9051ccab42c525068c3443362b524d28eff4e66"
+      },
+      {
+        "path": "results/runs/20261128T2142Z_gplus_combined_b80_s0_5b790848",
+        "tree": true,
+        "files": 4,
+        "bytes": 19186,
+        "listing_sha256": "1ff21c1e1bd9b5a2aa1694048724e44d51af6a588b0c96b11c87580c0f3c961d"
+      },
+      {
+        "path": "results/runs/20261128T2154Z_gplus_combined_b80_s1_b6988bf9",
+        "tree": true,
+        "files": 4,
+        "bytes": 19182,
+        "listing_sha256": "fba79679dd6f79fd101fd45b2f4870d4a3e5774472db5b899c6ad7c28f6c2629"
+      },
+      {
+        "path": "results/runs/20261128T2158Z_gplus_combined_b80_s2_e3dd8526",
+        "tree": true,
+        "files": 4,
+        "bytes": 19298,
+        "listing_sha256": "2315126f3391044daee49d1f96ba31871bccadb94cc3551e6c17646bf93e22e3"
+      }
+    ],
+    "diff_sha256": "02620095a1cf6ad4ff10d8bf8d0552f7ba39b86ac8f53b2d6d0ff9097886542e",
+    "diff_bytes": 6524
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-0-17",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": true,
+      "device": "NVIDIA RTX 6000 Ada Generation",
+      "capability": "8.9",
+      "version": "13.0"
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/G1.edgelist",
+      "bytes": 28786273,
+      "sha256": "b468549f3bc25791839a8932dd38c8186d44af9f14c5fb34d886a7e7af442db8"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/G2.edgelist",
+      "bytes": 28797658,
+      "sha256": "b2fefc78c76271c4aaef59e529790da696916267d9b7b328e8f42a43a5bc40bd"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/mapping.txt",
+      "bytes": 1052061,
+      "sha256": "db282db2ad1e482ef30154195ee279f933287fe77f280adb2bf6e7fd7a5268e3"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/stats.json",
+      "bytes": 703,
+      "sha256": "845f29b2fd13b4efa9a44f610ac2265f134b8e7b21afa604d7895af5b9d01a8c"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/Z1.npz",
+      "bytes": 106088610,
+      "sha256": "41a45db825002e37f7975ffac3b65cd073e15cfc58cb4e1dca850dffe84ef40d"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/Z2.npz",
+      "bytes": 106039170,
+      "sha256": "1cc54870cde9699fcd40a849a5cae61ae052ae0f7f8d6b937df4bb58b06d84b6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/out_mapping_adv_gd_w_control_20261128T2330Z_gplus_combined_b80_s0_30197491.txt",
+      "bytes": 63234,
+      "sha256": "6295fbf06195528aa9eafb4158242527eae2e1100cde50fea6d70a653a0d8bfc"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b80_s0/seed_anchors_adv_gd_w_control_20261128T2330Z_gplus_combined_b80_s0_30197491.txt",
+      "bytes": 32159,
+      "sha256": "1cc3cc5893ccc163b5334b6d55a9e54479f126a68f6401a750451a226c7ac7e5"
+    }
+  ],
+  "metrics": {
+    "z1_sha256": "0304150600b8fdac26bb36208bd326decf56114e0b06fa6ac98055b3dbdb3437",
+    "z2_sha256": "76e7798ebca8d039dc57badda9c0555960edda5d6594ff7a1fc19c18c6397836",
+    "auc_g1": 0.9894745225,
+    "auc_g2": 0.9909923225,
+    "seed_anchors_found": 2737,
+    "seed_anchors_correct": 434,
+    "seed_anchor_precision": 0.1585677749360614,
+    "anchors_found": 2904,
+    "anchors_correct": 2335,
+    "anchor_precision": 0.8040633608815427,
+    "mapped": 5375,
+    "correct": 2979,
+    "chi": 0.03331879341005939,
+    "gamma": 0.5542325581395349,
+    "ignited": false
+  },
+  "seed": 0,
+  "arm": "B",
+  "w0_source": "composite_centrality_anchors",
+  "w0_uses_ground_truth": false,
+  "deterministic": true,
+  "gae_seed": 0,
+  "beta": 0.8,
+  "beta_nominal": 0.8,
+  "beta_mode": "nominal",
+  "pair_seed": 0,
+  "dataset": "gplus",
+  "phases": "123",
+  "params": {
+    "dim": 300,
+    "n_adv": 20000,
+    "n_anch": 5000,
+    "m": 50000
+  },
+  "config": {
+    "csls_k": 10,
+    "disc_hidden": 2048,
+    "disc_layers": 2,
+    "disc_dropout": 0.1,
+    "disc_input_dropout": 0.1,
+    "disc_leaky": 0.2,
+    "label_smooth": 0.2,
+    "adv_epochs": 5,
+    "adv_steps": 2000,
+    "refine_rounds": 5,
+    "ortho_beta": 0.01,
+    "normalize": "none",
+    "n_restarts": 1,
+    "skip_adversarial": true
+  },
+  "gae_epochs": 600,
+  "theta": 0.5,
+  "eccen_support": "all",
+  "matchable_nodes": 89409,
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 2447194,
+    "edges_u": 2448734,
+    "shared_edges": 488936,
+    "retention_a": 0.19996216790179344,
+    "retention_u": 0.20008800252649778,
+    "retention_predicted": 0.19999999999999996,
+    "overlap_ratio": 0.03995134939250067,
+    "overlap_predicted": 0.03999999999999998,
+    "overlap_sigma": 5.601512776101421e-05,
+    "jaccard": 0.11094551567146026,
+    "jaccard_predicted": 0.11111111111111108,
+    "beta": 0.8,
+    "beta_nominal": 0.8,
+    "beta_mode": "nominal",
+    "seed": 0,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 95018,
+    "nodes_u": 95006,
+    "isolated_dropped_a": 12596,
+    "isolated_dropped_u": 12608,
+    "matchable_nodes": 89409
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/pilot_gplus/gplus_combined_b80_s0",
+  "composite_csls_k": 10,
+  "run_id": "20261128T2330Z_gplus_combined_b80_s0_30197491",
+  "config_sha256": "30197491",
+  "hash_check": {
+    "rule": "Log 3 E3 hash rule",
+    "disk": {
+      "z1": "0304150600b8fdac26bb36208bd326decf56114e0b06fa6ac98055b3dbdb3437",
+      "z2": "76e7798ebca8d039dc57badda9c0555960edda5d6594ff7a1fc19c18c6397836"
+    },
+    "recorded": {
+      "z1": "0304150600b8fdac26bb36208bd326decf56114e0b06fa6ac98055b3dbdb3437",
+      "z2": "76e7798ebca8d039dc57badda9c0555960edda5d6594ff7a1fc19c18c6397836"
+    },
+    "used": {
+      "z1": "0304150600b8fdac26bb36208bd326decf56114e0b06fa6ac98055b3dbdb3437",
+      "z2": "76e7798ebca8d039dc57badda9c0555960edda5d6594ff7a1fc19c18c6397836"
+    },
+    "n_align_records": 1,
+    "align_seeds_found": [
+      0
+    ],
+    "distinct_align_hash_pairs": [
+      {
+        "z1": "0304150600b8fdac26bb36208bd326decf56114e0b06fa6ac98055b3dbdb3437",
+        "z2": "76e7798ebca8d039dc57badda9c0555960edda5d6594ff7a1fc19c18c6397836",
+        "align_seeds": [
+          0
+        ],
+        "run_ids": [
+          "20261128T2142Z_gplus_combined_b80_s0_5b790848"
+        ]
+      }
+    ],
+    "n_no_adversary_records": 0,
+    "arm_a_run_ids": [
+      "20261128T2142Z_gplus_combined_b80_s0_5b790848"
+    ],
+    "arm_d_run_ids": [],
+    "records_of_other_pair_content": 0,
+    "expect": {
+      "z1": null,
+      "z2": null
+    },
+    "flags": [
+      "align_seeds_incomplete"
+    ],
+    "verdict": "pass_flagged",
+    "records_dir": "/home/mmyatmau/Graph-De-Anonymization/results/runs",
+    "record_files_scanned": 1958
+  },
+  "refine_history": [
+    {
+      "round": 0,
+      "anchors": 2938,
+      "mean_cosine": 0.9642395973205566
+    },
+    {
+      "round": 1,
+      "anchors": 2960,
+      "mean_cosine": 0.9676998853683472
+    },
+    {
+      "round": 2,
+      "anchors": 2942,
+      "mean_cosine": 0.9681459665298462
+    },
+    {
+      "round": 3,
+      "anchors": 2917,
+      "mean_cosine": 0.9683962464332581
+    },
+    {
+      "round": 4,
+      "anchors": 2912,
+      "mean_cosine": 0.9687678217887878
+    },
+    {
+      "round": 5,
+      "anchors": 2904,
+      "mean_cosine": 0.9687665104866028
+    }
+  ],
+  "refine_scored": [
+    {
+      "round": 0,
+      "anchors": 2938,
+      "correct": 2290,
+      "precision": 0.7794417971409122
+    },
+    {
+      "round": 1,
+      "anchors": 2960,
+      "correct": 2381,
+      "precision": 0.8043918918918919
+    },
+    {
+      "round": 2,
+      "anchors": 2942,
+      "correct": 2370,
+      "precision": 0.8055744391570361
+    },
+    {
+      "round": 3,
+      "anchors": 2917,
+      "correct": 2346,
+      "precision": 0.8042509427494001
+    },
+    {
+      "round": 4,
+      "anchors": 2912,
+      "correct": 2339,
+      "precision": 0.803228021978022
+    },
+    {
+      "round": 5,
+      "anchors": 2904,
+      "correct": 2335,
+      "precision": 0.8040633608815427
+    }
+  ],
+  "status_exit": "ok",
+  "seconds": 10134.5,
+  "finished_utc": "2026-11-29T02:19:14+00:00"
+}
