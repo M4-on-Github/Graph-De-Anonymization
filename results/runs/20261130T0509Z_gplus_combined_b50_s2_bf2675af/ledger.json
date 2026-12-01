@@ -1,0 +1,17 @@
+{
+  "run_id": "20261130T0509Z_gplus_combined_b50_s2_bf2675af",
+  "started_utc": "2026-11-30T05:09:34+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b50_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.5982961992136304,
+  "chi": 0.5403047505228563,
+  "gamma": 0.8202600544299969,
+  "seconds": 25207.8,
+  "git": "57b8fe99f302",
+  "note": "G5 stage 3 row C12: anchor pool N_anch halved; pair gplus_combined_b50_s2, nominal beta 0.5, pair seed 2, driver task 2"
+}

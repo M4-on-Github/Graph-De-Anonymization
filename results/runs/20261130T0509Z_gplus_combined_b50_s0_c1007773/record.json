@@ -1,0 +1,182 @@
+{
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b50_s0",
+  "status": "exploratory",
+  "note": "G5 stage 3 row C12: anchor pool N_anch halved; pair gplus_combined_b50_s0, nominal beta 0.5, pair seed 0, driver task 0",
+  "supersedes": null,
+  "started_utc": "2026-11-30T05:09:24+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/scripts/g5_ablation_driver.py",
+    "--task-id",
+    "0",
+    "--side",
+    "C",
+    "--stage",
+    "3",
+    "--rows",
+    "C12",
+    "C2",
+    "--dataset",
+    "gplus",
+    "--betas",
+    "0.5",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--pair-root",
+    "runs/pilot_gplus",
+    "--status",
+    "exploratory"
+  ],
+  "git": {
+    "head": "57b8fe99f302",
+    "head_full": "57b8fe99f3029081e5f5ce2498105170f0d920e7",
+    "branch": "moe-dev",
+    "dirty": false,
+    "dirty_paths": [],
+    "untracked_inlined": [],
+    "untracked_hashed": [],
+    "diff_sha256": null,
+    "diff_bytes": 0
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-1-3",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": false
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/G1.edgelist",
+      "bytes": 72451675,
+      "sha256": "42a70318417c3a7573c73b06705c8f44fd81e95a4b801df215ff11260f604198"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/G2.edgelist",
+      "bytes": 72470368,
+      "sha256": "5ea09534bad02f59f4cb70b90483ac294bb38bcdaf77c3fb5d5c99fa2e3ac130"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/mapping.txt",
+      "bytes": 1189978,
+      "sha256": "cb10e08191514c18d80aad0fd385f535026227e0a44302cf6bdcbb47e995d0a0"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/stats.json",
+      "bytes": 671,
+      "sha256": "6758f21bf9bddf1c84402456f2e57459d1847a9d742997a0392cebbac399d8ee"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/out_mapping_ours_composite_centrality_ablation_20261130T0509Z_gplus_combined_b50_s0_c1007773.txt",
+      "bytes": 791269,
+      "sha256": "c02bcf3777e071c0febba6b0f0beb6332fe712424a3f72400824714bcc3c136d"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b50_s0/anchors_ours_composite_centrality_ablation_20261130T0509Z_gplus_combined_b50_s0_c1007773.txt",
+      "bytes": 18299,
+      "sha256": "d84455ec958ee743a511ae729c20cd9f88cabc0b170fc5f65800eb207327c58a"
+    }
+  ],
+  "metrics": {
+    "anchors_found": 1547,
+    "anchors_correct": 900,
+    "anchor_precision": 0.5817711700064642,
+    "mapped": 66805,
+    "correct": 54380,
+    "chi": 0.5413530840600486,
+    "gamma": 0.8140109273257989,
+    "candidate_keys": 50000,
+    "candidate_keys_matchable": 50000,
+    "candidate_hits": 16127,
+    "candidate_recall": 0.32254,
+    "candidate_recall_all": 0.32254,
+    "candidates_sha256": "78343768449ac150b1f937824d2d90ef18d74073f846415b9d576ad55c2d6331"
+  },
+  "seed": 0,
+  "beta": 0.5,
+  "dataset": "gplus",
+  "phases": "123",
+  "theta": 0.5,
+  "eccen_support": "all",
+  "csls_k": 10,
+  "n_anch": 2500,
+  "m": 50000,
+  "matchable_nodes": 100452,
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 6119857,
+    "edges_u": 6119311,
+    "shared_edges": 3060179,
+    "retention_a": 0.5000583823632151,
+    "retention_u": 0.5000137682690018,
+    "retention_predicted": 0.5,
+    "overlap_ratio": 0.25004965973582083,
+    "overlap_predicted": 0.25,
+    "overlap_sigma": 0.00012377711465263745,
+    "jaccard": 0.3333895486746961,
+    "jaccard_predicted": 0.3333333333333333,
+    "beta": 0.5,
+    "beta_nominal": 0.5,
+    "beta_mode": "nominal",
+    "seed": 0,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 103130,
+    "nodes_u": 103237,
+    "isolated_dropped_a": 4484,
+    "isolated_dropped_u": 4377,
+    "matchable_nodes": 100452
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/pilot_gplus/gplus_combined_b50_s0",
+  "ablation_row": "C12",
+  "ablation": {
+    "features": [
+      "degree",
+      "clustering",
+      "egonet_size",
+      "k_core",
+      "pagerank",
+      "eigenvector"
+    ],
+    "zscore": true,
+    "similarity": "csls",
+    "anchor_rule": "mutual",
+    "csls_k": 10,
+    "n_anch": 2500,
+    "m": 50000,
+    "phases": "123",
+    "theta": 0.5,
+    "eccen_support": "all"
+  },
+  "n_anch_default": 5000,
+  "features": [
+    "degree",
+    "clustering",
+    "egonet_size",
+    "k_core",
+    "pagerank",
+    "eigenvector"
+  ],
+  "zscore": true,
+  "similarity": "csls",
+  "anchor_rule": "mutual",
+  "run_id": "20261130T0509Z_gplus_combined_b50_s0_c1007773",
+  "config_sha256": "c1007773",
+  "status_exit": "ok",
+  "seconds": 26207.1,
+  "finished_utc": "2026-11-30T12:26:11+00:00"
+}
