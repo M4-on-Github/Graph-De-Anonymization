@@ -1,7 +1,7 @@
-
+import "../css/selectmethod.css"
 import { useState, useEffect } from 'react';
 
-function SelectMethod() {
+function SelectMethod({ onMethodSelect }) { //onMethodSelect is for sending confirm status to parent page Graph.jsx
   const [methods, setMethods] = useState({});
   const [selectedMethod, setSelectedMethod] = useState('');
 
@@ -21,11 +21,11 @@ function SelectMethod() {
   }, []);
 
   return (
-    <div>
+    <div className="options-container">
       <select
+        className="dropdown-button"
         value={selectedMethod}
         onChange={(e) => {
-          console.log("Selected:", e.target.value);
           setSelectedMethod(e.target.value);
         }}
       >
@@ -38,13 +38,20 @@ function SelectMethod() {
         ))}
       </select>
 
-      {selectedMethod && methods[selectedMethod] && (
-        <div>
-          <p>
-            {methods[selectedMethod].description}
-          </p>
-        </div>
-      )}
+      <div className="description">
+        <p>
+          {methods?.[selectedMethod]?.description ||
+            "No description available."}
+        </p>
+      </div>
+
+      <button
+        className="confirm-button"
+        onClick={() => onMethodSelect(selectedMethod)}
+        disabled={!selectedMethod}
+      >
+        Confirm
+      </button>
     </div>
   );
 }

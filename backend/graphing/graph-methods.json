@@ -1,6 +1,6 @@
 {
     "methods": {
-        "just-graph": {
+        "0 - Graph Only Visualization": {
             "description": "Graph both datasets as-is, no connecting algorithms.",
             "script": null},
         "accuracy-test": {
