@@ -6,6 +6,7 @@ import json
 app = Flask(__name__)
 CORS(app)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET_FOLDER = "cyto-datasets"
 
 @app.route('/cyto-datasets')
@@ -16,6 +17,23 @@ def get_datasets():
     ]
     return jsonify(files)
 
+@app.route('/graph-methods.json')
+def get_graph_methods():
+    file_path = os.path.join(
+        BASE_DIR,
+        '..',
+        'backend',
+        'graphing',
+        'graph-methods.json'
+    )
+
+    file_path = os.path.abspath(file_path)
+
+    
+    with open(file_path, 'r') as file:
+        data = json.load(file)
+
+    return jsonify(data)
 
 @app.route('/cyto-datasets/<filename>')
 def get_dataset(filename):

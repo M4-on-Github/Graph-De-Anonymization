@@ -1,10 +1,16 @@
-import CyGraph from "../components/CyGraph"
+import SelectGraph from "../components/SelectGraph";
+import SelectMethod from "../components/SelectMethod";
+import "../css/graphpage.css"
 
 function Graph() {
   return (
-    <div>
+    <div className="graph-page">
       <h1>Graph Datasets</h1>
-      <CyGraph></CyGraph>
+      <div className="graph-selection">
+        <SelectGraph></SelectGraph>
+        <SelectMethod></SelectMethod>
+        <SelectGraph></SelectGraph>
+      </div>
     </div>
   );
 }

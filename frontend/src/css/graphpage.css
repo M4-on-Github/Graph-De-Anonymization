@@ -1,0 +1,36 @@
+
+/* Main page */
+.graph-page {
+  width: 100%;
+  text-align: center;
+}
+
+/* Horizontal component layout */
+.graph-selection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+/* Individual components */
+.graph-selection > * {
+  flex: 0 1 300px;
+  min-width: 0;
+}
+
+/* Stack on columns in screen width too small */
+/*
+@media (max-width: 768px) {
+  .graph-selection {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .graph-selection > * {
+    width: 100%;
+    max-width: 300px;
+  }
+}*/
