@@ -1,0 +1,47 @@
+phase 1: cached embeddings (read only)
+  z1 0efaef5a  z2 3a69dac7
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9962
+W_0 source: composite_centrality_anchors
+  G5 row F111000: seeds read from the seed file
+  seed pairs 5/361  precision 0.0139
+phase 2: refinement from W_0
+W_0: Procrustes fit to 361 seed pairs
+    refine 0/5  anchors 229  mean cosine 0.6130
+    refine 1/5  anchors 227  mean cosine 0.7241
+    refine 2/5  anchors 243  mean cosine 0.7664
+    refine 3/5  anchors 253  mean cosine 0.7755
+    refine 4/5  anchors 249  mean cosine 0.7899
+    refine 5/5  anchors 248  mean cosine 0.8003
+phase 3: propagation
+  sweep   1  stage 0  +2 -> 250 mapped  2s
+  sweep   2  stage 0  +0 -> 250 mapped  2s
+  sweep   3  stage 1  +211 -> 461 mapped  3s
+  sweep   4  stage 1  +252 -> 713 mapped  5s
+  sweep   5  stage 1  +163 -> 876 mapped  7s
+  sweep   6  stage 1  +112 -> 988 mapped  9s
+  sweep   7  stage 1  +81 -> 1,069 mapped  11s
+  sweep   8  stage 1  +52 -> 1,121 mapped  12s
+  sweep   9  stage 1  +52 -> 1,173 mapped  13s
+  sweep  10  stage 1  +60 -> 1,233 mapped  14s
+  sweep  11  stage 1  +65 -> 1,298 mapped  15s
+  sweep  12  stage 1  +43 -> 1,341 mapped  16s
+  sweep  13  stage 1  +41 -> 1,382 mapped  17s
+  sweep  14  stage 1  +40 -> 1,422 mapped  18s
+  sweep  15  stage 1  +28 -> 1,450 mapped  19s
+  sweep  16  stage 1  +18 -> 1,468 mapped  20s
+  sweep  17  stage 1  +19 -> 1,487 mapped  21s
+  sweep  18  stage 1  +28 -> 1,515 mapped  21s
+  sweep  19  stage 1  +26 -> 1,541 mapped  22s
+  sweep  20  stage 1  +22 -> 1,563 mapped  23s
+  sweep  21  stage 1  +21 -> 1,584 mapped  23s
+  sweep  22  stage 1  +22 -> 1,606 mapped  24s
+  sweep  23  stage 1  +22 -> 1,628 mapped  24s
+  sweep  24  stage 1  +6 -> 1,634 mapped  24s
+  sweep  25  stage 1  +1 -> 1,635 mapped  25s
+  sweep  26  stage 1  +0 -> 1,635 mapped  25s
+
+  seed pairs       5/361  precision 0.0139
+  anchors (final)  2/248  precision 0.0081
+  de-anonymized    2/1,635 mapped  chi 0.0001  gamma 0.0012  ignited False
+  28s total

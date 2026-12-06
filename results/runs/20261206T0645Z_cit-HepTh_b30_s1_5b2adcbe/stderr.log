@@ -1,0 +1,46 @@
+phase 1: cached embeddings (read only)
+  z1 0efaef5a  z2 3a69dac7
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9962
+W_0 source: composite_centrality_anchors
+  G5 row F110000: seeds read from the seed file
+  seed pairs 4/384  precision 0.0104
+phase 2: refinement from W_0
+W_0: Procrustes fit to 384 seed pairs
+    refine 0/5  anchors 220  mean cosine 0.6081
+    refine 1/5  anchors 233  mean cosine 0.7140
+    refine 2/5  anchors 252  mean cosine 0.7486
+    refine 3/5  anchors 248  mean cosine 0.7717
+    refine 4/5  anchors 253  mean cosine 0.7820
+    refine 5/5  anchors 261  mean cosine 0.7935
+phase 3: propagation
+  sweep   1  stage 0  +6 -> 267 mapped  3s
+  sweep   2  stage 0  +0 -> 267 mapped  3s
+  sweep   3  stage 1  +183 -> 450 mapped  5s
+  sweep   4  stage 1  +184 -> 634 mapped  8s
+  sweep   5  stage 1  +116 -> 750 mapped  10s
+  sweep   6  stage 1  +91 -> 841 mapped  12s
+  sweep   7  stage 1  +73 -> 914 mapped  14s
+  sweep   8  stage 1  +64 -> 978 mapped  16s
+  sweep   9  stage 1  +44 -> 1,022 mapped  18s
+  sweep  10  stage 1  +37 -> 1,059 mapped  19s
+  sweep  11  stage 1  +41 -> 1,100 mapped  20s
+  sweep  12  stage 1  +40 -> 1,140 mapped  20s
+  sweep  13  stage 1  +25 -> 1,165 mapped  21s
+  sweep  14  stage 1  +15 -> 1,180 mapped  21s
+  sweep  15  stage 1  +18 -> 1,198 mapped  21s
+  sweep  16  stage 1  +10 -> 1,208 mapped  21s
+  sweep  17  stage 1  +6 -> 1,214 mapped  22s
+  sweep  18  stage 1  +1 -> 1,215 mapped  22s
+  sweep  19  stage 1  +2 -> 1,217 mapped  22s
+  sweep  20  stage 1  +5 -> 1,222 mapped  22s
+  sweep  21  stage 1  +3 -> 1,225 mapped  22s
+  sweep  22  stage 1  +2 -> 1,227 mapped  22s
+  sweep  23  stage 1  +2 -> 1,229 mapped  22s
+  sweep  24  stage 1  +3 -> 1,232 mapped  22s
+  sweep  25  stage 1  +0 -> 1,232 mapped  22s
+
+  seed pairs       4/384  precision 0.0104
+  anchors (final)  11/261  precision 0.0421
+  de-anonymized    39/1,232 mapped  chi 0.0015  gamma 0.0317  ignited False
+  25s total

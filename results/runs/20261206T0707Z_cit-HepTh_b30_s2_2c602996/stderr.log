@@ -1,0 +1,46 @@
+phase 1: cached embeddings (read only)
+  z1 ea1bd122  z2 bef7c560
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9965  G2 0.9958
+W_0 source: composite_centrality_anchors
+  G5 row F111000: seeds read from the seed file
+  seed pairs 7/345  precision 0.0203
+phase 2: refinement from W_0
+W_0: Procrustes fit to 345 seed pairs
+    refine 0/5  anchors 223  mean cosine 0.6196
+    refine 1/5  anchors 231  mean cosine 0.7037
+    refine 2/5  anchors 261  mean cosine 0.7529
+    refine 3/5  anchors 268  mean cosine 0.7840
+    refine 4/5  anchors 269  mean cosine 0.8069
+    refine 5/5  anchors 274  mean cosine 0.8163
+phase 3: propagation
+  sweep   1  stage 0  +2 -> 276 mapped  4s
+  sweep   2  stage 0  +0 -> 276 mapped  5s
+  sweep   3  stage 1  +186 -> 462 mapped  7s
+  sweep   4  stage 1  +175 -> 637 mapped  11s
+  sweep   5  stage 1  +96 -> 733 mapped  15s
+  sweep   6  stage 1  +33 -> 766 mapped  18s
+  sweep   7  stage 1  +27 -> 793 mapped  20s
+  sweep   8  stage 1  +21 -> 814 mapped  21s
+  sweep   9  stage 1  +25 -> 839 mapped  21s
+  sweep  10  stage 1  +28 -> 867 mapped  22s
+  sweep  11  stage 1  +21 -> 888 mapped  22s
+  sweep  12  stage 1  +18 -> 906 mapped  23s
+  sweep  13  stage 1  +20 -> 926 mapped  25s
+  sweep  14  stage 1  +22 -> 948 mapped  27s
+  sweep  15  stage 1  +14 -> 962 mapped  29s
+  sweep  16  stage 1  +11 -> 973 mapped  30s
+  sweep  17  stage 1  +6 -> 979 mapped  30s
+  sweep  18  stage 1  +5 -> 984 mapped  30s
+  sweep  19  stage 1  +10 -> 994 mapped  30s
+  sweep  20  stage 1  +11 -> 1,005 mapped  30s
+  sweep  21  stage 1  +7 -> 1,012 mapped  30s
+  sweep  22  stage 1  +6 -> 1,018 mapped  30s
+  sweep  23  stage 1  +8 -> 1,026 mapped  30s
+  sweep  24  stage 1  +3 -> 1,029 mapped  30s
+  sweep  25  stage 1  +0 -> 1,029 mapped  30s
+
+  seed pairs       7/345  precision 0.0203
+  anchors (final)  31/274  precision 0.1131
+  de-anonymized    52/1,029 mapped  chi 0.0020  gamma 0.0505  ignited False
+  33s total

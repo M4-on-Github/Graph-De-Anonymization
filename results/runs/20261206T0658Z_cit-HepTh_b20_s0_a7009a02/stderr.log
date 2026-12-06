@@ -1,0 +1,43 @@
+pair cit-HepTh_b20_s0  beta=0.2  G1 27,388n  G2 27,412n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 377 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,412: 4.3s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +0 -> 377 mapped  9s
+  sweep   2  stage 1  +175 -> 552 mapped  16s
+  sweep   3  stage 1  +98 -> 650 mapped  26s
+  sweep   4  stage 1  +54 -> 704 mapped  34s
+  sweep   5  stage 1  +31 -> 735 mapped  39s
+  sweep   6  stage 1  +32 -> 767 mapped  40s
+  sweep   7  stage 1  +26 -> 793 mapped  41s
+  sweep   8  stage 1  +38 -> 831 mapped  42s
+  sweep   9  stage 1  +18 -> 849 mapped  43s
+  sweep  10  stage 1  +18 -> 867 mapped  44s
+  sweep  11  stage 1  +15 -> 882 mapped  44s
+  sweep  12  stage 1  +15 -> 897 mapped  45s
+  sweep  13  stage 1  +10 -> 907 mapped  46s
+  sweep  14  stage 1  +21 -> 928 mapped  46s
+  sweep  15  stage 1  +20 -> 948 mapped  47s
+  sweep  16  stage 1  +22 -> 970 mapped  47s
+  sweep  17  stage 1  +13 -> 983 mapped  48s
+  sweep  18  stage 1  +9 -> 992 mapped  48s
+  sweep  19  stage 1  +11 -> 1,003 mapped  48s
+  sweep  20  stage 1  +7 -> 1,010 mapped  48s
+  sweep  21  stage 1  +12 -> 1,022 mapped  48s
+  sweep  22  stage 1  +12 -> 1,034 mapped  48s
+  sweep  23  stage 1  +17 -> 1,051 mapped  48s
+  sweep  24  stage 1  +13 -> 1,064 mapped  49s
+  sweep  25  stage 1  +13 -> 1,077 mapped  53s
+  sweep  26  stage 1  +8 -> 1,085 mapped  53s
+  sweep  27  stage 1  +9 -> 1,094 mapped  54s
+  sweep  28  stage 1  +11 -> 1,105 mapped  55s
+  sweep  29  stage 1  +15 -> 1,120 mapped  56s
+  sweep  30  stage 1  +12 -> 1,132 mapped  60s
+  sweep  31  stage 1  +8 -> 1,140 mapped  60s
+  sweep  32  stage 1  +3 -> 1,143 mapped  60s
+  sweep  33  stage 1  +6 -> 1,149 mapped  60s
+  sweep  34  stage 1  +4 -> 1,153 mapped  60s
+  sweep  35  stage 1  +1 -> 1,154 mapped  60s
+  sweep  36  stage 1  +0 -> 1,154 mapped  60s

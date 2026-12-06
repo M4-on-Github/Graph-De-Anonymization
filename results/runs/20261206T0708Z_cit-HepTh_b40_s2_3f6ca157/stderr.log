@@ -1,0 +1,56 @@
+phase 1: cached embeddings (read only)
+  z1 054b9ee9  z2 5eefc951
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9965  G2 0.9968
+W_0 source: composite_centrality_anchors
+  G5 row F101011: seeds read from the seed file
+  seed pairs 35/496  precision 0.0706
+phase 2: refinement from W_0
+W_0: Procrustes fit to 496 seed pairs
+    refine 0/5  anchors 272  mean cosine 0.7542
+    refine 1/5  anchors 406  mean cosine 0.8687
+    refine 2/5  anchors 622  mean cosine 0.9078
+    refine 3/5  anchors 740  mean cosine 0.9389
+    refine 4/5  anchors 754  mean cosine 0.9415
+    refine 5/5  anchors 751  mean cosine 0.9417
+phase 3: propagation
+  sweep   1  stage 0  +2,000 -> 2,751 mapped  9s
+  sweep   2  stage 0  +2,046 -> 4,797 mapped  16s
+  sweep   3  stage 0  +1,025 -> 5,822 mapped  20s
+  sweep   4  stage 0  +449 -> 6,271 mapped  24s
+  sweep   5  stage 0  +187 -> 6,458 mapped  26s
+  sweep   6  stage 0  +57 -> 6,515 mapped  29s
+  sweep   7  stage 0  +39 -> 6,554 mapped  31s
+  sweep   8  stage 0  +9 -> 6,563 mapped  32s
+  sweep   9  stage 0  +10 -> 6,573 mapped  33s
+  sweep  10  stage 0  +3 -> 6,576 mapped  34s
+  sweep  11  stage 0  +6 -> 6,582 mapped  34s
+  sweep  12  stage 0  +2 -> 6,584 mapped  35s
+  sweep  13  stage 0  +1 -> 6,585 mapped  35s
+  sweep  14  stage 0  +0 -> 6,585 mapped  35s
+  sweep  15  stage 1  +4,002 -> 10,587 mapped  38s
+  sweep  16  stage 1  +2,323 -> 12,910 mapped  39s
+  sweep  17  stage 1  +1,306 -> 14,216 mapped  40s
+  sweep  18  stage 1  +794 -> 15,010 mapped  41s
+  sweep  19  stage 1  +482 -> 15,492 mapped  41s
+  sweep  20  stage 1  +303 -> 15,795 mapped  41s
+  sweep  21  stage 1  +179 -> 15,974 mapped  41s
+  sweep  22  stage 1  +138 -> 16,112 mapped  42s
+  sweep  23  stage 1  +76 -> 16,188 mapped  42s
+  sweep  24  stage 1  +54 -> 16,242 mapped  42s
+  sweep  25  stage 1  +43 -> 16,285 mapped  42s
+  sweep  26  stage 1  +37 -> 16,322 mapped  42s
+  sweep  27  stage 1  +15 -> 16,337 mapped  42s
+  sweep  28  stage 1  +11 -> 16,348 mapped  42s
+  sweep  29  stage 1  +7 -> 16,355 mapped  42s
+  sweep  30  stage 1  +2 -> 16,357 mapped  42s
+  sweep  31  stage 1  +2 -> 16,359 mapped  42s
+  sweep  32  stage 1  +1 -> 16,360 mapped  42s
+  sweep  33  stage 1  +2 -> 16,362 mapped  42s
+  sweep  34  stage 1  +1 -> 16,363 mapped  42s
+  sweep  35  stage 1  +0 -> 16,363 mapped  42s
+
+  seed pairs       35/496  precision 0.0706
+  anchors (final)  702/751  precision 0.9348
+  de-anonymized    13,040/16,363 mapped  chi 0.4999  gamma 0.7969  ignited True
+  45s total

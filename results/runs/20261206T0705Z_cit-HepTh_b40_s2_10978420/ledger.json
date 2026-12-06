@@ -1,0 +1,17 @@
+{
+  "run_id": "20261206T0705Z_cit-HepTh_b40_s2_10978420",
+  "started_utc": "2026-12-06T07:05:58+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b40_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.4,
+  "n_restarts": null,
+  "anchor_precision": 0.9431968295904888,
+  "chi": 0.5055589633491796,
+  "gamma": 0.797906456102136,
+  "seconds": 47.1,
+  "git": "d10da51660a4+dirty",
+  "note": "G7 stage 2 row F110101: seeds: the composite anchors of features degree, clustering, k_core, eigenvector (no ground truth); pair cit-HepTh_b40_s2, nominal beta 0.4, pair seed 2, driver task 11"
+}

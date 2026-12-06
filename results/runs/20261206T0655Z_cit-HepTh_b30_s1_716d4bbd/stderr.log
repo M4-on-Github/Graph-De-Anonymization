@@ -1,0 +1,46 @@
+phase 1: cached embeddings (read only)
+  z1 0efaef5a  z2 3a69dac7
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9962
+W_0 source: composite_centrality_anchors
+  G5 row F000011: seeds read from the seed file
+  seed pairs 6/391  precision 0.0153
+phase 2: refinement from W_0
+W_0: Procrustes fit to 391 seed pairs
+    refine 0/5  anchors 248  mean cosine 0.6569
+    refine 1/5  anchors 242  mean cosine 0.7449
+    refine 2/5  anchors 250  mean cosine 0.7792
+    refine 3/5  anchors 263  mean cosine 0.7935
+    refine 4/5  anchors 262  mean cosine 0.7973
+    refine 5/5  anchors 253  mean cosine 0.8020
+phase 3: propagation
+  sweep   1  stage 0  +5 -> 258 mapped  4s
+  sweep   2  stage 0  +1 -> 259 mapped  5s
+  sweep   3  stage 0  +0 -> 259 mapped  6s
+  sweep   4  stage 1  +177 -> 436 mapped  8s
+  sweep   5  stage 1  +158 -> 594 mapped  11s
+  sweep   6  stage 1  +124 -> 718 mapped  14s
+  sweep   7  stage 1  +85 -> 803 mapped  17s
+  sweep   8  stage 1  +57 -> 860 mapped  19s
+  sweep   9  stage 1  +61 -> 921 mapped  22s
+  sweep  10  stage 1  +55 -> 976 mapped  24s
+  sweep  11  stage 1  +31 -> 1,007 mapped  25s
+  sweep  12  stage 1  +33 -> 1,040 mapped  27s
+  sweep  13  stage 1  +31 -> 1,071 mapped  29s
+  sweep  14  stage 1  +21 -> 1,092 mapped  30s
+  sweep  15  stage 1  +36 -> 1,128 mapped  32s
+  sweep  16  stage 1  +27 -> 1,155 mapped  33s
+  sweep  17  stage 1  +29 -> 1,184 mapped  34s
+  sweep  18  stage 1  +23 -> 1,207 mapped  35s
+  sweep  19  stage 1  +13 -> 1,220 mapped  35s
+  sweep  20  stage 1  +15 -> 1,235 mapped  36s
+  sweep  21  stage 1  +10 -> 1,245 mapped  36s
+  sweep  22  stage 1  +11 -> 1,256 mapped  36s
+  sweep  23  stage 1  +6 -> 1,262 mapped  36s
+  sweep  24  stage 1  +1 -> 1,263 mapped  36s
+  sweep  25  stage 1  +0 -> 1,263 mapped  36s
+
+  seed pairs       6/391  precision 0.0153
+  anchors (final)  2/253  precision 0.0079
+  de-anonymized    6/1,263 mapped  chi 0.0002  gamma 0.0048  ignited False
+  39s total

@@ -1,0 +1,400 @@
+{
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b10_s2",
+  "status": "exploratory",
+  "note": "G7 stage 2 row F100001: seeds: the composite anchors of features degree, eigenvector (no ground truth); pair cit-HepTh_b10_s2, nominal beta 0.1, pair seed 2, driver task 2",
+  "supersedes": null,
+  "started_utc": "2026-12-06T05:58:31+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/scripts/g5_ablation_driver.py",
+    "--task-id",
+    "2",
+    "--side",
+    "B",
+    "--stage",
+    "2",
+    "--dataset",
+    "hepth",
+    "--betas",
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--pair-root",
+    "runs/sweep_nominal",
+    "--status",
+    "exploratory",
+    "--feature-subsets",
+    "all",
+    "--entry",
+    "G7",
+    "--device",
+    "cuda"
+  ],
+  "git": {
+    "head": "d10da51660a4",
+    "head_full": "d10da51660a4bba305ee02fc48ee1a385e7902fc",
+    "branch": "moe-dev",
+    "dirty": false,
+    "dirty_paths": [],
+    "untracked_inlined": [],
+    "untracked_hashed": [],
+    "diff_sha256": null,
+    "diff_bytes": 0
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-0-17",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": true,
+      "device": "NVIDIA RTX 6000 Ada Generation",
+      "capability": "8.9",
+      "version": "13.0"
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/G1.edgelist",
+      "bytes": 3555418,
+      "sha256": "b862573acd4983dfe5ca622b5c1bd6f9213380e4d02976875674aa0ae00c2b21"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/G2.edgelist",
+      "bytes": 3545264,
+      "sha256": "cb66d3f74cee9fbbe66600501153e1d967125a91fb8f6e3b5efdc453a5b3bd15"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/mapping.txt",
+      "bytes": 306933,
+      "sha256": "a3d5065aa10d52b83b18d1b8684e9f77d39b4554679e37f726877fbcfbbb5cfc"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/stats.json",
+      "bytes": 658,
+      "sha256": "e8535749d0ed2ca5437b02b7b8851ac27a1890ae8fc39b6f6d6a8dc907f2e4aa"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/Z1.npz",
+      "bytes": 3340684,
+      "sha256": "ad78c223888fdd50f6367d7a729f27ab9951a591509b5777f91c37d9ea5b9600"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/Z2.npz",
+      "bytes": 3340341,
+      "sha256": "82399fa290e5b8ef68d8e57275a5ac589227a57d6837fed4c0471cd4db9dd71f"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/g7_seeds/F100001.txt",
+      "bytes": 4494,
+      "sha256": "7a4da45064f5214176690d9d7bd0bbb5f457e3bc9aecc88a266a62d102c964fe"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/g7_seeds/F100001.txt.meta.json",
+      "bytes": 933,
+      "sha256": "5218cdd98e0e1814e2c9408951b6b8f4553fd7a075b2f7b5d911faf926a976b3"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/out_mapping_adv_gd_w_control_ablation_20261206T0558Z_cit-HepTh_b10_s2_96a6f82d.txt",
+      "bytes": 284785,
+      "sha256": "4f8d532d8dbbd05f3e3d87ac2392b162f9e0d942d420253a376d946b4ad7ccf9"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/seed_anchors_adv_gd_w_control_ablation_20261206T0558Z_cit-HepTh_b10_s2_96a6f82d.txt",
+      "bytes": 4494,
+      "sha256": "7a4da45064f5214176690d9d7bd0bbb5f457e3bc9aecc88a266a62d102c964fe"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b10_s2/anchors_adv_gd_w_control_ablation_20261206T0558Z_cit-HepTh_b10_s2_96a6f82d.txt",
+      "bytes": 3209,
+      "sha256": "0a8797b8d713204b6f77a2063004d482ce03e8a8071e70a264912d78acd7e0ad"
+    }
+  ],
+  "metrics": {
+    "z1_sha256": "d075eb149b6c95ce5f6f052c320377ddb61346b17458b01952bb5d9945860e24",
+    "z2_sha256": "a43c36dccda11b8f9c44a801e7171137abdb2ff1e496700091b9f0d28cd5acba",
+    "auc_g1": 0.995577975,
+    "auc_g2": 0.9958527525,
+    "seed_anchors_found": 403,
+    "seed_anchors_correct": 13,
+    "seed_anchor_precision": 0.03225806451612903,
+    "anchors_found": 287,
+    "anchors_correct": 45,
+    "anchor_precision": 0.156794425087108,
+    "mapped": 25443,
+    "correct": 23785,
+    "chi": 0.8674325309992706,
+    "gamma": 0.9348347286090477,
+    "ignited": true,
+    "propagated_anchors_found": 287,
+    "propagated_anchors_correct": 45,
+    "candidate_keys": 10000,
+    "candidate_keys_matchable": 10000,
+    "candidate_hits": 735,
+    "candidate_recall": 0.0735,
+    "candidate_recall_all": 0.0735,
+    "candidates_sha256": "0dbca4323332f88d703023d2d8fa07669c3f6ef85e9599d5a8d52715dfb6f6a3"
+  },
+  "seed": 0,
+  "arm": "B",
+  "w0_source": "seed_file",
+  "w0_uses_ground_truth": false,
+  "deterministic": true,
+  "gae_seed": 0,
+  "beta": 0.1,
+  "beta_nominal": 0.1,
+  "beta_mode": "nominal",
+  "pair_seed": 2,
+  "dataset": "hepth",
+  "phases": "123",
+  "params": {
+    "dim": 32,
+    "n_adv": 5000,
+    "n_anch": 1000,
+    "m": 10000
+  },
+  "config": {
+    "csls_k": 10,
+    "disc_hidden": 2048,
+    "disc_layers": 2,
+    "disc_dropout": 0.1,
+    "disc_input_dropout": 0.1,
+    "disc_leaky": 0.2,
+    "label_smooth": 0.2,
+    "adv_epochs": 5,
+    "adv_steps": 2000,
+    "refine_rounds": 5,
+    "ortho_beta": 0.01,
+    "normalize": "none",
+    "n_restarts": 1,
+    "skip_adversarial": true
+  },
+  "gae_epochs": 600,
+  "theta": 0.5,
+  "eccen_support": "all",
+  "matchable_nodes": 27420,
+  "pair_stats": {
+    "parent_edges": 352285,
+    "edges_a": 317226,
+    "edges_u": 316995,
+    "shared_edges": 285335,
+    "retention_a": 0.9004811445278681,
+    "retention_u": 0.8998254254367912,
+    "retention_predicted": 0.9,
+    "overlap_ratio": 0.8099550080190755,
+    "overlap_predicted": 0.81,
+    "overlap_sigma": 0.0006609555201672018,
+    "jaccard": 0.8178459439473066,
+    "jaccard_predicted": 0.8181818181818181,
+    "beta": 0.1,
+    "beta_nominal": 0.1,
+    "beta_mode": "nominal",
+    "seed": 2,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 27769,
+    "nodes_a": 27588,
+    "nodes_u": 27591,
+    "isolated_dropped_a": 181,
+    "isolated_dropped_u": 178,
+    "matchable_nodes": 27420
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s2",
+  "composite_csls_k": 10,
+  "ablation_row": "F100001",
+  "ablation": {
+    "arm": "B",
+    "phases": "123",
+    "refine_rounds": 5,
+    "seed_file": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s2/g7_seeds/F100001.txt",
+    "seed_file_sha256": "7a4da45064f5214176690d9d7bd0bbb5f457e3bc9aecc88a266a62d102c964fe",
+    "w0_uses_ground_truth": false,
+    "candidates_from": "embeddings",
+    "anchors_from": "refined",
+    "csls_k": 10,
+    "n_anch": 1000,
+    "m": 10000,
+    "theta": 0.5,
+    "eccen_support": "all"
+  },
+  "refine_rounds": 5,
+  "candidates_from": "embeddings",
+  "anchors_from": "refined",
+  "device_requested": "cuda",
+  "seed_file": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s2/g7_seeds/F100001.txt",
+  "seed_file_sha256": "7a4da45064f5214176690d9d7bd0bbb5f457e3bc9aecc88a266a62d102c964fe",
+  "seed_file_meta": {
+    "csls_k": 10,
+    "dataset": "hepth",
+    "features": [
+      "degree",
+      "eigenvector"
+    ],
+    "git": "d10da51660a4",
+    "inputs_sha256": {
+      "G1.edgelist": "b862573acd4983dfe5ca622b5c1bd6f9213380e4d02976875674aa0ae00c2b21",
+      "G2.edgelist": "cb66d3f74cee9fbbe66600501153e1d967125a91fb8f6e3b5efdc453a5b3bd15",
+      "mapping.txt": "a3d5065aa10d52b83b18d1b8684e9f77d39b4554679e37f726877fbcfbbb5cfc"
+    },
+    "kind": "g7_seed_file",
+    "n_anch": 1000,
+    "n_kept": 403,
+    "pair": "cit-HepTh_b10_s2",
+    "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s2",
+    "row": "F100001",
+    "rule": "composite_anchors_of_feature_subset",
+    "script": "scripts/g5_seed_files.py",
+    "sha256": "7a4da45064f5214176690d9d7bd0bbb5f457e3bc9aecc88a266a62d102c964fe",
+    "source": "w_control.composite_seed_pairs(..., features=...) (arm B seeds from these columns of the composite fingerprint)",
+    "uses_ground_truth": false
+  },
+  "run_id": "20261206T0558Z_cit-HepTh_b10_s2_96a6f82d",
+  "config_sha256": "96a6f82d",
+  "hash_check": {
+    "rule": "Log 3 E3 hash rule",
+    "disk": {
+      "z1": "d075eb149b6c95ce5f6f052c320377ddb61346b17458b01952bb5d9945860e24",
+      "z2": "a43c36dccda11b8f9c44a801e7171137abdb2ff1e496700091b9f0d28cd5acba"
+    },
+    "recorded": {
+      "z1": "d075eb149b6c95ce5f6f052c320377ddb61346b17458b01952bb5d9945860e24",
+      "z2": "a43c36dccda11b8f9c44a801e7171137abdb2ff1e496700091b9f0d28cd5acba"
+    },
+    "used": {
+      "z1": "d075eb149b6c95ce5f6f052c320377ddb61346b17458b01952bb5d9945860e24",
+      "z2": "a43c36dccda11b8f9c44a801e7171137abdb2ff1e496700091b9f0d28cd5acba"
+    },
+    "n_align_records": 4,
+    "align_seeds_found": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "distinct_align_hash_pairs": [
+      {
+        "z1": "d075eb149b6c95ce5f6f052c320377ddb61346b17458b01952bb5d9945860e24",
+        "z2": "a43c36dccda11b8f9c44a801e7171137abdb2ff1e496700091b9f0d28cd5acba",
+        "align_seeds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "run_ids": [
+          "20261029T0055Z_cit-HepTh_b10_s2_622660a3",
+          "20261029T0106Z_cit-HepTh_b10_s2_ca085927",
+          "20261029T0112Z_cit-HepTh_b10_s2_11798146",
+          "20261029T0117Z_cit-HepTh_b10_s2_15b40279"
+        ]
+      }
+    ],
+    "n_no_adversary_records": 1,
+    "arm_a_run_ids": [
+      "20261029T0055Z_cit-HepTh_b10_s2_622660a3",
+      "20261029T0106Z_cit-HepTh_b10_s2_ca085927",
+      "20261029T0112Z_cit-HepTh_b10_s2_11798146",
+      "20261029T0117Z_cit-HepTh_b10_s2_15b40279"
+    ],
+    "arm_d_run_ids": [
+      "20261123T0333Z_cit-HepTh_b10_s2_2076d3b7"
+    ],
+    "records_of_other_pair_content": 0,
+    "expect": {
+      "z1": null,
+      "z2": null
+    },
+    "flags": [],
+    "verdict": "pass",
+    "records_dir": "/home/mmyatmau/Graph-De-Anonymization/results/runs",
+    "record_files_scanned": 2674
+  },
+  "refine_history": [
+    {
+      "round": 0,
+      "anchors": 220,
+      "mean_cosine": 0.6671284437179565
+    },
+    {
+      "round": 1,
+      "anchors": 257,
+      "mean_cosine": 0.7498136162757874
+    },
+    {
+      "round": 2,
+      "anchors": 259,
+      "mean_cosine": 0.7837113738059998
+    },
+    {
+      "round": 3,
+      "anchors": 259,
+      "mean_cosine": 0.8056801557540894
+    },
+    {
+      "round": 4,
+      "anchors": 276,
+      "mean_cosine": 0.813579797744751
+    },
+    {
+      "round": 5,
+      "anchors": 287,
+      "mean_cosine": 0.826165497303009
+    }
+  ],
+  "refine_scored": [
+    {
+      "round": 0,
+      "anchors": 220,
+      "correct": 12,
+      "precision": 0.05454545454545454
+    },
+    {
+      "round": 1,
+      "anchors": 257,
+      "correct": 13,
+      "precision": 0.05058365758754864
+    },
+    {
+      "round": 2,
+      "anchors": 259,
+      "correct": 18,
+      "precision": 0.0694980694980695
+    },
+    {
+      "round": 3,
+      "anchors": 259,
+      "correct": 25,
+      "precision": 0.09652509652509653
+    },
+    {
+      "round": 4,
+      "anchors": 276,
+      "correct": 36,
+      "precision": 0.13043478260869565
+    },
+    {
+      "round": 5,
+      "anchors": 287,
+      "correct": 45,
+      "precision": 0.156794425087108
+    }
+  ],
+  "status_exit": "ok",
+  "seconds": 81.8,
+  "finished_utc": "2026-12-06T05:59:53+00:00"
+}

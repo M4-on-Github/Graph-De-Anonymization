@@ -1,0 +1,48 @@
+phase 1: cached embeddings (read only)
+  z1 071f9154  z2 17d41765
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9962  G2 0.9967
+W_0 source: composite_centrality_anchors
+  G5 row F010011: seeds read from the seed file
+  seed pairs 19/480  precision 0.0396
+phase 2: refinement from W_0
+W_0: Procrustes fit to 480 seed pairs
+    refine 0/5  anchors 249  mean cosine 0.6856
+    refine 1/5  anchors 260  mean cosine 0.7791
+    refine 2/5  anchors 304  mean cosine 0.8056
+    refine 3/5  anchors 311  mean cosine 0.8310
+    refine 4/5  anchors 322  mean cosine 0.8384
+    refine 5/5  anchors 335  mean cosine 0.8449
+phase 3: propagation
+  sweep   1  stage 0  +13 -> 348 mapped  3s
+  sweep   2  stage 0  +1 -> 349 mapped  4s
+  sweep   3  stage 0  +0 -> 349 mapped  5s
+  sweep   4  stage 1  +254 -> 603 mapped  6s
+  sweep   5  stage 1  +220 -> 823 mapped  9s
+  sweep   6  stage 1  +105 -> 928 mapped  11s
+  sweep   7  stage 1  +56 -> 984 mapped  14s
+  sweep   8  stage 1  +17 -> 1,001 mapped  15s
+  sweep   9  stage 1  +28 -> 1,029 mapped  16s
+  sweep  10  stage 1  +23 -> 1,052 mapped  17s
+  sweep  11  stage 1  +17 -> 1,069 mapped  19s
+  sweep  12  stage 1  +18 -> 1,087 mapped  20s
+  sweep  13  stage 1  +25 -> 1,112 mapped  22s
+  sweep  14  stage 1  +11 -> 1,123 mapped  23s
+  sweep  15  stage 1  +11 -> 1,134 mapped  24s
+  sweep  16  stage 1  +16 -> 1,150 mapped  26s
+  sweep  17  stage 1  +17 -> 1,167 mapped  27s
+  sweep  18  stage 1  +21 -> 1,188 mapped  29s
+  sweep  19  stage 1  +17 -> 1,205 mapped  30s
+  sweep  20  stage 1  +13 -> 1,218 mapped  31s
+  sweep  21  stage 1  +14 -> 1,232 mapped  33s
+  sweep  22  stage 1  +18 -> 1,250 mapped  34s
+  sweep  23  stage 1  +11 -> 1,261 mapped  36s
+  sweep  24  stage 1  +8 -> 1,269 mapped  37s
+  sweep  25  stage 1  +9 -> 1,278 mapped  38s
+  sweep  26  stage 1  +5 -> 1,283 mapped  39s
+  sweep  27  stage 1  +0 -> 1,283 mapped  40s
+
+  seed pairs       19/480  precision 0.0396
+  anchors (final)  128/335  precision 0.3821
+  de-anonymized    258/1,283 mapped  chi 0.0101  gamma 0.2011  ignited False
+  44s total

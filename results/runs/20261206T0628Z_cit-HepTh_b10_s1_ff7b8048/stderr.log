@@ -1,0 +1,45 @@
+pair cit-HepTh_b10_s1  beta=0.1  G1 27,596n  G2 27,619n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 401 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,619: 4.5s
+    fingerprints + anchors + candidates: 5s
+  sweep   1  stage 0  +0 -> 401 mapped  7s
+  sweep   2  stage 1  +196 -> 597 mapped  12s
+  sweep   3  stage 1  +170 -> 767 mapped  18s
+  sweep   4  stage 1  +118 -> 885 mapped  25s
+  sweep   5  stage 1  +68 -> 953 mapped  31s
+  sweep   6  stage 1  +54 -> 1,007 mapped  35s
+  sweep   7  stage 1  +61 -> 1,068 mapped  37s
+  sweep   8  stage 1  +47 -> 1,115 mapped  39s
+  sweep   9  stage 1  +41 -> 1,156 mapped  41s
+  sweep  10  stage 1  +32 -> 1,188 mapped  43s
+  sweep  11  stage 1  +16 -> 1,204 mapped  44s
+  sweep  12  stage 1  +25 -> 1,229 mapped  44s
+  sweep  13  stage 1  +26 -> 1,255 mapped  45s
+  sweep  14  stage 1  +22 -> 1,277 mapped  46s
+  sweep  15  stage 1  +13 -> 1,290 mapped  46s
+  sweep  16  stage 1  +15 -> 1,305 mapped  46s
+  sweep  17  stage 1  +10 -> 1,315 mapped  46s
+  sweep  18  stage 1  +14 -> 1,329 mapped  46s
+  sweep  19  stage 1  +22 -> 1,351 mapped  47s
+  sweep  20  stage 1  +18 -> 1,369 mapped  47s
+  sweep  21  stage 1  +19 -> 1,388 mapped  49s
+  sweep  22  stage 1  +37 -> 1,425 mapped  50s
+  sweep  23  stage 1  +23 -> 1,448 mapped  52s
+  sweep  24  stage 1  +26 -> 1,474 mapped  53s
+  sweep  25  stage 1  +23 -> 1,497 mapped  56s
+  sweep  26  stage 1  +10 -> 1,507 mapped  57s
+  sweep  27  stage 1  +6 -> 1,513 mapped  57s
+  sweep  28  stage 1  +4 -> 1,517 mapped  57s
+  sweep  29  stage 1  +1 -> 1,518 mapped  57s
+  sweep  30  stage 1  +2 -> 1,520 mapped  57s
+  sweep  31  stage 1  +1 -> 1,521 mapped  57s
+  sweep  32  stage 1  +3 -> 1,524 mapped  57s
+  sweep  33  stage 1  +3 -> 1,527 mapped  57s
+  sweep  34  stage 1  +6 -> 1,533 mapped  57s
+  sweep  35  stage 1  +7 -> 1,540 mapped  57s
+  sweep  36  stage 1  +3 -> 1,543 mapped  57s
+  sweep  37  stage 1  +1 -> 1,544 mapped  57s
+  sweep  38  stage 1  +0 -> 1,544 mapped  57s
