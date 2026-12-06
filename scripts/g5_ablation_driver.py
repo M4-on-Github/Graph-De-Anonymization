@@ -30,6 +30,18 @@ The rows (Tables G5.S3, G5.S4; each changes one component, the rest is default):
 The seed files of B3-B6 are made in the task (scripts/g5_seed_files.py, under
 <pair>/g5_seeds/) from the same composite seeds B0 uses.
 
+G7 feature-subset rows, both sides, any stage: F<mask>, where <mask> is six 0/1
+characters in FEATURES order (degree, clustering, egonet_size, k_core, pagerank,
+eigenvector) with at least two 1s (57 rows; e.g. F100010 = degree + pagerank).
+Side C runs composite_centrality.run(features=<subset>); side B runs default arm B
+seeded with the composite anchors of that subset (no ground truth), from the seed
+file <pair>/g7_seeds/F<mask>.txt made in the task. F111111 is C0 / B0 and F011111
+is C1 (and so on for C2-C6). --feature-subsets all appends the 57 rows to --rows
+in a fixed order: number of features descending, then mask descending
+(F111111, F111110, F111101, ..., F011111, F111100, ..., F000011);
+--feature-subsets 6 5 keeps those sizes only. --entry G7 puts "G7" in place of
+"G5" in the record notes.
+
 The plan is beta x pair seed (beta-major), rebuilt identically by every array task
 from the same flags; --task-id indexes it. Side B refuses to start (exit 7, no
 record) when --device cuda is given and torch sees no CUDA, and checks again
@@ -89,6 +101,43 @@ STAGE_ROWS = {
 }
 
 
+def feature_row_features(row: str) -> list:
+    """G7: the features of row F<mask>, in FEATURES order. ValueError if `row` is
+    not F followed by six 0/1 characters with at least two 1s."""
+    from composite_centrality import FEATURES
+    mask = row[1:]
+    if (not row.startswith("F") or len(mask) != len(FEATURES)
+            or set(mask) - {"0", "1"}):
+        raise ValueError(f"row {row!r} is not a feature-subset row: F followed by "
+                         f"{len(FEATURES)} characters 0/1, one per feature in the "
+                         f"order {', '.join(FEATURES)}")
+    if mask.count("1") < 2:
+        raise ValueError(f"row {row}: a feature subset needs at least two features "
+                         f"(with one column the unit vector of each node is only the "
+                         f"sign of its z-score; exp_G5.tex, Table G5.S3)")
+    return [f for f, bit in zip(FEATURES, mask) if bit == "1"]
+
+
+def feature_subset_rows(sizes=None) -> list:
+    """G7: the F rows (57), by number of features descending, then mask
+    descending. `sizes` keeps only subsets with that many features."""
+    from composite_centrality import FEATURES
+    n = len(FEATURES)
+    masks = [format(i, f"0{n}b") for i in range(2 ** n)]
+    masks = [m for m in masks if m.count("1") >= 2
+             and (sizes is None or m.count("1") in sizes)]
+    return ["F" + m for m in sorted(masks, key=lambda m: (m.count("1"), m),
+                                    reverse=True)]
+
+
+def row_desc(side: str, row: str) -> str:
+    if row.startswith("F"):
+        feats = ", ".join(feature_row_features(row))
+        return (f"features {feats}" if side == "C" else
+                f"seeds: the composite anchors of features {feats} (no ground truth)")
+    return (C_DESC if side == "C" else B_DESC)[row]
+
+
 def c_row_kwargs(row: str, dataset: str) -> dict:
     """composite_centrality.run keyword arguments of a C row."""
     sys.path.insert(0, str(REPO_ROOT / "src" / "baselines"))
@@ -96,6 +145,8 @@ def c_row_kwargs(row: str, dataset: str) -> dict:
     n = DATASETS[dataset]["n_anch"]
     if row == "C0":
         return {}
+    if row.startswith("F"):
+        return {"features": feature_row_features(row)}
     if row in FEATURE_ROWS:
         return {"features": [f for f in FEATURES if f != FEATURE_ROWS[row]]}
     return {"C7": {"zscore": False}, "C8": {"similarity": "cosine"},
@@ -120,7 +171,7 @@ def _note(args, cell, row, desc) -> str:
     gt = " GROUND-TRUTH CONTROL (seeds built from the ground truth);" \
         if row in GROUND_TRUTH_ROWS else ""
     return ((args.note + " | ") if args.note else "") + (
-        f"G5 stage {args.stage} row {row}: {desc};{gt} pair {cell['pair'].name}, "
+        f"{args.entry} stage {args.stage} row {row}: {desc};{gt} pair {cell['pair'].name}, "
         f"nominal beta {cell['beta']}, pair seed {cell['pair_seed']}, driver task "
         f"{cell['task_id']}")
 
@@ -135,11 +186,11 @@ def run_c(args, cell, rows) -> int:
     failed = []
     for row in rows:
         t1 = time.time()
-        print(f"\n=== {row}: {C_DESC[row]} ===", file=sys.stderr, flush=True)
+        print(f"\n=== {row}: {row_desc('C', row)} ===", file=sys.stderr, flush=True)
         try:
             out = composite_centrality.run(
                 pair, args.dataset, phases=phases, status=args.status,
-                note=_note(args, cell, row, C_DESC[row]),
+                note=_note(args, cell, row, row_desc("C", row)),
                 record=not args.no_record, loaded=loaded, ablation_row=row,
                 **c_row_kwargs(row, args.dataset))
         except Exception:
@@ -185,10 +236,14 @@ def run_b(args, cell, rows) -> int:
     try:
         emb = w_control.load_cached_embeddings(pair, Ga, Gu, params["dim"],
                                                args.gae_seed, args.gae_epochs)
-        seed_rows = [r for r in rows if "seed_row" in B_ROWS[r]]
+        seed_rows = [r for r in rows if "seed_row" in B_ROWS.get(r, {})]
         seed_paths = (g5_seed_files.write_seed_files(pair, args.dataset, seed_rows,
                                                      loaded=loaded)
                       if seed_rows else {})
+        f_rows = {r: feature_row_features(r) for r in rows if r.startswith("F")}
+        if f_rows:      # G7: one seed file per feature subset, <pair>/g7_seeds/
+            seed_paths.update(g5_seed_files.write_feature_seed_files(
+                pair, args.dataset, f_rows, loaded=loaded))
     except w_control.ControlError as exc:
         print(f"ABORT ({type(exc).__name__}): {exc}", file=sys.stderr)
         return exc.exit_code
@@ -200,16 +255,17 @@ def run_b(args, cell, rows) -> int:
             print(f"ABORT (DeviceUnavailable) before row {row}: CUDA is gone",
                   file=sys.stderr)
             return 7
-        kw = {k: v for k, v in B_ROWS[row].items() if k != "seed_row"}
-        if "seed_row" in B_ROWS[row]:
-            kw["seed_file"] = seed_paths[B_ROWS[row]["seed_row"]]
+        spec = B_ROWS.get(row, {"seed_row": row})      # an F row: its seed file
+        kw = {k: v for k, v in spec.items() if k != "seed_row"}
+        if "seed_row" in spec:
+            kw["seed_file"] = seed_paths[spec["seed_row"]]
         t1 = time.time()
-        print(f"\n=== {row}: {B_DESC[row]} ===", file=sys.stderr, flush=True)
+        print(f"\n=== {row}: {row_desc('B', row)} ===", file=sys.stderr, flush=True)
         try:
             out = w_control.run(
                 pair, args.dataset, "B", gae_seed=args.gae_seed,
                 gae_epochs=args.gae_epochs, status=args.status,
-                note=_note(args, cell, row, B_DESC[row]),
+                note=_note(args, cell, row, row_desc("B", row)),
                 record=not args.no_record,
                 allow_incomplete=args.allow_incomplete_records, device=args.device,
                 phases=phases, ablation_row=row, loaded=loaded, embeddings=emb, **kw)
@@ -235,7 +291,14 @@ def make_parser() -> argparse.ArgumentParser:
     ap.add_argument("--stage", required=True, type=int, choices=(1, 2, 3),
                     help="1: no propagation; 2 and 3: with propagation.")
     ap.add_argument("--rows", nargs="+", default=None,
-                    help="Default: the stage's rows (stage 3 has none).")
+                    help="Default: the stage's rows (stage 3 has none). G7 rows "
+                         "F<mask> are accepted on both sides.")
+    ap.add_argument("--feature-subsets", nargs="+", default=None, metavar="all|K",
+                    help="G7: append the F rows (all 57, or those with K features, "
+                         "K in 2-6) to --rows, by size descending, then mask "
+                         "descending.")
+    ap.add_argument("--entry", default="G5",
+                    help="Log entry named in the record notes (default G5).")
     ap.add_argument("--dataset", default="hepth", choices=sorted(PARENTS))
     ap.add_argument("--betas", type=float, nargs="+",
                     default=[0.1, 0.2, 0.3, 0.4, 0.5], help="Nominal noise levels.")
@@ -262,12 +325,32 @@ def main(argv=None) -> int:
     ap = make_parser()
     args = ap.parse_args(argv)
     rows = args.rows or STAGE_ROWS.get((args.side, args.stage))
+    if args.feature_subsets:
+        sizes = None
+        if args.feature_subsets != ["all"]:
+            try:
+                sizes = {int(k) for k in args.feature_subsets}
+            except ValueError:
+                sizes = set()
+            if not sizes or not sizes <= {2, 3, 4, 5, 6}:
+                ap.error("--feature-subsets takes 'all' or sizes in 2-6, got "
+                         f"{args.feature_subsets}")
+        rows = list(args.rows or []) + feature_subset_rows(sizes)
     if not rows:
         ap.error("stage 3 has no default rows: pass --rows")
     known = C_DESC if args.side == "C" else B_DESC
-    bad = [r for r in rows if r not in known]
+    for r in rows:
+        if r.startswith("F"):
+            try:
+                feature_row_features(r)
+            except ValueError as exc:
+                ap.error(str(exc))
+    bad = [r for r in rows if r not in known and not r.startswith("F")]
     if bad:
         ap.error(f"rows {bad} are not rows of side {args.side} ({', '.join(known)})")
+    dup = sorted({r for r in rows if r.startswith("F") and rows.count(r) > 1})
+    if dup:
+        ap.error(f"feature-subset rows given twice: {dup}")
     cells = build_plan(args)
 
     if args.plan or args.task_id is None:
