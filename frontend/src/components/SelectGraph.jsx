@@ -1,7 +1,7 @@
 import '../css/selectgraph.css'
 import { useState, useEffect } from 'react';
 
-function SelectGraph() {
+function SelectGraph( {onGraphSelect} ) {
   const [datasets, setDatasets] = useState([]);
   const [selectedDataset, setSelectedDataset] = useState(null);
   const [selectedFilename, setSelectedFilename] = useState('');
@@ -17,6 +17,12 @@ function SelectGraph() {
     setSelectedFilename(filename);
     setSelectedDataset(null);
 
+    // Notify parent that selection is cleared
+    if (!filename) {
+      onGraphSelect(null);
+      return;
+    }
+
     try {
       const response = await fetch(
         `http://127.0.0.1:5000/cyto-datasets/${encodeURIComponent(filename)}`
@@ -26,6 +32,12 @@ function SelectGraph() {
 
       const data = await response.json();
       setSelectedDataset(data);
+
+      onGraphSelect({
+        filename: filename,
+        dataset: data
+      });
+
     } catch (error) {
       console.error(error);
     }
@@ -66,6 +78,7 @@ function SelectGraph() {
               <li key={node.data.id || index}>
                 ID: {node.data.id},
                 Label: {node.data.label}
+                GroupID: {node.data.groupID}
               </li>
             ))}
           </ul>
