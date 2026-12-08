@@ -56,6 +56,9 @@ from common import (DATASETS, RunRecord, capture_stderr,  # noqa: E402
 from centrality import k_core_scores, pagerank_scores, eigenvector_scores  # noqa: E402
 
 KIND = "ours_composite_centrality"
+# G5 (exp_G5, K6): every ablation record, row C0 included, has this kind, so
+# the queries that select KIND never see one.
+KIND_ABLATION = "ours_composite_centrality_ablation"
 
 # Column order of the fingerprint. Part of the on-disk cache key, so that a
 # cache written for a different feature list is never read back as this one.
@@ -123,7 +126,7 @@ def _clustering_and_egonet(G: nx.Graph) -> tuple[dict, dict]:
 
 
 def fingerprint(G: nx.Graph, nodes: list, verbose: bool = False,
-                label: str = "") -> np.ndarray:
+                label: str = "", zscore: bool = True) -> np.ndarray:
     """The six-feature vector per node, z-scored within this graph. Same
     z-scoring rationale as `structural_fingerprint.fingerprint`: the six
     columns run on very different scales, and normalising within one graph
@@ -131,6 +134,7 @@ def fingerprint(G: nx.Graph, nodes: list, verbose: bool = False,
     peeking at both graphs' statistics to decide how to scale.
 
     With `verbose`, prints one timing line per feature to stderr.
+    `zscore=False` (G5 row C7 only) returns the raw features as float32.
     """
     def tick(name, t0):
         if verbose:
@@ -155,6 +159,8 @@ def fingerprint(G: nx.Graph, nodes: list, verbose: bool = False,
 
     X = np.array([[deg[n], clu[n], ego[n], core[n], pr[n], eig[n]]
                  for n in nodes], dtype=np.float64)
+    if not zscore:
+        return X.astype(np.float32)
     mean = X.mean(axis=0, keepdims=True)
     std = X.std(axis=0, keepdims=True)
     std[std == 0] = 1.0
@@ -191,7 +197,9 @@ def _fingerprint_meta(G: nx.Graph, nodes: list, edgelist: Path) -> dict:
     }
 
 
-def fingerprint_cache_path(edgelist: Path) -> Path:
+def fingerprint_cache_path(edgelist: Path, zscore: bool = True) -> Path:
+    if not zscore:      # G5 (K2): the raw features have a cache file of their own
+        return edgelist.with_name(f"composite_fingerprint_raw_{edgelist.stem}.npz")
     return edgelist.with_name(f"composite_fingerprint_{edgelist.stem}.npz")
 
 
@@ -222,7 +230,8 @@ def _load_fingerprint(path: Path, meta: dict, n: int,
 
 
 def fingerprint_cached(G: nx.Graph, nodes: list, edgelist: Path,
-                       verbose: bool = True, label: str = "") -> np.ndarray:
+                       verbose: bool = True, label: str = "",
+                       zscore: bool = True) -> np.ndarray:
     """`fingerprint(G, nodes)`, read from `<pair>/composite_fingerprint_<G>.npz`
     when that file was written for the same edge list (sha256), node order,
     graph size, feature list, FINGERPRINT_VERSION and networkx / numpy / scipy
@@ -234,18 +243,25 @@ def fingerprint_cached(G: nx.Graph, nodes: list, edgelist: Path,
     NFS-safe lock and write-then-rename `adv_gd.embed_cached` uses, so the
     W-control arms and a rerun wait for one computation instead of each
     repeating it.
+
+    `zscore=False` (G5 row C7) reads and writes the raw features in a file of
+    their own (`fingerprint_cache_path(..., zscore=False)`), keyed with
+    "zscore": false; the default key and file are unchanged.
     """
     from adv_gd import _cache_lock, _revalidate_dir
-    path = fingerprint_cache_path(edgelist)
+    path = fingerprint_cache_path(edgelist, zscore)
     t0 = time.time()
     meta = _fingerprint_meta(G, nodes, edgelist)
+    if not zscore:
+        meta["zscore"] = False
     F = _load_fingerprint(path, meta, len(nodes))
     if F is None:
         with _cache_lock(path):
             _revalidate_dir(path.parent)
             F = _load_fingerprint(path, meta, len(nodes), quiet=True)
             if F is None:
-                F = fingerprint(G, nodes, verbose=verbose, label=label)
+                F = fingerprint(G, nodes, verbose=verbose, label=label,
+                                zscore=zscore)
                 tmp = path.with_name(f"{path.stem}.{uuid.uuid4().hex}.tmp.npz")
                 with open(tmp, "wb") as fh:
                     np.savez(fh, F=F, meta=np.array(json.dumps(meta, sort_keys=True)))
@@ -299,22 +315,134 @@ def _csls_top10(src, tgt, k: int, top: int = TOP10, chunk: int = CSLS_CHUNK):
     return idx
 
 
+# --------------------------------------------------------------------------------------
+# G5 component ablations (overleaf_writeups/exp_G5.tex, K1-K7). Every option is
+# off by default, and the default of each one takes the code path above as it was.
+# --------------------------------------------------------------------------------------
+
+SIMILARITIES = ("csls", "cosine")
+ANCHOR_RULES = ("mutual", "forward")
+
+
+def feature_columns(features) -> list:
+    """Column indices of `features` in FEATURES order (K1). None = all six.
+
+    The order of the columns is always FEATURES', whatever order `features`
+    lists them in, so that a subset is a plain column selection.
+    """
+    if features is None:
+        return list(range(len(FEATURES)))
+    want = list(features)
+    bad = [f for f in want if f not in FEATURES]
+    if bad or not want or len(set(want)) != len(want):
+        raise ValueError(f"features must be distinct names from {FEATURES}, "
+                         f"got {want}")
+    return [i for i, f in enumerate(FEATURES) if f in want]
+
+
+def _cosine_matrix(src, tgt, chunk: int = CSLS_CHUNK):
+    """Plain cosine, the G5 row C8 twin of `csls_matrix` (K3). Row chunks of
+    CSLS_CHUNK, so that each row is the same floats `_cosine_top10` sees."""
+    import torch
+    from alignment import _unit
+    src, tgt = _unit(src), _unit(tgt)
+    out = torch.empty(src.shape[0], tgt.shape[0], device=src.device)
+    for lo in range(0, src.shape[0], chunk):
+        out[lo:lo + chunk] = src[lo:lo + chunk] @ tgt.t()
+    return out
+
+
+def _cosine_top10(src, tgt, top: int = TOP10, chunk: int = CSLS_CHUNK):
+    """candidate_sets(_cosine_matrix(src, tgt), top), chunk by chunk (K3):
+    the twin of `_csls_top10` without the r terms."""
+    import torch
+    from alignment import _unit
+    src, tgt = _unit(src), _unit(tgt)
+    width = min(top, tgt.shape[0])
+    idx = torch.empty(src.shape[0], width, dtype=torch.long, device=src.device)
+    for lo in range(0, src.shape[0], chunk):
+        idx[lo:lo + chunk] = (src[lo:lo + chunk] @ tgt.t()).topk(width, dim=1).indices
+    return idx
+
+
+def forward_anchors(scores) -> list:
+    """G5 row C11 (K4): the best match of each row, no mutual test, then one
+    anchor per column: the row with the highest score, the lowest row index
+    on a tie. Returned as (row, column), sorted by row like `mutual_anchors`.
+
+    A mutual pair (i, j) is always kept: i is the first row with the column
+    maximum (argmax returns the first maximal index), every other row whose
+    best column is j scores at most that, and one that ties has a higher
+    index. So the forward anchors contain the mutual ones.
+    `alignment.mutual_anchors` is not changed.
+    """
+    best = scores.argmax(dim=1)
+    vals = scores.gather(1, best[:, None]).squeeze(1)
+    keep: dict = {}
+    for i, (j, v) in enumerate(zip(best.tolist(), vals.tolist())):
+        if j not in keep or v > keep[j][1]:
+            keep[j] = (i, v)
+    return sorted((i, j) for j, (i, _) in keep.items())
+
+
+def candidates_sha256(candidates: dict) -> str:
+    """sha256 of the candidate sets as "<a> <u1> ... <u10>" lines, in key order."""
+    text = "".join(f"{a} {' '.join(c)}\n" for a, c in candidates.items())
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def candidate_recall(candidates: dict, truth: dict, Gu: nx.Graph) -> dict:
+    """K7: how many candidate lists hold the true partner. Truth scores only.
+
+    `candidate_recall` is over the keys (top-M nodes of G^a) whose true
+    partner is a node of G^u; `candidate_recall_all` is over all keys.
+    """
+    keys = len(candidates)
+    matchable = hits = 0
+    for a, cands in candidates.items():
+        t = truth.get(a)
+        if t is None or t not in Gu:
+            continue
+        matchable += 1
+        hits += t in cands
+    return {"candidate_keys": keys, "candidate_keys_matchable": matchable,
+            "candidate_hits": hits,
+            "candidate_recall": hits / matchable if matchable else float("nan"),
+            "candidate_recall_all": hits / keys if keys else float("nan")}
+
+
 def match(Fa: np.ndarray, nodes_a: list, Fu: np.ndarray, nodes_u: list,
          Ga: nx.Graph, Gu: nx.Graph, n_anch: int, m: int, csls_k: int,
-         verbose: bool = True) -> dict:
+         verbose: bool = True, similarity: str = "csls",
+         anchor_rule: str = "mutual") -> dict:
     """Anchors (mutual CSLS nearest neighbour among top-N_anch degree nodes)
     and candidates (top-10 CSLS matches for the top-M degree nodes), same
     shape `structural_fingerprint.match` returns, substituting CSLS for
     cosine. The candidate step goes through `_csls_top10`, which gives the
     same indices as candidate_sets(csls_matrix(...)) in O(chunk x n) memory.
+
+    G5 only: `similarity="cosine"` uses plain cosine for anchors and
+    candidates (K3); `anchor_rule="forward"` uses `forward_anchors` (K4).
+    The defaults are the code path above, unchanged.
     """
     import torch
+    if similarity not in SIMILARITIES or anchor_rule not in ANCHOR_RULES:
+        raise ValueError(f"similarity {similarity!r} / anchor_rule {anchor_rule!r}")
     t0 = time.time()
     anch_a = top_degree(Ga, nodes_a, n_anch)
     anch_u = top_degree(Gu, nodes_u, n_anch)
-    s_anch = csls_matrix(torch.as_tensor(Fa[anch_a]), torch.as_tensor(Fu[anch_u]), csls_k)
-    pairs = mutual_anchors(s_anch)
+    if similarity == "csls":
+        s_anch = csls_matrix(torch.as_tensor(Fa[anch_a]), torch.as_tensor(Fu[anch_u]), csls_k)
+    else:
+        s_anch = _cosine_matrix(torch.as_tensor(Fa[anch_a]), torch.as_tensor(Fu[anch_u]))
+    if anchor_rule == "mutual":
+        pairs = mutual_anchors(s_anch)
+    else:
+        pairs = forward_anchors(s_anch)
     anchors = [(nodes_a[anch_a[i]], nodes_u[anch_u[j]]) for i, j in pairs]
+    if verbose and (similarity, anchor_rule) != ("csls", "mutual"):
+        print(f"  G5 ablation: similarity {similarity}, anchor rule {anchor_rule} "
+              f"(the line below names the default rule)", file=sys.stderr)
     if verbose:
         print(f"  anchors: {len(anchors):,} mutual CSLS nearest neighbours "
               f"(k={csls_k}) among top {len(anch_a):,} degree nodes", file=sys.stderr)
@@ -323,8 +451,12 @@ def match(Fa: np.ndarray, nodes_a: list, Fu: np.ndarray, nodes_u: list,
 
     t0 = time.time()
     cand_a = top_degree(Ga, nodes_a, m)
-    top = _csls_top10(torch.as_tensor(Fa[cand_a]), torch.as_tensor(Fu), csls_k,
-                      TOP10).numpy()
+    if similarity == "csls":
+        top = _csls_top10(torch.as_tensor(Fa[cand_a]), torch.as_tensor(Fu), csls_k,
+                          TOP10).numpy()
+    else:
+        top = _cosine_top10(torch.as_tensor(Fa[cand_a]), torch.as_tensor(Fu),
+                            TOP10).numpy()
     candidates = {nodes_a[cand_a[i]]: [nodes_u[j] for j in top[i]]
                  for i in range(len(cand_a))}
     if verbose:
@@ -379,20 +511,60 @@ def find_anchors(Ga: nx.Graph, Gu: nx.Graph, n_anch: int,
 def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
        phases: str = "123", theta: float = 0.5, eccen_support: str = "all",
        status: str = "exploratory", note: str = "", record: bool = True,
-       verbose: bool = True) -> dict:
+       verbose: bool = True, features=None, zscore: bool = True,
+       similarity: str = "csls", anchor_rule: str = "mutual",
+       n_anch: int | None = None, ablation_row: str | None = None,
+       out_dir: Path | None = None, loaded: tuple | None = None) -> dict:
     """Mirrors `structural_fingerprint.run`'s shape -- same pipeline, six
     features and CSLS instead of three and cosine.
+
+    G5 (exp_G5, K1-K7), all off by default: `features` (a subset of FEATURES,
+    columns of the cached fingerprint), `zscore=False`, `similarity="cosine"`,
+    `anchor_rule="forward"` and `n_anch` (anchor pool size) need
+    `ablation_row` (e.g. "C7"). With `ablation_row` the record has kind
+    KIND_ABLATION, the fields `ablation_row` and `ablation` (the row's full
+    parameter set), the anchor list as an output file, the candidate recall
+    and the candidate sets' sha256; the result file is
+    `<KIND_ABLATION>_<row>_phases<phases>_result.json`. `out_dir` (default the pair
+    directory) takes the result file, the mapping and the anchor list.
+    `loaded` is load_pair(pair)'s tuple, to load a pair once for many rows.
     """
     params = DATASETS[dataset]
-    Ga, Gu, truth, stats = load_pair(pair)
+    Ga, Gu, truth, stats = load_pair(pair) if loaded is None else loaded
+    abl = None
+    if ablation_row is not None:
+        abl = {"features": [FEATURES[i] for i in feature_columns(features)],
+               "zscore": bool(zscore), "similarity": similarity,
+               "anchor_rule": anchor_rule, "csls_k": csls_k,
+               "n_anch": params["n_anch"] if n_anch is None else int(n_anch),
+               "m": params["m"], "phases": phases, "theta": theta,
+               "eccen_support": eccen_support}
+        if similarity not in SIMILARITIES or anchor_rule not in ANCHOR_RULES:
+            raise ValueError(f"similarity {similarity!r} / anchor_rule {anchor_rule!r}")
+    elif (features is not None or not zscore or similarity != "csls"
+          or anchor_rule != "mutual" or n_anch is not None):
+        raise ValueError("the G5 ablation options (features, zscore, similarity, "
+                         "anchor_rule, n_anch) need ablation_row")
+    kind = KIND if abl is None else KIND_ABLATION
+    n_anch_used = params["n_anch"] if abl is None else abl["n_anch"]
+    if out_dir is None:
+        out_dir = pair
+    else:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
 
-    rec = RunRecord(KIND, pair.name, status, note) if record else None
+    rec = RunRecord(kind, pair.name, status, note) if record else None
     if rec:
         rec.set(seed=0, beta=stats["beta"], dataset=dataset, phases=phases,
                 theta=theta, eccen_support=eccen_support, csls_k=csls_k,
                 n_anch=params["n_anch"], m=params["m"],
                 matchable_nodes=stats.get("matchable_nodes"),
                 pair_stats=stats, pair_dir=str(pair))
+        if abl is not None:
+            rec.set(ablation_row=ablation_row, ablation=abl, n_anch=n_anch_used,
+                    n_anch_default=params["n_anch"], features=abl["features"],
+                    zscore=abl["zscore"], similarity=similarity,
+                    anchor_rule=anchor_rule)
         rec.add_inputs(pair / "G1.edgelist", pair / "G2.edgelist",
                        pair / "mapping.txt", pair / "stats.json")
         rec.seal_id()
@@ -407,12 +579,16 @@ def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
                       f"G1 {Ga.number_of_nodes():,}n  G2 {Gu.number_of_nodes():,}n",
                       file=sys.stderr)
             Fa = fingerprint_cached(Ga, nodes_a, pair / "G1.edgelist",
-                                    verbose=verbose, label="G1")
+                                    verbose=verbose, label="G1", zscore=zscore)
             Fu = fingerprint_cached(Gu, nodes_u, pair / "G2.edgelist",
-                                    verbose=verbose, label="G2")
+                                    verbose=verbose, label="G2", zscore=zscore)
+            if features is not None:
+                cols = feature_columns(features)
+                Fa, Fu = Fa[:, cols], Fu[:, cols]
             m = match(Fa, nodes_a, Fu, nodes_u, Ga, Gu,
-                     n_anch=params["n_anch"], m=params["m"], csls_k=csls_k,
-                     verbose=verbose)
+                     n_anch=n_anch_used, m=params["m"], csls_k=csls_k,
+                     verbose=verbose, similarity=similarity,
+                     anchor_rule=anchor_rule)
             score = evaluate_anchors(m["anchors"], truth)
             if verbose:
                 print(f"    fingerprints + anchors + candidates: "
@@ -427,12 +603,19 @@ def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
                 "anchor_precision": score["precision"],
                 "seconds": round(time.time() - t0, 1),
             }
+            if abl is not None:
+                apath = out_dir / f"anchors_{kind}_{rec.run_id if rec else 'unrecorded'}.txt"
+                apath.write_text("".join(f"{a} {u}\n" for a, u in m["anchors"]))
+                out.update({"ablation_row": ablation_row, "ablation": abl,
+                            **candidate_recall(m["candidates"], truth, Gu),
+                            "candidates_sha256": candidates_sha256(m["candidates"]),
+                            "anchors_path": str(apath)})
             if "3" in phases:
                 mapping = propagate(Ga, Gu, m["anchors"], m["candidates"],
                                     theta=theta, support=eccen_support,
                                     verbose=verbose)
                 final = evaluate(mapping, truth, stats.get("matchable_nodes"))
-                mpath = pair / f"out_mapping_{KIND}_{rec.run_id if rec else 'unrecorded'}.txt"
+                mpath = out_dir / f"out_mapping_{kind}_{rec.run_id if rec else 'unrecorded'}.txt"
                 mpath.write_text("".join(f"{u} {v}\n" for u, v in mapping.items()))
                 out.update({"mapping_path": str(mpath), "mapped": final["mapped"],
                            "correct": final["correct"], "chi": final["chi"],
@@ -448,14 +631,25 @@ def run(pair: Path, dataset: str, csls_k: int = DEFAULTS["csls_k"],
             if rec:
                 if "3" in phases and "mapping_path" in out:
                     rec.add_outputs(Path(out.pop("mapping_path")))
+                if "anchors_path" in out:
+                    rec.add_outputs(Path(out.pop("anchors_path")))
                 rec.metric(**{k: out.get(k) for k in
                               ("anchors_found", "anchors_correct",
                                "anchor_precision", "mapped", "correct",
                                "chi", "gamma")})
+                if abl is not None:
+                    rec.metric(**{k: out.get(k) for k in
+                                  ("candidate_keys", "candidate_keys_matchable",
+                                   "candidate_hits", "candidate_recall",
+                                   "candidate_recall_all", "candidates_sha256")})
                 rec.finish(exit_status, error, console.getvalue(), verbose)
                 out["run_id"] = rec.run_id
 
-    (pair / "composite_centrality_result.json").write_text(json.dumps(out, indent=2))
+    if abl is None:
+        (out_dir / "composite_centrality_result.json").write_text(json.dumps(out, indent=2))
+    else:
+        (out_dir / f"{KIND_ABLATION}_{ablation_row}_phases{phases}_result.json").write_text(
+            json.dumps(out, indent=2))
     if verbose:
         print(f"  anchors {out['anchors_correct']}/{out['anchors_found']}  "
               f"precision {out['anchor_precision']:.4f}", file=sys.stderr)
@@ -594,6 +788,7 @@ def main(argv=None) -> int:
     ap.add_argument("--note", type=str, default="")
     ap.add_argument("--no-record", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    add_ablation_args(ap)
     args = ap.parse_args(argv)
 
     if args.self_test:
@@ -603,8 +798,37 @@ def main(argv=None) -> int:
 
     run(Path(args.pair), args.dataset, csls_k=args.csls_k, phases=args.phases,
         theta=args.theta, eccen_support=args.eccen_support,
-        status=args.status, note=args.note, record=not args.no_record)
+        status=args.status, note=args.note, record=not args.no_record,
+        **ablation_kwargs(args))
     return 0
+
+
+def add_ablation_args(ap: argparse.ArgumentParser) -> None:
+    """The G5 flags (exp_G5, K1-K6); each is off by default. Shared with
+    sweep_baselines.py."""
+    g = ap.add_argument_group("G5 ablation (composite_centrality only; every "
+                              "flag needs --ablation-row)")
+    g.add_argument("--ablation-row", default=None,
+                   help="G5 row id, e.g. C7: record kind "
+                        f"{KIND_ABLATION}, result file named by the row.")
+    g.add_argument("--features", nargs="+", choices=FEATURES, default=None,
+                   help="Use only these columns of the cached fingerprint (K1).")
+    g.add_argument("--no-zscore", action="store_true",
+                   help="Raw features, cached in a file of their own (K2).")
+    g.add_argument("--similarity", choices=SIMILARITIES, default="csls",
+                   help="cosine: plain cosine for anchors and candidates (K3).")
+    g.add_argument("--anchor-rule", choices=ANCHOR_RULES, default="mutual",
+                   help="forward: best match per row, one anchor per G^u node (K4).")
+    g.add_argument("--n-anch", type=int, default=None,
+                   help="Anchor pool size (K5; default the dataset's N_anch).")
+
+
+def ablation_kwargs(args) -> dict:
+    """run() keyword arguments from add_ablation_args' flags. With no flag
+    given they are run()'s own defaults."""
+    return dict(features=args.features, zscore=not args.no_zscore,
+                similarity=args.similarity, anchor_rule=args.anchor_rule,
+                n_anch=args.n_anch, ablation_row=args.ablation_row)
 
 
 if __name__ == "__main__":

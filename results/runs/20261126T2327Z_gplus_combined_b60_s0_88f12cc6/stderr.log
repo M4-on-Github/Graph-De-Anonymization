@@ -1,0 +1,161 @@
+phase 1: GAE embeddings
+/home/mmyatmau/Graph-De-Anonymization/src/adv_gd/embedding.py:79: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:848.)
+  return torch.sparse_coo_tensor(
+  epoch    1/600  loss 0.6931  5s
+  epoch   20/600  loss 0.5040  85s
+  epoch   40/600  loss 0.4981  169s
+  epoch   60/600  loss 0.4966  253s
+  epoch   80/600  loss 0.4960  337s
+  epoch  100/600  loss 0.4954  422s
+  epoch  120/600  loss 0.4945  506s
+  epoch  140/600  loss 0.4779  590s
+  epoch  160/600  loss 0.4680  675s
+  epoch  180/600  loss 0.4552  760s
+  epoch  200/600  loss 0.4493  845s
+  epoch  220/600  loss 0.4442  930s
+  epoch  240/600  loss 0.4366  1015s
+  epoch  260/600  loss 0.4316  1100s
+  epoch  280/600  loss 0.4249  1185s
+  epoch  300/600  loss 0.4195  1270s
+  epoch  320/600  loss 0.4144  1355s
+  epoch  340/600  loss 0.4109  1441s
+  epoch  360/600  loss 0.4085  1526s
+  epoch  380/600  loss 0.4063  1611s
+  epoch  400/600  loss 0.4044  1696s
+  epoch  420/600  loss 0.4030  1781s
+  epoch  440/600  loss 0.4022  1866s
+  epoch  460/600  loss 0.4009  1951s
+  epoch  480/600  loss 0.3999  2036s
+  epoch  500/600  loss 0.3990  2121s
+  epoch  520/600  loss 0.3984  2207s
+  epoch  540/600  loss 0.3980  2292s
+  epoch  560/600  loss 0.3970  2377s
+  epoch  580/600  loss 0.3964  2462s
+  epoch  600/600  loss 0.3957  2547s
+embedded 101,427 nodes -> 300d in 2547s on cuda
+  epoch    1/600  loss 0.6931  4s
+  epoch   20/600  loss 0.4968  85s
+  epoch   40/600  loss 0.4797  170s
+  epoch   60/600  loss 0.4761  255s
+  epoch   80/600  loss 0.4705  339s
+  epoch  100/600  loss 0.4535  425s
+  epoch  120/600  loss 0.4476  510s
+  epoch  140/600  loss 0.4426  595s
+  epoch  160/600  loss 0.4334  680s
+  epoch  180/600  loss 0.4297  765s
+  epoch  200/600  loss 0.4253  850s
+  epoch  220/600  loss 0.4203  935s
+  epoch  240/600  loss 0.4162  1020s
+  epoch  260/600  loss 0.4137  1105s
+  epoch  280/600  loss 0.4114  1190s
+  epoch  300/600  loss 0.4097  1275s
+  epoch  320/600  loss 0.4079  1360s
+  epoch  340/600  loss 0.4062  1445s
+  epoch  360/600  loss 0.4051  1531s
+  epoch  380/600  loss 0.4039  1616s
+  epoch  400/600  loss 0.4029  1701s
+  epoch  420/600  loss 0.4019  1786s
+  epoch  440/600  loss 0.4011  1871s
+  epoch  460/600  loss 0.4000  1956s
+  epoch  480/600  loss 0.3991  2041s
+  epoch  500/600  loss 0.3982  2126s
+  epoch  520/600  loss 0.3974  2211s
+  epoch  540/600  loss 0.3968  2296s
+  epoch  560/600  loss 0.3962  2382s
+  epoch  580/600  loss 0.3957  2467s
+  epoch  600/600  loss 0.3950  2552s
+embedded 101,523 nodes -> 300d in 2552s on cuda
+  reconstruction AUC  G1 0.9891  G2 0.9897
+phase 2: adversarial alignment
+adversarial training on top 20,000 / 20,000 degree nodes
+  restart 1/4  (seed 0)
+/home/mmyatmau/Graph-De-Anonymization/src/adv_gd/alignment.py:242: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  d_running += float(loss_d)
+  adv epoch 1/5  D 0.6460  W 0.8359  5s
+  adv epoch 2/5  D 0.5702  W 1.1442  11s
+  adv epoch 3/5  D 0.5614  W 1.1719  16s
+  adv epoch 4/5  D 0.5609  W 1.1733  22s
+  adv epoch 5/5  D 0.5623  W 1.1696  27s
+    refine 0/5  anchors 1,084  mean cosine 0.9372
+    refine 1/5  anchors 1,536  mean cosine 0.9634
+    refine 2/5  anchors 1,679  mean cosine 0.9666
+    refine 3/5  anchors 1,774  mean cosine 0.9680
+    refine 4/5  anchors 1,830  mean cosine 0.9702
+    refine 5/5  anchors 1,915  mean cosine 0.9706
+  restart 2/4  (seed 1)
+  adv epoch 1/5  D 0.6463  W 0.8333  5s
+  adv epoch 2/5  D 0.5664  W 1.1542  11s
+  adv epoch 3/5  D 0.5614  W 1.1718  16s
+  adv epoch 4/5  D 0.5636  W 1.1658  22s
+  adv epoch 5/5  D 0.5642  W 1.1621  27s
+    refine 0/5  anchors 1,247  mean cosine 0.9154
+    refine 1/5  anchors 2,206  mean cosine 0.9691
+    refine 2/5  anchors 2,846  mean cosine 0.9756
+    refine 3/5  anchors 3,073  mean cosine 0.9767
+    refine 4/5  anchors 3,142  mean cosine 0.9767
+    refine 5/5  anchors 3,237  mean cosine 0.9766
+  restart 3/4  (seed 2)
+  adv epoch 1/5  D 0.6469  W 0.8285  5s
+  adv epoch 2/5  D 0.5676  W 1.1481  10s
+  adv epoch 3/5  D 0.5600  W 1.1752  15s
+  adv epoch 4/5  D 0.5605  W 1.1753  21s
+  adv epoch 5/5  D 0.5616  W 1.1693  26s
+    refine 0/5  anchors 454  mean cosine 0.8909
+    refine 1/5  anchors 580  mean cosine 0.9238
+    refine 2/5  anchors 646  mean cosine 0.9265
+    refine 3/5  anchors 680  mean cosine 0.9294
+    refine 4/5  anchors 712  mean cosine 0.9300
+    refine 5/5  anchors 710  mean cosine 0.9286
+  restart 4/4  (seed 3)
+  adv epoch 1/5  D 0.6465  W 0.8331  5s
+  adv epoch 2/5  D 0.5679  W 1.1550  10s
+  adv epoch 3/5  D 0.5608  W 1.1763  15s
+  adv epoch 4/5  D 0.5635  W 1.1668  20s
+  adv epoch 5/5  D 0.5633  W 1.1651  26s
+    refine 0/5  anchors 647  mean cosine 0.9062
+    refine 1/5  anchors 781  mean cosine 0.9294
+    refine 2/5  anchors 854  mean cosine 0.9405
+    refine 3/5  anchors 906  mean cosine 0.9429
+    refine 4/5  anchors 934  mean cosine 0.9446
+    refine 5/5  anchors 969  mean cosine 0.9459
+  mean cosine across restarts: 0.9706, 0.9766, 0.9286, 0.9459
+  selected seed 1 (0.9766, 3,237 anchors)
+phase 3: propagation
+  sweep   1  stage 0  +9,355 -> 12,592 mapped  2485s
+  sweep   2  stage 0  +2,774 -> 15,366 mapped  3982s
+  sweep   3  stage 0  +315 -> 15,681 mapped  5171s
+  sweep   4  stage 0  +61 -> 15,742 mapped  6340s
+  sweep   5  stage 0  +9 -> 15,751 mapped  7530s
+  sweep   6  stage 0  +4 -> 15,755 mapped  8558s
+  sweep   7  stage 0  +0 -> 15,755 mapped  9356s
+  sweep   8  stage 1  +19,938 -> 35,693 mapped  10471s
+  sweep   9  stage 1  +6,826 -> 42,519 mapped  10930s
+  sweep  10  stage 1  +3,161 -> 45,680 mapped  11225s
+  sweep  11  stage 1  +1,842 -> 47,522 mapped  11443s
+  sweep  12  stage 1  +1,227 -> 48,749 mapped  11637s
+  sweep  13  stage 1  +835 -> 49,584 mapped  11812s
+  sweep  14  stage 1  +591 -> 50,175 mapped  11980s
+  sweep  15  stage 1  +340 -> 50,515 mapped  12134s
+  sweep  16  stage 1  +261 -> 50,776 mapped  12277s
+  sweep  17  stage 1  +201 -> 50,977 mapped  12417s
+  sweep  18  stage 1  +149 -> 51,126 mapped  12549s
+  sweep  19  stage 1  +145 -> 51,271 mapped  12677s
+  sweep  20  stage 1  +168 -> 51,439 mapped  12802s
+  sweep  21  stage 1  +256 -> 51,695 mapped  12926s
+  sweep  22  stage 1  +324 -> 52,019 mapped  13051s
+  sweep  23  stage 1  +368 -> 52,387 mapped  13179s
+  sweep  24  stage 1  +223 -> 52,610 mapped  13296s
+  sweep  25  stage 1  +116 -> 52,726 mapped  13409s
+  sweep  26  stage 1  +74 -> 52,800 mapped  13523s
+  sweep  27  stage 1  +36 -> 52,836 mapped  13622s
+  sweep  28  stage 1  +39 -> 52,875 mapped  13722s
+  sweep  29  stage 1  +40 -> 52,915 mapped  13830s
+  sweep  30  stage 1  +19 -> 52,934 mapped  13918s
+  sweep  31  stage 1  +14 -> 52,948 mapped  13998s
+  sweep  32  stage 1  +1 -> 52,949 mapped  14065s
+  sweep  33  stage 1  +0 -> 52,949 mapped  14110s
+
+  anchors (ours)   2821/3237  precision 0.8715
+  de-anonymized    41,162/52,949 mapped  chi 0.4198  gamma 0.7774
+  19360s total

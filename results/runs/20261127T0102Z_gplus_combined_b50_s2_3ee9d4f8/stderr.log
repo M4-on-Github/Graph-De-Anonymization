@@ -1,0 +1,7 @@
+pair gplus_combined_b50_s2  beta=0.5  G1 103,133n  G2 103,184n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.4s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.4s)
+  anchors: 1,526 mutual CSLS nearest neighbours (k=10) among top 2,500 degree nodes
+    anchor CSLS 2,500 x 2,500: 0.6s
+    candidate CSLS top-10 50,000 x 103,184: 78.9s
+    fingerprints + anchors + candidates: 80s

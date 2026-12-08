@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T1259Z_gplus_combined_b50_s1_a969bd21",
+  "started_utc": "2026-11-27T12:59:29+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b50_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.2681604625948681,
+  "chi": 0.4717167189601076,
+  "gamma": 0.7771122889351996,
+  "seconds": 20094.7,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 3 row C5: drop pagerank; pair gplus_combined_b50_s1, nominal beta 0.5, pair seed 1, driver task 1"
+}

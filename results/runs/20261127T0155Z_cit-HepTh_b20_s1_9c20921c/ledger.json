@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0155Z_cit-HepTh_b20_s1_9c20921c",
+  "started_utc": "2026-11-27T01:55:10+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b20_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.2,
+  "n_restarts": null,
+  "anchor_precision": 0.9668304668304668,
+  "chi": 0.8066410578414716,
+  "gamma": 0.9068975540882853,
+  "seconds": 72.6,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 2 row B8: the anchors of C with the candidates of B; pair cit-HepTh_b20_s1, nominal beta 0.2, pair seed 1, driver task 4"
+}

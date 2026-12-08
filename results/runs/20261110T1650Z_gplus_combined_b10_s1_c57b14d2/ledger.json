@@ -1,0 +1,17 @@
+{
+  "run_id": "20261110T1650Z_gplus_combined_b10_s1_c57b14d2",
+  "started_utc": "2026-11-10T16:50:12+00:00",
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b10_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": 4,
+  "anchor_precision": 0.9700133868808568,
+  "chi": 0.8281480368495685,
+  "gamma": 0.9864428013736172,
+  "seconds": 30842.5,
+  "git": "42589b017354",
+  "note": "Adv-GD suite: full method"
+}

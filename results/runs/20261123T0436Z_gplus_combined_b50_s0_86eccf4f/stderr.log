@@ -1,0 +1,46 @@
+pair gplus_combined_b50_s0  beta=0.5  G1 103,130n  G2 103,237n
+    fingerprint G1: degree 0.1s
+    fingerprint G1: clustering + egonet size 160.9s
+    fingerprint G1: k_core 147.0s
+    fingerprint G1: pagerank 11.7s
+    fingerprint G1: eigenvector 45.7s
+    fingerprint G1: wrote composite_fingerprint_G1.npz (365.9s)
+    fingerprint G2: degree 0.1s
+    fingerprint G2: clustering + egonet size 161.7s
+    fingerprint G2: k_core 147.6s
+    fingerprint G2: pagerank 10.0s
+    fingerprint G2: eigenvector 46.7s
+    fingerprint G2: wrote composite_fingerprint_G2.npz (366.6s)
+  anchors: 3,049 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+    anchor CSLS 5,000 x 5,000: 1.0s
+    candidate CSLS top-10 50,000 x 103,237: 46.4s
+    fingerprints + anchors + candidates: 780s
+  sweep   1  stage 0  +4,932 -> 7,981 mapped  3932s
+  sweep   2  stage 0  +2,667 -> 10,648 mapped  7471s
+  sweep   3  stage 0  +467 -> 11,115 mapped  10349s
+  sweep   4  stage 0  +97 -> 11,212 mapped  12736s
+  sweep   5  stage 0  +24 -> 11,236 mapped  14904s
+  sweep   6  stage 0  +5 -> 11,241 mapped  17032s
+  sweep   7  stage 0  +0 -> 11,241 mapped  18219s
+  sweep   8  stage 1  +28,784 -> 40,025 mapped  20585s
+  sweep   9  stage 1  +8,866 -> 48,891 mapped  21229s
+  sweep  10  stage 1  +4,741 -> 53,632 mapped  21650s
+  sweep  11  stage 1  +4,254 -> 57,886 mapped  21999s
+  sweep  12  stage 1  +2,287 -> 60,173 mapped  22290s
+  sweep  13  stage 1  +1,227 -> 61,400 mapped  22560s
+  sweep  14  stage 1  +868 -> 62,268 mapped  22822s
+  sweep  15  stage 1  +641 -> 62,909 mapped  23078s
+  sweep  16  stage 1  +460 -> 63,369 mapped  23325s
+  sweep  17  stage 1  +346 -> 63,715 mapped  23562s
+  sweep  18  stage 1  +334 -> 64,049 mapped  23789s
+  sweep  19  stage 1  +197 -> 64,246 mapped  24011s
+  sweep  20  stage 1  +156 -> 64,402 mapped  24230s
+  sweep  21  stage 1  +111 -> 64,513 mapped  24443s
+  sweep  22  stage 1  +90 -> 64,603 mapped  24653s
+  sweep  23  stage 1  +68 -> 64,671 mapped  24849s
+  sweep  24  stage 1  +41 -> 64,712 mapped  25023s
+  sweep  25  stage 1  +31 -> 64,743 mapped  25202s
+  sweep  26  stage 1  +12 -> 64,755 mapped  25364s
+  sweep  27  stage 1  +3 -> 64,758 mapped  25486s
+  sweep  28  stage 1  +1 -> 64,759 mapped  25599s
+  sweep  29  stage 1  +0 -> 64,759 mapped  25630s

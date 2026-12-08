@@ -1,0 +1,17 @@
+{
+  "run_id": "20261126T2327Z_gplus_combined_b60_s1_137fa507",
+  "started_utc": "2026-11-26T23:27:56+00:00",
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b60_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.6,
+  "n_restarts": 4,
+  "anchor_precision": 0.004777070063694267,
+  "chi": 6.121137307311699e-05,
+  "gamma": 0.0031729243786356425,
+  "seconds": 14395.1,
+  "git": "c7c9688a9606+dirty",
+  "note": "G4 gplus stage 1: pipeline A, full Adv-GD, beta 0.6"
+}

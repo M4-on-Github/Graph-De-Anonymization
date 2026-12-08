@@ -1,0 +1,24 @@
+phase 1: GAE embeddings
+  Z1.npz was written by another task while this one waited; reusing it
+  Z2.npz was written by another task while this one waited; reusing it
+  reconstruction AUC  G1 0.9897  G2 0.9907
+phase 2: adversarial alignment
+adversarial training on top 20,000 / 20,000 degree nodes
+  restart 1/1  (seed 0)
+    refine 0/5  anchors 114  mean cosine 0.1381
+    refine 1/5  anchors 292  mean cosine 0.7889
+    refine 2/5  anchors 401  mean cosine 0.8623
+    refine 3/5  anchors 460  mean cosine 0.8886
+    refine 4/5  anchors 473  mean cosine 0.9014
+    refine 5/5  anchors 491  mean cosine 0.9049
+phase 3: propagation
+  sweep   1  stage 0  +0 -> 491 mapped  1294s
+  sweep   2  stage 1  +168 -> 659 mapped  1403s
+  sweep   3  stage 1  +46 -> 705 mapped  2487s
+  sweep   4  stage 1  +5 -> 710 mapped  3487s
+  sweep   5  stage 1  +0 -> 710 mapped  3729s
+
+  anchors (ours)   1/491  precision 0.0020
+  anchors (paper)  4899/4906  precision 0.9986
+  de-anonymized    1/710 mapped  chi 0.0000  gamma 0.0014
+  10680s total

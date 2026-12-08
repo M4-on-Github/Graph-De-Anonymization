@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T0426Z_gplus_combined_b50_s0_3c8882a2",
+  "started_utc": "2026-11-23T04:26:35+00:00",
+  "kind": "perturbation",
+  "pair": "gplus_combined_b50_s0",
+  "status": "confirmatory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": 1,
+  "anchor_precision": null,
+  "chi": null,
+  "gamma": null,
+  "seconds": 8.4,
+  "git": "747a248e2fd9+dirty",
+  "note": "sweep cell for nominal beta=0.5 in nominal mode"
+}

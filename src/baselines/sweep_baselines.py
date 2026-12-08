@@ -98,6 +98,8 @@ def run_cell(cell: dict, args) -> int:
         kwargs.update(measures=args.measures)
     elif args.method == "composite_centrality":
         kwargs.update(csls_k=args.csls_k)
+        # G5 (exp_G5, K1-K6): run()'s own defaults unless a G5 flag is given.
+        kwargs.update(composite_centrality.ablation_kwargs(args))
 
     t0 = time.time()
     out = mod.run(pair, cell["dataset"], **kwargs)
@@ -157,7 +159,12 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--task-id", type=int, default=None)
     ap.add_argument("--self-test", action="store_true")
+    composite_centrality.add_ablation_args(ap)
     args = ap.parse_args(argv)
+    if args.method != "composite_centrality" and (
+            composite_centrality.ablation_kwargs(args)
+            != composite_centrality.ablation_kwargs(ap.parse_args([]))):
+        ap.error("the G5 ablation flags apply to --method composite_centrality only")
 
     if args.out is None:
         args.out = f"runs/sweep_{args.beta_mode if args.beta_mode == 'nominal' else 'divergence'}"

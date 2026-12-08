@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T0437Z_gplus_combined_b20_s0_b7c9fd14",
+  "started_utc": "2026-11-23T04:37:38+00:00",
+  "kind": "adv_gd_no_adversary",
+  "pair": "gplus_combined_b20_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.2,
+  "n_restarts": 4,
+  "anchor_precision": 0.0041753653444676405,
+  "chi": 1.9000931045621236e-05,
+  "gamma": 0.002849002849002849,
+  "seconds": 11449.3,
+  "git": "8cc1479cd377",
+  "note": "G3 gplus: skip_adversarial ablation"
+}

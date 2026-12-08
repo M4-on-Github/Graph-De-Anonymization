@@ -1,0 +1,17 @@
+pair cit-HepTh_b20_s0  beta=0.2  G1 27,388n  G2 27,412n
+    fingerprint G1: degree 0.0s
+    fingerprint G1: clustering + egonet size 1.1s
+    fingerprint G1: k_core 1.5s
+    fingerprint G1: pagerank 0.9s
+    fingerprint G1: eigenvector 8.0s
+    fingerprint G1: wrote composite_fingerprint_G1.npz (11.6s)
+    fingerprint G2: degree 0.0s
+    fingerprint G2: clustering + egonet size 1.5s
+    fingerprint G2: k_core 1.2s
+    fingerprint G2: pagerank 0.6s
+    fingerprint G2: eigenvector 4.9s
+    fingerprint G2: wrote composite_fingerprint_G2.npz (8.3s)
+  anchors: 613 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.2s
+    candidate CSLS top-10 10,000 x 27,412: 1.6s
+    fingerprints + anchors + candidates: 22s

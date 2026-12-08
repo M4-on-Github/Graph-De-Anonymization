@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T0436Z_gplus_combined_b20_s1_225b4ad3",
+  "started_utc": "2026-11-23T04:36:40+00:00",
+  "kind": "adv_gd",
+  "pair": "gplus_combined_b20_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.2,
+  "n_restarts": 4,
+  "anchor_precision": 0.9378547105561862,
+  "chi": 0.7814124556885033,
+  "gamma": 0.9646842111438326,
+  "seconds": 29657.2,
+  "git": "747a248e2fd9+dirty",
+  "note": "G3 gplus: pipeline A, full Adv-GD"
+}

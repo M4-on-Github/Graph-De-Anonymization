@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0028Z_gplus_combined_b10_s1_2f160ed6",
+  "started_utc": "2026-11-27T00:28:42+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b10_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.9748110831234257,
+  "chi": null,
+  "gamma": null,
+  "seconds": 79.3,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 1 row C10: CSLS k=50; pair gplus_combined_b10_s1, nominal beta 0.1, pair seed 1, driver task 1"
+}

@@ -1,0 +1,250 @@
+{
+  "kind": "perturbation",
+  "pair": "gplus_combined_b20_s1",
+  "status": "confirmatory",
+  "note": "sweep cell for nominal beta=0.2 in nominal mode",
+  "supersedes": null,
+  "started_utc": "2026-11-23T03:45:29+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/beta_noise_generator/perturbation.py",
+    "--parent",
+    "/home/mmyatmau/Graph-De-Anonymization/gplus_combined.txt",
+    "--beta",
+    "0.2",
+    "--beta-nominal",
+    "0.2",
+    "--beta-mode",
+    "nominal",
+    "--seed",
+    "1",
+    "--out",
+    "runs/pilot_gplus",
+    "--status",
+    "confirmatory",
+    "--note",
+    "sweep cell for nominal beta=0.2 in nominal mode"
+  ],
+  "git": {
+    "head": "747a248e2fd9",
+    "head_full": "747a248e2fd930ccb5de3b0549960d27cb4afb9b",
+    "branch": "moe-dev",
+    "dirty": true,
+    "dirty_paths": [
+      "results/runs/20261123T0333Z_cit-HepTh_b10_s1_8dff0ade/",
+      "results/runs/20261123T0333Z_cit-HepTh_b10_s1_cb02c677/",
+      "results/runs/20261123T0333Z_cit-HepTh_b10_s2_2076d3b7/",
+      "results/runs/20261123T0333Z_cit-HepTh_b10_s2_7f5463cd/",
+      "results/runs/20261123T0333Z_cit-HepTh_b20_s1_29a62e9b/",
+      "results/runs/20261123T0333Z_cit-HepTh_b20_s1_8662f067/",
+      "results/runs/20261123T0333Z_cit-HepTh_b20_s2_47192fe7/",
+      "results/runs/20261123T0333Z_cit-HepTh_b20_s2_e7919fbb/",
+      "results/runs/20261123T0333Z_cit-HepTh_b50_s1_71e07f6c/",
+      "results/runs/20261123T0333Z_cit-HepTh_b50_s1_d4593be9/",
+      "results/runs/20261123T0333Z_cit-HepTh_b50_s2_67f5e5cb/",
+      "results/runs/20261123T0333Z_cit-HepTh_b50_s2_a9302fdb/",
+      "results/runs/20261123T0339Z_gplus_combined_b20_s0_f1ef649f/",
+      "results/runs/index.jsonl"
+    ],
+    "untracked_inlined": [],
+    "untracked_hashed": [
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b10_s1_8dff0ade",
+        "tree": true,
+        "files": 3,
+        "bytes": 8112,
+        "listing_sha256": "d69b167f131c7a402c7658bd2324bcae1e84099f7ce6b56b6a2c3d6a2e57ea94"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b10_s1_cb02c677",
+        "tree": true,
+        "files": 3,
+        "bytes": 5948,
+        "listing_sha256": "5241647e44df40ec80ab5ded22bd11886bab6cd2771e73e3ab6b66447678e801"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b10_s2_2076d3b7",
+        "tree": true,
+        "files": 3,
+        "bytes": 7551,
+        "listing_sha256": "ebfdb4634070e506cec467ed777bf334a9a2a8f93d4f45080cbadb25412a2b9c"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b10_s2_7f5463cd",
+        "tree": true,
+        "files": 3,
+        "bytes": 5878,
+        "listing_sha256": "c6c0b1932e63763473c5caf3e445412a79672775e695b87e8822a73094ba650e"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b20_s1_29a62e9b",
+        "tree": true,
+        "files": 3,
+        "bytes": 6218,
+        "listing_sha256": "abc973a9e08081374724fce20387a34de05b79e5647dca127a8950b405f7aa07"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b20_s1_8662f067",
+        "tree": true,
+        "files": 3,
+        "bytes": 7713,
+        "listing_sha256": "67deb2d7b3253b21b1b1a4c7e543f1564e6da05fc82ef99e45450ef22e961baa"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b20_s2_47192fe7",
+        "tree": true,
+        "files": 3,
+        "bytes": 6132,
+        "listing_sha256": "8a2a1e837f8bb5b75736d37f7a20f8a0ff0c698b006c91682137ea80d5acfb71"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b20_s2_e7919fbb",
+        "tree": true,
+        "files": 3,
+        "bytes": 7971,
+        "listing_sha256": "b03832b1b9680b2484278c0cdae350c43c6df1759acb2fff74278f8ec64cd995"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b50_s1_71e07f6c",
+        "tree": true,
+        "files": 3,
+        "bytes": 5534,
+        "listing_sha256": "3d7abe0790b8f79ea0ef4e4361444b097881380b3e35e8b9d3a029c646cfac8c"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b50_s1_d4593be9",
+        "tree": true,
+        "files": 3,
+        "bytes": 6953,
+        "listing_sha256": "0feb7540ff7dac480eb312b6e02e74b3ca560df2d3a2a4f6ecfd1f89bb6f71fb"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b50_s2_67f5e5cb",
+        "tree": true,
+        "files": 3,
+        "bytes": 5527,
+        "listing_sha256": "c2d89cfbe967997843bf6438bc04d4fc94d7d2807a95b0beb995a8e8e407d5a2"
+      },
+      {
+        "path": "results/runs/20261123T0333Z_cit-HepTh_b50_s2_a9302fdb",
+        "tree": true,
+        "files": 3,
+        "bytes": 7105,
+        "listing_sha256": "3074d2b4ea92874b8e38e9f3eb740269602c37f5f718faf16719d1b10c6a4584"
+      },
+      {
+        "path": "results/runs/20261123T0339Z_gplus_combined_b20_s0_f1ef649f",
+        "tree": true,
+        "files": 3,
+        "bytes": 15587,
+        "listing_sha256": "21398b93254227454fba62c9e2cf38ea9ce0f9841e4eabfe742c198f1472f874"
+      }
+    ],
+    "diff_sha256": "d46b4a96ce4e9443b6066fe6fda204459c6a31d453e1a6984b55fd546c0158f5",
+    "diff_bytes": 7582
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-1-3",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": false
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "gplus_combined.txt",
+      "bytes": 1341774104,
+      "sha256": "c3b6e5fa980c688ef783cd6afabc0c17a635e5e7ad8f3edf8396907d3f1ab451"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b20_s1/G1.edgelist",
+      "bytes": 116561334,
+      "sha256": "9800aca2249e6139a20dd1fc2124f676c680666903e0df09f508db377ff74f71"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b20_s1/G2.edgelist",
+      "bytes": 116592725,
+      "sha256": "963b85e22d67926ad58aed744db740ad5b1dcdaa9afa8967767f49839327c137"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b20_s1/mapping.txt",
+      "bytes": 1253147,
+      "sha256": "8752be02ee8237f6cdb7ae85b1ce56419f23fe53f57d365be298a4611ea501b2"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b20_s1/stats.json",
+      "bytes": 684,
+      "sha256": "b5d9bd32a02748294928a6a40a16729aa2cbab10d38dc0f736e4bb5c9cc772e5"
+    }
+  ],
+  "metrics": {
+    "overlap_ratio": 0.6399229957465445,
+    "overlap_predicted": 0.6400000000000001,
+    "overlap_sigma": 0.00013720848089129357,
+    "jaccard": 0.6666018639684684,
+    "retention_a": 0.7998614184912347,
+    "retention_u": 0.8000393846033166,
+    "matchable_nodes": 105221,
+    "edges_a": 9788932,
+    "edges_u": 9791110,
+    "parent_edges": 12238285
+  },
+  "seed": 1,
+  "beta": 0.2,
+  "beta_nominal": 0.2,
+  "beta_mode": "nominal",
+  "mode": "bernoulli",
+  "permute": true,
+  "node_sample": null,
+  "compat_layout": false,
+  "n_restarts": 1,
+  "selection": "none (single draw, accepted on (1-beta)^2 overlap check)",
+  "selected_seed": 1,
+  "parent": "/home/mmyatmau/Graph-De-Anonymization/gplus_combined.txt",
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 9788932,
+    "edges_u": 9791110,
+    "shared_edges": 7831560,
+    "retention_a": 0.7998614184912347,
+    "retention_u": 0.8000393846033166,
+    "retention_predicted": 0.8,
+    "overlap_ratio": 0.6399229957465445,
+    "overlap_predicted": 0.6400000000000001,
+    "overlap_sigma": 0.00013720848089129357,
+    "jaccard": 0.6666018639684684,
+    "jaccard_predicted": 0.6666666666666667,
+    "beta": 0.2,
+    "beta_nominal": 0.2,
+    "beta_mode": "nominal",
+    "seed": 1,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 106287,
+    "nodes_u": 106322,
+    "isolated_dropped_a": 1327,
+    "isolated_dropped_u": 1292,
+    "matchable_nodes": 105221
+  },
+  "matchable_nodes": 105221,
+  "verify_passed": true,
+  "verify_message": "overlap 0.6399 vs predicted 0.6400 (delta 0.0001, tol 0.0100)",
+  "overwrote_existing": null,
+  "out_dir": "runs/pilot_gplus/gplus_combined_b20_s1",
+  "run_id": "20261123T0345Z_gplus_combined_b20_s1_cb61a931",
+  "config_sha256": "cb61a931",
+  "status_exit": "ok",
+  "seconds": 7.9,
+  "finished_utc": "2026-11-23T03:45:37+00:00"
+}

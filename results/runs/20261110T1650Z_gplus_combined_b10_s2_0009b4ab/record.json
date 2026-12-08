@@ -1,0 +1,138 @@
+{
+  "kind": "ours_composite_centrality",
+  "pair": "gplus_combined_b10_s2",
+  "status": "exploratory",
+  "note": "Adv-GD suite: this repo's own 6-feature + CSLS baseline",
+  "supersedes": null,
+  "started_utc": "2026-11-10T16:50:27+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/src/baselines/sweep_baselines.py",
+    "--task-id",
+    "2",
+    "--betas",
+    "0.1",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--beta-mode",
+    "nominal",
+    "--out",
+    "runs/pilot_gplus",
+    "--dataset",
+    "gplus",
+    "--method",
+    "composite_centrality",
+    "--status",
+    "exploratory",
+    "--note",
+    "Adv-GD suite: this repo's own 6-feature + CSLS baseline"
+  ],
+  "git": {
+    "head": "42589b017354",
+    "head_full": "42589b0173540ee9fee77ad15f8a8f6a50ed4ccc",
+    "branch": "moe-dev",
+    "dirty": false,
+    "dirty_paths": [],
+    "untracked_inlined": [],
+    "untracked_hashed": [],
+    "diff_sha256": null,
+    "diff_bytes": 0
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-372.32.1.el8_6.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-1-3",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": false
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s2/G1.edgelist",
+      "bytes": 131307601,
+      "sha256": "98bc2099b176b0fb5d0605b16ef6277db998768834041e2eeeea072e4f5b3c60"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s2/G2.edgelist",
+      "bytes": 131473974,
+      "sha256": "936b8203e85dec6831cb2bfc3e0d67e2a2908df31c5afc241dcbaaac886dad8a"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s2/mapping.txt",
+      "bytes": 1269015,
+      "sha256": "4ab2709f10f03f2be11ed6191160493117bec77200f48642ff0c9365ec7265f5"
+    },
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s2/stats.json",
+      "bytes": 668,
+      "sha256": "3dcef73085988ec918f8a0bd44ce470780184821535aa194e3671e6fddc6a3c2"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/pilot_gplus/gplus_combined_b10_s2/out_mapping_ours_composite_centrality_20261110T1650Z_gplus_combined_b10_s2_0009b4ab.txt",
+      "bytes": 1062912,
+      "sha256": "b1bd335ebb24ff89e55d5389823db4767cbba814d5604a0eaac9dbd92f45528f"
+    }
+  ],
+  "metrics": {
+    "anchors_found": 4357,
+    "anchors_correct": 4197,
+    "anchor_precision": 0.9632774845076888,
+    "mapped": 89164,
+    "correct": 87934,
+    "chi": 0.8261911249330565,
+    "gamma": 0.9862051949217173
+  },
+  "seed": 0,
+  "beta": 0.1,
+  "dataset": "gplus",
+  "phases": "123",
+  "theta": 0.5,
+  "eccen_support": "all",
+  "csls_k": 10,
+  "n_anch": 5000,
+  "m": 50000,
+  "matchable_nodes": 106433,
+  "pair_stats": {
+    "parent_edges": 12238285,
+    "edges_a": 11013293,
+    "edges_u": 11014563,
+    "shared_edges": 9912073,
+    "retention_a": 0.899904929489712,
+    "retention_u": 0.9000087021996954,
+    "retention_predicted": 0.9,
+    "overlap_ratio": 0.809923367530663,
+    "overlap_predicted": 0.81,
+    "overlap_sigma": 0.00011213960670035253,
+    "jaccard": 0.8181124571148228,
+    "jaccard_predicted": 0.8181818181818181,
+    "beta": 0.1,
+    "beta_nominal": 0.1,
+    "beta_mode": "nominal",
+    "seed": 2,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 107614,
+    "nodes_a": 107001,
+    "nodes_u": 106978,
+    "isolated_dropped_a": 613,
+    "isolated_dropped_u": 636,
+    "matchable_nodes": 106433
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/pilot_gplus/gplus_combined_b10_s2",
+  "run_id": "20261110T1650Z_gplus_combined_b10_s2_0009b4ab",
+  "config_sha256": "0009b4ab",
+  "status_exit": "ok",
+  "seconds": 23893.2,
+  "finished_utc": "2026-11-10T23:28:40+00:00"
+}

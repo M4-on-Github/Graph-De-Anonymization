@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0022Z_cit-HepTh_b30_s2_97bf8645",
+  "started_utc": "2026-11-27T00:22:38+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b30_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.3,
+  "n_restarts": null,
+  "anchor_precision": 0.2018867924528302,
+  "chi": 0.5624437105974182,
+  "gamma": 0.7425315828585584,
+  "seconds": 151.1,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 2 row C6: drop eigenvector; pair cit-HepTh_b30_s2, nominal beta 0.3, pair seed 2, driver task 8"
+}

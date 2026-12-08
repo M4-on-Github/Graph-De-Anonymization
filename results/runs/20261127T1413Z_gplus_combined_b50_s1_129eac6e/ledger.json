@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T1413Z_gplus_combined_b50_s1_129eac6e",
+  "started_utc": "2026-11-27T14:13:56+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "gplus_combined_b50_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.8819023300351101,
+  "chi": 0.5070870063250161,
+  "gamma": 0.8039320963284643,
+  "seconds": 16138.9,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 3 row B8: the anchors of C with the candidates of B; pair gplus_combined_b50_s1, nominal beta 0.5, pair seed 1, driver task 1"
+}

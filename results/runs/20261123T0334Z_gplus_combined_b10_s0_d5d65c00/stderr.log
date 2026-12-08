@@ -1,0 +1,43 @@
+phase 1: cached embeddings (read only)
+  reusing Z1.npz (107,039 nodes, 600 epochs)
+  reusing Z2.npz (107,005 nodes, 600 epochs)
+  z1 afda9056  z2 83496a6d
+  hash rule: pass_flagged  (1 align-seed records, seeds [0], flags ['align_seeds_incomplete'])
+  reconstruction AUC  G1 0.9896  G2 0.9893
+W_0 source: composite_centrality_anchors
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.4s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.3s)
+  anchors: 4,322 mutual CSLS nearest neighbours (k=10) among top 5,000 degree nodes
+  seed pairs 4203/4322  precision 0.9725
+phase 2: refinement from W_0
+W_0: Procrustes fit to 4,322 seed pairs
+    refine 0/5  anchors 4,439  mean cosine 0.9876
+    refine 1/5  anchors 4,408  mean cosine 0.9881
+    refine 2/5  anchors 4,401  mean cosine 0.9882
+    refine 3/5  anchors 4,399  mean cosine 0.9882
+    refine 4/5  anchors 4,399  mean cosine 0.9882
+    refine 5/5  anchors 4,399  mean cosine 0.9882
+phase 3: propagation
+  sweep   1  stage 0  +26,975 -> 31,374 mapped  11646s
+  sweep   2  stage 0  +694 -> 32,068 mapped  13104s
+  sweep   3  stage 0  +55 -> 32,123 mapped  14447s
+  sweep   4  stage 0  +8 -> 32,131 mapped  15578s
+  sweep   5  stage 0  +1 -> 32,132 mapped  16470s
+  sweep   6  stage 0  +0 -> 32,132 mapped  16612s
+  sweep   7  stage 1  +49,150 -> 81,282 mapped  18460s
+  sweep   8  stage 1  +6,166 -> 87,448 mapped  18610s
+  sweep   9  stage 1  +1,083 -> 88,531 mapped  18680s
+  sweep  10  stage 1  +329 -> 88,860 mapped  18739s
+  sweep  11  stage 1  +128 -> 88,988 mapped  18793s
+  sweep  12  stage 1  +73 -> 89,061 mapped  18844s
+  sweep  13  stage 1  +48 -> 89,109 mapped  18890s
+  sweep  14  stage 1  +27 -> 89,136 mapped  18934s
+  sweep  15  stage 1  +26 -> 89,162 mapped  18949s
+  sweep  16  stage 1  +9 -> 89,171 mapped  18951s
+  sweep  17  stage 1  +5 -> 89,176 mapped  18953s
+  sweep  18  stage 1  +0 -> 89,176 mapped  18955s
+
+  seed pairs       4203/4322  precision 0.9725
+  anchors (final)  4337/4399  precision 0.9859
+  de-anonymized    88,117/89,176 mapped  chi 0.8275  gamma 0.9881  ignited True
+  18990s total

@@ -1,0 +1,32 @@
+phase 1: GAE embeddings
+  reusing Z1.npz (26,325 nodes, 600 epochs)
+  reusing Z2.npz (26,317 nodes, 600 epochs)
+  reconstruction AUC  G1 0.9965  G2 0.9969
+phase 2: adversarial alignment
+adversarial training on top 5,000 / 5,000 degree nodes
+  restart 1/1  (seed 0)
+    refine 0/5  anchors 230  mean cosine 0.5457
+    refine 1/5  anchors 231  mean cosine 0.6816
+    refine 2/5  anchors 247  mean cosine 0.7239
+    refine 3/5  anchors 263  mean cosine 0.7444
+    refine 4/5  anchors 249  mean cosine 0.7611
+    refine 5/5  anchors 246  mean cosine 0.7721
+phase 3: propagation
+  sweep   1  stage 0  +0 -> 246 mapped  1s
+  sweep   2  stage 1  +201 -> 447 mapped  2s
+  sweep   3  stage 1  +182 -> 629 mapped  2s
+  sweep   4  stage 1  +97 -> 726 mapped  3s
+  sweep   5  stage 1  +50 -> 776 mapped  4s
+  sweep   6  stage 1  +52 -> 828 mapped  4s
+  sweep   7  stage 1  +29 -> 857 mapped  4s
+  sweep   8  stage 1  +9 -> 866 mapped  4s
+  sweep   9  stage 1  +8 -> 874 mapped  4s
+  sweep  10  stage 1  +4 -> 878 mapped  4s
+  sweep  11  stage 1  +4 -> 882 mapped  4s
+  sweep  12  stage 1  +1 -> 883 mapped  4s
+  sweep  13  stage 1  +0 -> 883 mapped  4s
+
+  anchors (ours)   1/246  precision 0.0041
+  anchors (paper)  472/512  precision 0.9219
+  de-anonymized    1/883 mapped  chi 0.0000  gamma 0.0011
+  6s total

@@ -1,0 +1,17 @@
+{
+  "run_id": "20261127T0027Z_gplus_combined_b10_s0_e63e3bc1",
+  "started_utc": "2026-11-27T00:27:17+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b10_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.9693071541412773,
+  "chi": null,
+  "gamma": null,
+  "seconds": 22.4,
+  "git": "c7c9688a9606+dirty",
+  "note": "G5 stage 1 row C8: plain cosine in place of CSLS, anchors and candidates; pair gplus_combined_b10_s0, nominal beta 0.1, pair seed 0, driver task 0"
+}

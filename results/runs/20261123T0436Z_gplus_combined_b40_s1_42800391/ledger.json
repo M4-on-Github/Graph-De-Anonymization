@@ -1,0 +1,17 @@
+{
+  "run_id": "20261123T0436Z_gplus_combined_b40_s1_42800391",
+  "started_utc": "2026-11-23T04:36:27+00:00",
+  "kind": "ours_composite_centrality",
+  "pair": "gplus_combined_b40_s1",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.4,
+  "n_restarts": null,
+  "anchor_precision": 0.6637744034707158,
+  "chi": 0.6238170655404348,
+  "gamma": 0.8712315674494812,
+  "seconds": 46923.3,
+  "git": "747a248e2fd9+dirty",
+  "note": "G3 gplus: pipeline C, composite centrality and propagation"
+}
