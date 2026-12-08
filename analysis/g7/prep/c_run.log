@@ -1,0 +1,157 @@
+===========================================
+ G5 ablation — task 0 (scripts/g5_ablation_driver.py)
+ Job     : 70207
+ Node    : pleiades-1-3
+ Started : Sun Dec  6 00:05:48 EST 2026
+ Repo    : /home/mmyatmau/Graph-De-Anonymization
+ Commit  : ce184dc (dirty)
+ SIF     : /data/mmyatmau/Graph-De-Anonymization/graph_deanon.sif
+===========================================
+ Args: --side C --stage 2 --rows F111111 F011111 C0 C1 --no-record --betas 0.1 --pair-seeds 0 --pair-root runs/sweep_nominal --entry G7
+ GPU : none
+-------------------------------------------
+G5 driver: side C, stage 2, task 0, pair /home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s0, rows F111111 F011111 C0 C1
+pair cit-HepTh_b10_s0 loaded in 2s
+
+=== F111111: features degree, clustering, egonet_size, k_core, pagerank, eigenvector ===
+pair cit-HepTh_b10_s0  beta=0.1  G1 27,602n  G2 27,584n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.1s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.1s)
+  anchors: 667 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.2s
+    candidate CSLS top-10 10,000 x 27,584: 3.9s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +2,297 -> 2,964 mapped  26s
+  sweep   2  stage 0  +1,133 -> 4,097 mapped  44s
+  sweep   3  stage 0  +278 -> 4,375 mapped  59s
+  sweep   4  stage 0  +89 -> 4,464 mapped  73s
+  sweep   5  stage 0  +29 -> 4,493 mapped  84s
+  sweep   6  stage 0  +10 -> 4,503 mapped  89s
+  sweep   7  stage 0  +9 -> 4,512 mapped  92s
+  sweep   8  stage 0  +1 -> 4,513 mapped  93s
+  sweep   9  stage 0  +0 -> 4,513 mapped  93s
+  sweep  10  stage 1  +11,930 -> 16,443 mapped  107s
+  sweep  11  stage 1  +5,352 -> 21,795 mapped  109s
+  sweep  12  stage 1  +2,927 -> 24,722 mapped  109s
+  sweep  13  stage 1  +752 -> 25,474 mapped  110s
+  sweep  14  stage 1  +228 -> 25,702 mapped  110s
+  sweep  15  stage 1  +60 -> 25,762 mapped  110s
+  sweep  16  stage 1  +7 -> 25,769 mapped  110s
+  sweep  17  stage 1  +0 -> 25,769 mapped  110s
+  anchors 506/667  precision 0.7586
+  de-anonymized 24,860/25,769 mapped  chi 0.9058  gamma 0.9647
+  114s total
+F111111 done in 114s  anchors 506/667  candidate recall 0.5341  chi 0.9058446290628188  record None
+
+=== F011111: features clustering, egonet_size, k_core, pagerank, eigenvector ===
+pair cit-HepTh_b10_s0  beta=0.1  G1 27,602n  G2 27,584n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 672 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,584: 4.0s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +2,260 -> 2,932 mapped  24s
+  sweep   2  stage 0  +1,077 -> 4,009 mapped  43s
+  sweep   3  stage 0  +271 -> 4,280 mapped  58s
+  sweep   4  stage 0  +123 -> 4,403 mapped  73s
+  sweep   5  stage 0  +42 -> 4,445 mapped  85s
+  sweep   6  stage 0  +9 -> 4,454 mapped  96s
+  sweep   7  stage 0  +0 -> 4,454 mapped  98s
+  sweep   8  stage 1  +11,961 -> 16,415 mapped  112s
+  sweep   9  stage 1  +5,411 -> 21,826 mapped  114s
+  sweep  10  stage 1  +2,915 -> 24,741 mapped  114s
+  sweep  11  stage 1  +733 -> 25,474 mapped  114s
+  sweep  12  stage 1  +207 -> 25,681 mapped  114s
+  sweep  13  stage 1  +63 -> 25,744 mapped  114s
+  sweep  14  stage 1  +7 -> 25,751 mapped  114s
+  sweep  15  stage 1  +0 -> 25,751 mapped  114s
+  anchors 499/672  precision 0.7426
+  de-anonymized 24,840/25,751 mapped  chi 0.9051  gamma 0.9646
+  119s total
+F011111 done in 119s  anchors 499/672  candidate recall 0.5255  chi 0.905115872321819  record None
+
+=== C0: none (default; check of the new code) ===
+pair cit-HepTh_b10_s0  beta=0.1  G1 27,602n  G2 27,584n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 667 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.3s
+    candidate CSLS top-10 10,000 x 27,584: 4.0s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +2,297 -> 2,964 mapped  25s
+  sweep   2  stage 0  +1,133 -> 4,097 mapped  43s
+  sweep   3  stage 0  +278 -> 4,375 mapped  59s
+  sweep   4  stage 0  +89 -> 4,464 mapped  73s
+  sweep   5  stage 0  +29 -> 4,493 mapped  84s
+  sweep   6  stage 0  +10 -> 4,503 mapped  88s
+  sweep   7  stage 0  +9 -> 4,512 mapped  92s
+  sweep   8  stage 0  +1 -> 4,513 mapped  92s
+  sweep   9  stage 0  +0 -> 4,513 mapped  92s
+  sweep  10  stage 1  +11,930 -> 16,443 mapped  107s
+  sweep  11  stage 1  +5,352 -> 21,795 mapped  108s
+  sweep  12  stage 1  +2,927 -> 24,722 mapped  109s
+  sweep  13  stage 1  +752 -> 25,474 mapped  109s
+  sweep  14  stage 1  +228 -> 25,702 mapped  109s
+  sweep  15  stage 1  +60 -> 25,762 mapped  109s
+  sweep  16  stage 1  +7 -> 25,769 mapped  109s
+  sweep  17  stage 1  +0 -> 25,769 mapped  109s
+  anchors 506/667  precision 0.7586
+  de-anonymized 24,860/25,769 mapped  chi 0.9058  gamma 0.9647
+  113s total
+C0 done in 113s  anchors 506/667  candidate recall 0.5341  chi 0.9058446290628188  record None
+
+=== C1: drop degree ===
+pair cit-HepTh_b10_s0  beta=0.1  G1 27,602n  G2 27,584n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 672 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,584: 4.0s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +2,260 -> 2,932 mapped  25s
+  sweep   2  stage 0  +1,077 -> 4,009 mapped  43s
+  sweep   3  stage 0  +271 -> 4,280 mapped  59s
+  sweep   4  stage 0  +123 -> 4,403 mapped  73s
+  sweep   5  stage 0  +42 -> 4,445 mapped  85s
+  sweep   6  stage 0  +9 -> 4,454 mapped  96s
+  sweep   7  stage 0  +0 -> 4,454 mapped  98s
+  sweep   8  stage 1  +11,961 -> 16,415 mapped  112s
+  sweep   9  stage 1  +5,411 -> 21,826 mapped  113s
+  sweep  10  stage 1  +2,915 -> 24,741 mapped  114s
+  sweep  11  stage 1  +733 -> 25,474 mapped  114s
+  sweep  12  stage 1  +207 -> 25,681 mapped  114s
+  sweep  13  stage 1  +63 -> 25,744 mapped  114s
+  sweep  14  stage 1  +7 -> 25,751 mapped  114s
+  sweep  15  stage 1  +0 -> 25,751 mapped  114s
+  anchors 499/672  precision 0.7426
+  de-anonymized 24,840/25,751 mapped  chi 0.9051  gamma 0.9646
+  118s total
+C1 done in 118s  anchors 499/672  candidate recall 0.5255  chi 0.905115872321819  record None
+===========================================
+ Task 0 done: Sun Dec  6 00:13:40 EST 2026
+===========================================
+	Command being timed: "bash scripts/moes-cluster-scripts/35_g5_ablation_job.sh 0 --side C --stage 2 --rows F111111 F011111 C0 C1 --no-record --betas 0.1 --pair-seeds 0 --pair-root runs/sweep_nominal --entry G7"
+	User time (seconds): 472.82
+	System time (seconds): 10.65
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:51.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1437640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3727
+	Minor (reclaiming a frame) page faults: 1038142
+	Voluntary context switches: 37282
+	Involuntary context switches: 3974
+	Swaps: 0
+	File system inputs: 1022808
+	File system outputs: 2368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

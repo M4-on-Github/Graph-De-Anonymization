@@ -1,0 +1,26 @@
+{
+  "csls_k": 10,
+  "dataset": "hepth",
+  "features": [
+    "clustering",
+    "egonet_size",
+    "k_core"
+  ],
+  "git": "ce184dcdb8a5+dirty",
+  "inputs_sha256": {
+    "G1.edgelist": "e4c18d1dfeb970a7847c4fcef9d99575e0188f50cbb1cf870c9d6ed904685787",
+    "G2.edgelist": "ac341ebe8090b2106e528b57315a70da82a904ca9ade3773aa5d8520de150342",
+    "mapping.txt": "cf2496a07c6152d2cf36ede84562a0bfbf2ac2c431b2cdef4e56211927ce59b3"
+  },
+  "kind": "g7_seed_file",
+  "n_anch": 1000,
+  "n_kept": 494,
+  "pair": "cit-HepTh_b10_s0",
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s0",
+  "row": "F011100",
+  "rule": "composite_anchors_of_feature_subset",
+  "script": "scripts/g5_seed_files.py",
+  "sha256": "080b2f8bc8cfcfd03227c116fb3ca11c52c7e76ecebe4e9c2e326fe2e506698e",
+  "source": "w_control.composite_seed_pairs(..., features=...) (arm B seeds from these columns of the composite fingerprint)",
+  "uses_ground_truth": false
+}

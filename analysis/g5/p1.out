@@ -1,0 +1,48 @@
+=== C0 vs old C (kind ours_composite_centrality): found/correct/precision
+cit-HepTh_b10_s0 20261126T2328Z_cit-HepTh_b10_s0_3789d5b6 | 20261019T0414Z_cit-HepTh_b10_s0_4654b45c conf | found 667 667 correct 506 506 prec True OK
+cit-HepTh_b10_s1 20261126T2328Z_cit-HepTh_b10_s1_13cfa78e | 20261123T0333Z_cit-HepTh_b10_s1_cb02c677 conf | found 640 640 correct 468 468 prec True OK
+cit-HepTh_b10_s2 20261126T2328Z_cit-HepTh_b10_s2_f1e2a56c | 20261123T0333Z_cit-HepTh_b10_s2_7f5463cd conf | found 645 645 correct 488 488 prec True OK
+cit-HepTh_b20_s0 20261126T2328Z_cit-HepTh_b20_s0_d3c1d511 | 20261019T0414Z_cit-HepTh_b20_s0_840309c7 conf | found 613 613 correct 285 285 prec True OK
+cit-HepTh_b20_s1 20261126T2328Z_cit-HepTh_b20_s1_2b56d76f | 20261123T0333Z_cit-HepTh_b20_s1_29a62e9b conf | found 557 557 correct 270 270 prec True OK
+cit-HepTh_b20_s2 20261126T2328Z_cit-HepTh_b20_s2_6b158077 | 20261123T0333Z_cit-HepTh_b20_s2_47192fe7 conf | found 595 595 correct 314 314 prec True OK
+cit-HepTh_b30_s0 20261126T2328Z_cit-HepTh_b30_s0_9f8aa4f9 | 20261019T0414Z_cit-HepTh_b30_s0_75cd4b48 conf | found 552 552 correct 193 193 prec True OK
+cit-HepTh_b30_s1 20261126T2328Z_cit-HepTh_b30_s1_fde909e6 | 20261019T1342Z_cit-HepTh_b30_s1_4a0de7c1 conf | found 556 556 correct 181 181 prec True OK
+cit-HepTh_b30_s2 20261126T2328Z_cit-HepTh_b30_s2_2bbbb5fc | 20261019T1342Z_cit-HepTh_b30_s2_8cf2d631 conf | found 555 555 correct 181 181 prec True OK
+cit-HepTh_b40_s0 20261126T2328Z_cit-HepTh_b40_s0_ffb785c0 | 20261019T0414Z_cit-HepTh_b40_s0_7209300c conf | found 557 557 correct 153 153 prec True OK
+cit-HepTh_b40_s1 20261126T2328Z_cit-HepTh_b40_s1_5c466c74 | 20261019T1342Z_cit-HepTh_b40_s1_927dd29e conf | found 529 529 correct 121 121 prec True OK
+cit-HepTh_b40_s2 20261126T2328Z_cit-HepTh_b40_s2_34775a11 | 20261019T1342Z_cit-HepTh_b40_s2_ff0a3e3e conf | found 554 554 correct 137 137 prec True OK
+cit-HepTh_b50_s0 20261126T2327Z_cit-HepTh_b50_s0_6f0b3e91 | 20261019T0414Z_cit-HepTh_b50_s0_85146149 conf | found 553 553 correct 82 82 prec True OK
+cit-HepTh_b50_s1 20261126T2328Z_cit-HepTh_b50_s1_61f5cee8 | 20261123T0333Z_cit-HepTh_b50_s1_71e07f6c conf | found 546 546 correct 82 82 prec True OK
+cit-HepTh_b50_s2 20261126T2328Z_cit-HepTh_b50_s2_460db4df | 20261123T0333Z_cit-HepTh_b50_s2_67f5e5cb conf | found 536 536 correct 76 76 prec True OK
+gplus_combined_b10_s0 20261126T2329Z_gplus_combined_b10_s0_f7722cbe | 20261110T1650Z_gplus_combined_b10_s0_a01cf2e0 expl | found 4322 4322 correct 4203 4203 prec True OK
+gplus_combined_b10_s1 20261126T2329Z_gplus_combined_b10_s1_62f97f2d | 20261110T1650Z_gplus_combined_b10_s1_f0364aeb expl | found 4350 4350 correct 4223 4223 prec True OK
+gplus_combined_b10_s2 20261127T0010Z_gplus_combined_b10_s2_305b37ba | 20261110T1650Z_gplus_combined_b10_s2_0009b4ab expl | found 4357 4357 correct 4197 4197 prec True OK
+gplus_combined_b50_s0 20261127T0010Z_gplus_combined_b50_s0_4a96f998 | 20261123T0436Z_gplus_combined_b50_s0_86eccf4f expl | found 3049 3049 correct 1619 1619 prec True OK
+gplus_combined_b50_s1 20261127T0010Z_gplus_combined_b50_s1_3c1d614b | 20261123T0436Z_gplus_combined_b50_s1_f11bf1bb expl | found 3056 3056 correct 1609 1609 prec True OK
+gplus_combined_b50_s2 20261127T0031Z_gplus_combined_b50_s2_86436d7e | 20261123T0436Z_gplus_combined_b50_s2_213d8b7b expl | found 3012 3012 correct 1561 1561 prec True OK
+=== B0 vs old B
+cit-HepTh_b10_s0 20261127T0110Z_cit-HepTh_b10_s0_806bd47c | 20261029T0304Z_cit-HepTh_b10_s0_35c8d0fe conf | seed (667, 506) (667, 506) final (858, 838) (858, 838) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b10_s0 20261127T0110Z_cit-HepTh_b10_s0_806bd47c | 20261029T0522Z_cit-HepTh_b10_s0_5262c905 conf | seed (667, 506) (667, 506) final (858, 838) (866, 853) refine_same False seedsha_same True DIFF newrs [(861, 838), (862, 841), (858, 837), (859, 838), (858, 838), (858, 838)] oldrs [(875, 862), (868, 855), (866, 853), (866, 853), (866, 853), (866, 853)]
+cit-HepTh_b10_s0 20261127T0110Z_cit-HepTh_b10_s0_806bd47c | 20261029T0531Z_cit-HepTh_b10_s0_e352a540 conf | seed (667, 506) (667, 506) final (858, 838) (865, 853) refine_same False seedsha_same True DIFF newrs [(861, 838), (862, 841), (858, 837), (859, 838), (858, 838), (858, 838)] oldrs [(866, 852), (867, 855), (865, 853), (865, 853), (865, 853), (865, 853)]
+cit-HepTh_b10_s1 20261127T0110Z_cit-HepTh_b10_s1_d3b8792a | 20261029T0309Z_cit-HepTh_b10_s1_848e7074 conf | seed (640, 468) (640, 468) final (877, 867) (877, 867) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b10_s2 20261127T0111Z_cit-HepTh_b10_s2_a943ffae | 20261029T0313Z_cit-HepTh_b10_s2_8db7b396 conf | seed (645, 488) (645, 488) final (871, 852) (871, 852) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b20_s0 20261127T0111Z_cit-HepTh_b20_s0_0c4b928c | 20261029T0318Z_cit-HepTh_b20_s0_801c660d conf | seed (613, 285) (613, 285) final (845, 825) (845, 825) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b20_s1 20261127T0112Z_cit-HepTh_b20_s1_2e6871ed | 20261029T0322Z_cit-HepTh_b20_s1_70b8ad27 conf | seed (557, 270) (557, 270) final (814, 787) (814, 787) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b20_s2 20261127T0112Z_cit-HepTh_b20_s2_c77a9381 | 20261029T0327Z_cit-HepTh_b20_s2_c792536b conf | seed (595, 314) (595, 314) final (824, 806) (824, 806) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b30_s0 20261127T0113Z_cit-HepTh_b30_s0_98b3c7dc | 20261029T0331Z_cit-HepTh_b30_s0_8e0c158a conf | seed (552, 193) (552, 193) final (778, 744) (778, 744) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b30_s0 20261127T0113Z_cit-HepTh_b30_s0_98b3c7dc | 20261029T0525Z_cit-HepTh_b30_s0_cfa18f2f conf | seed (552, 193) (552, 193) final (778, 744) (777, 737) refine_same False seedsha_same True DIFF newrs [(724, 687), (778, 740), (778, 742), (778, 744), (778, 744), (778, 744)] oldrs [(755, 708), (774, 738), (778, 738), (777, 737), (777, 737), (777, 737)]
+cit-HepTh_b30_s0 20261127T0113Z_cit-HepTh_b30_s0_98b3c7dc | 20261029T0534Z_cit-HepTh_b30_s0_56f47435 conf | seed (552, 193) (552, 193) final (778, 744) (801, 771) refine_same False seedsha_same True DIFF newrs [(724, 687), (778, 740), (778, 742), (778, 744), (778, 744), (778, 744)] oldrs [(758, 724), (799, 770), (800, 770), (801, 771), (800, 771), (801, 771)]
+cit-HepTh_b30_s1 20261127T0113Z_cit-HepTh_b30_s1_5aee5e76 | 20261029T0337Z_cit-HepTh_b30_s1_bf4d6ee2 conf | seed (556, 181) (556, 181) final (777, 738) (777, 738) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b30_s2 20261127T0114Z_cit-HepTh_b30_s2_915da8e7 | 20261029T0342Z_cit-HepTh_b30_s2_90323ffb conf | seed (555, 181) (555, 181) final (798, 764) (798, 764) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b40_s0 20261127T0114Z_cit-HepTh_b40_s0_a23b8bca | 20261029T0347Z_cit-HepTh_b40_s0_28546ddf conf | seed (557, 153) (557, 153) final (769, 727) (769, 727) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b40_s1 20261127T0115Z_cit-HepTh_b40_s1_a31d8271 | 20261029T0348Z_cit-HepTh_b40_s1_79d51bf6 conf | seed (529, 121) (529, 121) final (725, 683) (725, 683) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b40_s2 20261127T0115Z_cit-HepTh_b40_s2_84f2f900 | 20261029T0354Z_cit-HepTh_b40_s2_2c058e76 conf | seed (554, 137) (554, 137) final (753, 711) (753, 711) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b50_s0 20261127T0116Z_cit-HepTh_b50_s0_06f5a1bf | 20261029T0354Z_cit-HepTh_b50_s0_9114b5fe conf | seed (553, 82) (553, 82) final (697, 628) (697, 628) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b50_s1 20261127T0116Z_cit-HepTh_b50_s1_bc4795bc | 20261029T0400Z_cit-HepTh_b50_s1_71107abc conf | seed (546, 82) (546, 82) final (702, 641) (702, 641) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+cit-HepTh_b50_s2 20261127T0117Z_cit-HepTh_b50_s2_6a165432 | 20261029T0401Z_cit-HepTh_b50_s2_544f6178 conf | seed (536, 76) (536, 76) final (707, 645) (707, 645) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b10_s0 20261127T0118Z_gplus_combined_b10_s0_70350a79 | 20261123T0334Z_gplus_combined_b10_s0_d5d65c00 expl | seed (4322, 4203) (4322, 4203) final (4399, 4337) (4399, 4337) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b10_s1 20261127T0121Z_gplus_combined_b10_s1_c882bd18 | 20261123T0334Z_gplus_combined_b10_s1_a1772481 expl | seed (4350, 4223) (4350, 4223) final (3836, 3741) (3836, 3741) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b10_s2 20261127T0124Z_gplus_combined_b10_s2_0810d1cb | 20261123T0334Z_gplus_combined_b10_s2_8715ec85 expl | seed (4357, 4197) (4357, 4197) final (3460, 3189) (3460, 3189) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b50_s0 20261127T0127Z_gplus_combined_b50_s0_c8f7224b | 20261124T0305Z_gplus_combined_b50_s0_34bfcf13 expl | seed (3049, 1619) (3049, 1619) final (3015, 2613) (3015, 2613) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b50_s1 20261127T0129Z_gplus_combined_b50_s1_5de59c85 | 20261124T1035Z_gplus_combined_b50_s1_a91a30a1 expl | seed (3056, 1609) (3056, 1609) final (3133, 2763) (3133, 2763) refine_same True seedsha_same True ALLSAME newrs  oldrs 
+gplus_combined_b50_s2 20261127T0131Z_gplus_combined_b50_s2_57dd32f5 | 20261124T1042Z_gplus_combined_b50_s2_54cad061 expl | seed (3012, 1561) (3012, 1561) final (2819, 2448) (2819, 2448) refine_same True seedsha_same True ALLSAME newrs  oldrs 

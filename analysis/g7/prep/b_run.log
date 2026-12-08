@@ -1,0 +1,128 @@
+===========================================
+ G5 ablation — task 0 (scripts/g5_ablation_driver.py)
+ Job     : 70207
+ Node    : pleiades-1-3
+ Started : Sun Dec  6 00:14:00 EST 2026
+ Repo    : /home/mmyatmau/Graph-De-Anonymization
+ Commit  : ce184dc (dirty)
+ SIF     : /data/mmyatmau/Graph-De-Anonymization/graph_deanon.sif
+===========================================
+ Args: --side B --stage 2 --rows F111111 B0 --device cpu --no-record --betas 0.1 --pair-seeds 0 --pair-root runs/sweep_nominal --entry G7
+ GPU : none
+-------------------------------------------
+G5 driver: side B, stage 2, task 0, pair /home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s0, rows F111111 B0
+  reusing Z1.npz (27,602 nodes, 600 epochs)
+  reusing Z2.npz (27,584 nodes, 600 epochs)
+  seed file F111111: wrote /home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b10_s0/g7_seeds/F111111.txt (667 pairs, features degree, clustering, egonet_size, k_core, pagerank, eigenvector, ground truth used: False)
+pair cit-HepTh_b10_s0 and embeddings loaded in 3s
+
+=== F111111: seeds: the composite anchors of features degree, clustering, egonet_size, k_core, pagerank, eigenvector (no ground truth) ===
+pair cit-HepTh_b10_s0  beta=0.1  arm B (composite_centrality_anchors)  gae seed 0  G1 27,602n/316,950e  G2 27,584n/316,696e
+phase 1: cached embeddings (read only)
+  z1 0b57f7fa  z2 346d56e8
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9957  G2 0.9955
+W_0 source: composite_centrality_anchors
+  G5 row F111111: seeds read from the seed file
+  seed pairs 506/667  precision 0.7586
+phase 2: refinement from W_0
+W_0: Procrustes fit to 667 seed pairs
+    refine 0/5  anchors 861  mean cosine 0.9559
+    refine 1/5  anchors 862  mean cosine 0.9593
+    refine 2/5  anchors 858  mean cosine 0.9594
+    refine 3/5  anchors 859  mean cosine 0.9594
+    refine 4/5  anchors 858  mean cosine 0.9594
+    refine 5/5  anchors 858  mean cosine 0.9594
+phase 3: propagation
+  sweep   1  stage 0  +6,564 -> 7,422 mapped  25s
+  sweep   2  stage 0  +990 -> 8,412 mapped  31s
+  sweep   3  stage 0  +86 -> 8,498 mapped  34s
+  sweep   4  stage 0  +16 -> 8,514 mapped  35s
+  sweep   5  stage 0  +2 -> 8,516 mapped  36s
+  sweep   6  stage 0  +1 -> 8,517 mapped  36s
+  sweep   7  stage 0  +0 -> 8,517 mapped  36s
+  sweep   8  stage 1  +9,099 -> 17,616 mapped  41s
+  sweep   9  stage 1  +4,941 -> 22,557 mapped  41s
+  sweep  10  stage 1  +2,366 -> 24,923 mapped  42s
+  sweep  11  stage 1  +593 -> 25,516 mapped  42s
+  sweep  12  stage 1  +173 -> 25,689 mapped  42s
+  sweep  13  stage 1  +73 -> 25,762 mapped  42s
+  sweep  14  stage 1  +9 -> 25,771 mapped  42s
+  sweep  15  stage 1  +1 -> 25,772 mapped  42s
+  sweep  16  stage 1  +0 -> 25,772 mapped  42s
+
+  seed pairs       506/667  precision 0.7586
+  anchors (final)  838/858  precision 0.9767
+  de-anonymized    25,142/25,772 mapped  chi 0.9161  gamma 0.9756  ignited True
+  50s total
+F111111 done in 50s  seeds 506/667  final anchors 838/858  chi 0.9161200991109167  record None
+
+=== B0: none (default; check of the new code) ===
+pair cit-HepTh_b10_s0  beta=0.1  arm B (composite_centrality_anchors)  gae seed 0  G1 27,602n/316,950e  G2 27,584n/316,696e
+phase 1: cached embeddings (read only)
+  z1 0b57f7fa  z2 346d56e8
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9957  G2 0.9955
+W_0 source: composite_centrality_anchors
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 667 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+  seed pairs 506/667  precision 0.7586
+phase 2: refinement from W_0
+W_0: Procrustes fit to 667 seed pairs
+    refine 0/5  anchors 861  mean cosine 0.9559
+    refine 1/5  anchors 862  mean cosine 0.9593
+    refine 2/5  anchors 858  mean cosine 0.9594
+    refine 3/5  anchors 859  mean cosine 0.9594
+    refine 4/5  anchors 858  mean cosine 0.9594
+    refine 5/5  anchors 858  mean cosine 0.9594
+phase 3: propagation
+  sweep   1  stage 0  +6,564 -> 7,422 mapped  25s
+  sweep   2  stage 0  +990 -> 8,412 mapped  31s
+  sweep   3  stage 0  +86 -> 8,498 mapped  34s
+  sweep   4  stage 0  +16 -> 8,514 mapped  35s
+  sweep   5  stage 0  +2 -> 8,516 mapped  36s
+  sweep   6  stage 0  +1 -> 8,517 mapped  36s
+  sweep   7  stage 0  +0 -> 8,517 mapped  36s
+  sweep   8  stage 1  +9,099 -> 17,616 mapped  41s
+  sweep   9  stage 1  +4,941 -> 22,557 mapped  41s
+  sweep  10  stage 1  +2,366 -> 24,923 mapped  42s
+  sweep  11  stage 1  +593 -> 25,516 mapped  42s
+  sweep  12  stage 1  +173 -> 25,689 mapped  42s
+  sweep  13  stage 1  +73 -> 25,762 mapped  42s
+  sweep  14  stage 1  +9 -> 25,771 mapped  42s
+  sweep  15  stage 1  +1 -> 25,772 mapped  42s
+  sweep  16  stage 1  +0 -> 25,772 mapped  42s
+
+  seed pairs       506/667  precision 0.7586
+  anchors (final)  838/858  precision 0.9767
+  de-anonymized    25,142/25,772 mapped  chi 0.9161  gamma 0.9756  ignited True
+  49s total
+B0 done in 49s  seeds 506/667  final anchors 838/858  chi 0.9161200991109167  record None
+===========================================
+ Task 0 done: Sun Dec  6 00:15:48 EST 2026
+===========================================
+	Command being timed: "bash scripts/moes-cluster-scripts/35_g5_ablation_job.sh 0 --side B --stage 2 --rows F111111 B0 --device cpu --no-record --betas 0.1 --pair-seeds 0 --pair-root runs/sweep_nominal --entry G7"
+	User time (seconds): 106.14
+	System time (seconds): 7.38
+	Percent of CPU this job got: 105%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2258236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3841
+	Minor (reclaiming a frame) page faults: 803428
+	Voluntary context switches: 55407
+	Involuntary context switches: 3721
+	Swaps: 0
+	File system inputs: 1046176
+	File system outputs: 1256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
