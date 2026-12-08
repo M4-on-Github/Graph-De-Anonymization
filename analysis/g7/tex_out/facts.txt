@@ -1,0 +1,142 @@
+== cross-check tsv vs json: problems = 0
+== 1c: twin cells differing by tsv (found/correct/chi6dec), chi4dec: {'C': (38, 24), 'B': (39, 34)}
+1c side C by size of row {2: 15, 3: 26, 4: 4} by twin pair [('F110000/F011000', 15), ('F110001/F011001', 4), ('F110010/F011010', 12), ('F110011/F011011', 1), ('F110100/F011100', 10), ('F110101/F011101', 1), ('F110110/F011110', 2)]
+   sym diff min/max 1 321 found diff 1 25 30 chi diff max 0.00440039936397596 29
+   twin pairs with 0 failing cells: ['F100001/F001001', 'F100010/F001010', 'F100011/F001011', 'F100100/F001100', 'F100101/F001101', 'F100110/F001110', 'F100111/F001111', 'F110111/F011111'] ; twin pairs with clustering bit 1: ['F110000/F011000', 'F110001/F011001', 'F110010/F011010', 'F110011/F011011', 'F110100/F011100', 'F110101/F011101', 'F110110/F011110', 'F110111/F011111']
+1c side B by size of row {2: 15, 3: 26, 4: 4} by twin pair [('F110000/F011000', 15), ('F110001/F011001', 4), ('F110010/F011010', 12), ('F110011/F011011', 1), ('F110100/F011100', 10), ('F110101/F011101', 1), ('F110110/F011110', 2)]
+   sym diff min/max 1 709 found diff 1 254 34 chi diff max 0.36705224452275165 35
+   twin pairs with 0 failing cells: ['F100001/F001001', 'F100010/F001010', 'F100011/F001011', 'F100100/F001100', 'F100101/F001101', 'F100110/F001110', 'F100111/F001111', 'F110111/F011111'] ; twin pairs with clustering bit 1: ['F110000/F011000', 'F110001/F011001', 'F110010/F011010', 'F110011/F011011', 'F110100/F011100', 'F110101/F011101', 'F110110/F011110', 'F110111/F011111']
+== fact 5: side B ignition by seeds_correct bins
+B beta 0.1 0-9: 8 of 20; 10-19: 28 of 33; 20-29: 4 of 4; 30-39: 0 of 0; 40-59: 0 of 0; 60-+: 114 of 114 | largest seeds_correct of non-igniting cell: 15 | ignites with 0 correct seeds: []
+B beta 0.2 0-9: 23 of 41; 10-19: 11 of 16; 20-29: 0 of 0; 30-39: 3 of 3; 40-59: 20 of 20; 60-+: 91 of 91 | largest seeds_correct of non-igniting cell: 14 | ignites with 0 correct seeds: []
+B beta 0.3 0-9: 8 of 55; 10-19: 4 of 5; 20-29: 11 of 11; 30-39: 9 of 9; 40-59: 30 of 30; 60-+: 61 of 61 | largest seeds_correct of non-igniting cell: 10 | ignites with 0 correct seeds: [('F000011', '0')]
+B beta 0.4 0-9: 5 of 52; 10-19: 4 of 10; 20-29: 25 of 25; 30-39: 21 of 21; 40-59: 20 of 20; 60-+: 43 of 43 | largest seeds_correct of non-igniting cell: 17 | ignites with 0 correct seeds: []
+B beta 0.5 0-9: 0 of 58; 10-19: 6 of 32; 20-29: 13 of 21; 30-39: 9 of 12; 40-59: 26 of 26; 60-+: 22 of 22 | largest seeds_correct of non-igniting cell: 32 | ignites with 0 correct seeds: []
+== fact 5: rows that ignite on 3 of 3 pairs (C, B by beta) and rows with mean chi >= default-0.02
+C 3of3 rows by beta [43, 27, 13, 0, 0] | rows with mean chi >= default-0.02 [16, 9, 6, 57, 57]
+B 3of3 rows by beta [44, 42, 38, 37, 19] | rows with mean chi >= default-0.02 [39, 38, 33, 33, 18]
+== side B beta 0.5 by distinct features
+ distinct 1 rows 1 ign 3of3 0 chi range of the 3of3 rows - 
+ distinct 2 rows 18 ign 3of3 0 chi range of the 3of3 rows - 
+ distinct 3 rows 22 ign 3of3 3 chi range of the 3of3 rows 0.2512 to 0.2816 ['F101110', 'F100110', 'F001110']
+ distinct 4 rows 13 ign 3of3 13 chi range of the 3of3 rows 0.2867 to 0.2972 
+ distinct 5 rows 3 ign 3of3 3 chi range of the 3of3 rows 0.2901 to 0.2939 
+ default chi 0.29394071546013795
+ rows with 4-5 distinct all 3of3: True
+== side C
+beta 0.1 C igniting cells 139 | two-feature rows with any igniting pair 10 of 15
+beta 0.2 C igniting cells 101 | two-feature rows with any igniting pair 0 of 15
+beta 0.3 C igniting cells 51 | two-feature rows with any igniting pair 0 of 15
+beta 0.4 C igniting cells 0 | two-feature rows with any igniting pair 0 of 15
+beta 0.5 C igniting cells 0 | two-feature rows with any igniting pair 0 of 15
+C beta 0.1 best F111111 0.9062 default 0.9062 margin 0.0000
+C beta 0.2 best F110111 0.7972 default 0.7957 margin 0.0015
+C beta 0.3 best F111111 0.5947 default 0.5947 margin 0.0000
+C beta 0.4 best F111111 0.0106 default 0.0106 margin 0.0000
+C beta 0.5 best F111111 0.0041 default 0.0041 margin 0.0000
+== sums of seconds and conversion (task hours = seconds / 3600, basis of Table G7.S7)
+C sum seconds 56474.7 hours 15.69
+   beta 0.1 median 107.9 max 301.9 sum 21456.4
+   beta 0.2 median 90.7 max 284.2 sum 16100.0
+   beta 0.3 median 34.5 max 212.6 sum 10188.3
+   beta 0.4 median 26.4 max 128.5 sum 5516.3
+   beta 0.5 median 18.1 max 37.6 sum 3213.7
+B sum seconds 41186.7 hours 11.44
+   beta 0.1 median 46.7 max 151.2 sum 9512.7
+   beta 0.2 median 40.1 max 112.9 sum 8484.1
+   beta 0.3 median 38.0 max 133.5 sum 7287.2
+   beta 0.4 median 43.4 max 143.0 sum 7419.2
+   beta 0.5 median 45.4 max 142.5 sum 8483.5
+== prediction (6) violations by beta and counts
+violations 49 by beta Counter({'b50': 42, 'b40': 7}) qualifying 240
+(6) outside scope igniting 3 cells outside scope 102
+(6) recomputed from tsv: qualifying 240 not igniting 49
+   beta 0.4 qualifying 122 not igniting 7 max seeds_correct among non-igniting qualifying 17
+   beta 0.5 qualifying 118 not igniting 42 max seeds_correct among non-igniting qualifying 32
+(5c) recomputed: qualifying 350 not igniting 0
+== findings count (>= 0.02 at beta 0.2/0.3)
+C 0.2 main effects >= 0.02: 6 of 6; interactions >= 0.02: 15 of 15; max main pagerank
+C 0.3 main effects >= 0.02: 6 of 6; interactions >= 0.02: 15 of 15; max main pagerank
+B 0.2 main effects >= 0.02: 4 of 6; interactions >= 0.02: 13 of 15; max main eigenvector
+B 0.3 main effects >= 0.02: 6 of 6; interactions >= 0.02: 13 of 15; max main pagerank
+main effect chi order C 0.1 [(0.2692642705987205, 'pagerank'), (0.1851702557470648, 'eigenvector'), (0.1225750141379911, 'clustering')]
+main effect chi order C 0.2 [(0.30147638247705505, 'pagerank'), (0.22133213924710127, 'k_core'), (0.21976903317151564, 'eigenvector')]
+main effect chi order C 0.3 [(0.23168659402651212, 'pagerank'), (0.1514024064167665, 'eigenvector'), (0.15078675797717545, 'k_core')]
+main effect chi order C 0.4 [(0.0022984652700315917, 'pagerank'), (0.001996131993034753, 'eigenvector'), (0.0019313172875888949, 'k_core')]
+main effect chi order C 0.5 [(0.0011798917880666943, 'pagerank'), (0.0008959047202638903, 'eigenvector'), (0.0008170684149761923, 'k_core')]
+main effect chi order B 0.1 [(0.15957782268900067, 'clustering'), (0.14644829461296593, 'k_core'), (0.10253440570646699, 'pagerank')]
+main effect chi order B 0.2 [(0.17768898773298136, 'eigenvector'), (0.1669737699880992, 'clustering'), (0.10235360197432697, 'k_core')]
+main effect chi order B 0.3 [(0.20856413092166198, 'pagerank'), (0.1948510284826831, 'eigenvector'), (0.1935176684322928, 'clustering')]
+main effect chi order B 0.4 [(0.15851217456961564, 'eigenvector'), (0.15149454568162884, 'pagerank'), (0.14179123960312384, 'clustering')]
+main effect chi order B 0.5 [(0.11255507164626447, 'pagerank'), (0.10539336191917206, 'k_core'), (0.08349751812649493, 'eigenvector')]
+== B 0.1-0.3 spread: pairs where IQR B <= 0.010 / B < C
+IQR B, C: [('b10_s0', 0.0184, 0.0978), ('b10_s1', 0.0184, 0.0749), ('b10_s2', 0.024, 0.0861), ('b20_s0', 0.0445, 0.7576), ('b20_s1', 0.1285, 0.7486), ('b20_s2', 0.1458, 0.7575), ('b30_s0', 0.6937, 0.5371), ('b30_s1', 0.6974, 0.5521), ('b30_s2', 0.6891, 0.0069), ('b40_s0', 0.5049, 0.0037), ('b40_s1', 0.4731, 0.0026), ('b40_s2', 0.5013, 0.0036), ('b50_s0', 0.2834, 0.0018), ('b50_s1', 0.2897, 0.0016), ('b50_s2', 0.2909, 0.0018)]
+== 2a means by size {'0.1': {'2': 11.022222222222222, '3': 95.33333333333334, '4': 236.53333333333333, '5': 372.0555555555556, '6': 487.3333333333333}, '0.2': {'2': 7.48888888888889, '3': 55.11666666666666, '4': 133.24444444444444, '5': 215.16666666666663, '6': 289.6666666666667}, '0.3': {'2': 6.155555555555556, '3': 36.2, '4': 87.95555555555556, '5': 138.33333333333331, '6': 185.0}, '0.4': {'2': 5.8, '3': 26.683333333333337, '4': 60.93333333333332, '5': 97.05555555555554, '6': 137.0}, '0.5': {'2': 4.044444444444444, '3': 17.683333333333334, '4': 40.22222222222222, '5': 62.611111111111114, '6': 80.0}}
+== B rows igniting at beta 0.5 with 2 features: [('F110000', 1, 0.0703)]
+== B beta 0.1 two-feature rows 3of3 4 of 15
+== B ign by beta (cells) {'0.1': 154, '0.2': 148, '0.3': 123, '0.4': 118, '0.5': 76}
+== C ign by beta (cells) {'0.1': 139, '0.2': 101, '0.3': 51, '0.4': 0, '0.5': 0}
+== C F101000 chi range 0.0 3.9e-05
+== B F101000 ign 1 of 15 chi max 0.851395
+== extra: ignition vs correct anchors (side C: correct = found anchors correct; side B: seeds_correct and final correct)
+side C beta 0.1: min correct among igniting 6, max correct among non-igniting 19
+side C beta 0.2: min correct among igniting 48, max correct among non-igniting 64
+side C beta 0.3: min correct among igniting 45, max correct among non-igniting 96
+side C beta 0.4: min correct among igniting -, max correct among non-igniting 153
+side C beta 0.5: min correct among igniting -, max correct among non-igniting 83
+side B beta 0.1: min correct among igniting 10, max correct among non-igniting 15 | seeds_correct: min among igniting 1
+side B beta 0.2: min correct among igniting 14, max correct among non-igniting 18 | seeds_correct: min among igniting 4
+side B beta 0.3: min correct among igniting 33, max correct among non-igniting 39 | seeds_correct: min among igniting 0
+side B beta 0.4: min correct among igniting 69, max correct among non-igniting 67 | seeds_correct: min among igniting 6
+side B beta 0.5: min correct among igniting 268, max correct among non-igniting 242 | seeds_correct: min among igniting 10
+== extra: B cells with seeds_correct >= 20 at beta 0.1-0.4 ignite?
+0.1 118 118
+0.2 114 114
+0.3 111 111
+0.4 109 109
+0.5 >=40 48 48
+== extra: chi range among rows igniting 3of3 (min row, max row)
+C 0.1 43 lowest F010001 0.8038 highest F111111 0.9062
+C 0.2 27 lowest F101101 0.7195 highest F110111 0.7972
+C 0.3 13 lowest F010111 0.5415 highest F111111 0.5947
+B 0.1 44 lowest F101100 0.864 highest F111011 0.9178
+B 0.2 42 lowest F010010 0.694 highest F101111 0.8358
+B 0.3 38 lowest F111100 0.6281 highest F101011 0.6993
+B 0.4 37 lowest F110100 0.4081 highest F111111 0.5067
+B 0.5 19 lowest F101110 0.2512 highest F111101 0.2972
+== extra: B F101000 igniting cells [('0.1', '1', '0.851395', '1', '2')]
+== extra: enough sets C beta 0.3 [('F111111', 0.5947, 3), ('F110111', 0.5833, 3), ('F101111', 0.5784, 3), ('F011111', 0.5833, 3), ('F100111', 0.5749, 3), ('F001111', 0.5749, 3)] default 0.5947356148431268
+== extra: C rows without PageRank igniting 3of3 at 0.3: []
+== extra: C rows with PageRank at 0.3 igniting 3of3 count 13 of 31
+== extra: C five-feature rows ign at 0.3: [('F111110', 3), ('F111101', 2), ('F111011', 3), ('F110111', 3), ('F101111', 3), ('F011111', 3)]
+== extra: C beta 0.4 max chi 0.012931 beta 0.5 max 0.004445
+== extra: B beta 0.4/0.5 non-igniting rows 0of3 count {'0.1': 0, '0.2': 1, '0.3': 10, '0.4': 14, '0.5': 24}
+== extra: C 3of3 rows at beta 0.1 two-feature ['F100010', 'F010010', 'F010001', 'F001010']
+== extra: time per task C/B (record seconds sums by pair)
+C shortest (('0.5', '1'), 1028.2) longest (('0.1', '0'), 7562.900000000001)
+B shortest (('0.4', '0'), 2193.7999999999993) longest (('0.1', '2'), 3367.0000000000014)
+== extra: B IQR/ range of 3of3 rows etc: B beta0.3 rows not igniting [('F111000', 1), ('F101100', 0), ('F101010', 0), ('F101001', 1), ('F110000', 1), ('F101000', 0), ('F100100', 0), ('F100010', 1), ('F100001', 0), ('F011000', 1), ('F010100', 0), ('F010010', 0), ('F010001', 1), ('F001100', 0), ('F001010', 1), ('F001001', 0), ('F000110', 1), ('F000101', 0), ('F000011', 1)]
+== extra: seconds: hosts C Counter({'pleiades-1-10': 456, 'pleiades-1-3': 399})
+== extra: 7c max abs chi diff {'C 0.1': 0.0001280465700929101, 'C 0.2': 5.318818964855643e-05, 'C 0.3': 5.219144541335208e-05, 'C 0.4': 9.031165708038059e-07, 'C 0.5': 6.488881778054676e-06, 'B 0.1': 0.002988768716270296, 'B 0.2': -0.00029399165542465244, 'B 0.3': 0.0028724486532977767, 'B 0.4': 0.008156362223911362, 'B 0.5': 0.0038654237165053895}
+== extra: twin cells with different ignition flag
+C twin cells with different ignites flag 0 []
+B twin cells with different ignites flag 2 [('F110000', 'F011000', '0.4', '1', '0.369082', '0.002030'), ('F110000', 'F011000', '0.5', '0', '0.208669', '0.000433')]
+== extra: twin pairs: row-mean chi equal at 4 decimals in table (per beta count of the 15 pairs that differ)
+C 0.1 4
+C 0.2 4
+C 0.3 3
+C 0.4 0
+C 0.5 1
+B 0.1 3
+B 0.2 2
+B 0.3 3
+B 0.4 3
+B 0.5 5
+== extra: C 3of3 rows at 0.3: sizes and PR [('F111111', 6, '1'), ('F111110', 5, '1'), ('F111011', 5, '1'), ('F110111', 5, '1'), ('F101111', 5, '1'), ('F011111', 5, '1'), ('F110110', 4, '1'), ('F110011', 4, '1'), ('F100111', 4, '1'), ('F011110', 4, '1'), ('F011011', 4, '1'), ('F010111', 4, '1'), ('F001111', 4, '1')]
+== extra: rows with PR (index 5) / without
+31 26
+== extra: B seeds precision beta 0.5 default 0.14675209753615193 final precision 0.9088050778440047
+== extra: B 3of3 rows at beta 0.5 with PR and core 13 rows without core or PR 3of3 ['F111101', 'F111011', 'F110101', 'F110011', 'F011101', 'F011011']
+== extra: B IQR range beta0.1-0.3 pairs 0.01840110771024628 0.6973743435858965 beta 0.4-0.5 0.2834047909373402 0.504935343178514 C 0.4-0.5 max 0.003749330476700589
+== extra: G5 B6 ignition check not recomputed
+== extra: B seeds_correct of non-igniting at beta 0.5 qualifying etc: count non-igniting with seeds_correct 10-19, 20-29, 30-39 at 0.5

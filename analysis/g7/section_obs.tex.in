@@ -1,0 +1,212 @@
+\f{Observations}
+All 1{,}710 records are status exploratory. Each cell is one record (row, pair). Row values are means over the three pair seeds of a $\beta$. A cell ignites if $\chi \ge 0.10$. Tables G7.2 and G7.3 are set in the same row order: by size, then by mask, descending. Features are abbreviated: deg = degree, clust = clustering, ego = ego-network size, core = core number, PR = PageRank, eig = eigenvector centrality.
+\tcap{G7.1}{Built-in checks (prediction (1)).}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.0cm}p{3.6cm}p{8.6cm}@{}}
+\toprule
+Check & Pairs that pass, of 15 & Differences \\
+\midrule
+@@G7_1@@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Fields:} (1a) and (1b) compare anchors found, anchors correct and $\chi$ to 4 decimals with the existing records (side B also the seed anchors). (1c) compares the two rows of each of the 15 pairs of equal rows (Table G7.S3) on each of the 15 pairs, 225 twin cells per side. A twin cell passes if the two rows give the same anchor list (side B also the same seed list) and the same found, correct and $\chi$, and the same record fields \texttt{metrics.mapped} and \texttt{metrics.correct} (nodes mapped, and nodes mapped correctly). A twin cell is one pair of equal rows on one pair and $\beta$. Side B: the example gives its final anchors; its seeds, the composite anchors of the row, are 390 against 384. This is how G5 prediction (2), the ground of (1c), was read. Read as numbers only (found, correct, $\chi$), as (1a) is worded, the check also fails. A twin pair is a pair of rows that differ only by degree against ego-network size.
+
+\textbf{Reading:} (1a) and (1b) hold on all 15 pairs. (1c) fails on every pair: 45 of 225 twin cells differ on each side (180 pass). All 45 differing cells are in 7 of the 15 pairs of equal rows, the rows with clustering and at most four features (\texttt{F110000}, \texttt{F110001}, \texttt{F110010}, \texttt{F110011}, \texttt{F110100}, \texttt{F110101}, \texttt{F110110} and their twins; 15, 4, 12, 1, 10, 1 and 2 cells). The other 8 pairs pass in all 120 cells: the 7 pairs without clustering and the pair of five-feature rows. The two-feature pair \texttt{F110000} against \texttt{F011000} differs in all 15 cells on each side. Side B differs in $\chi$ by up to 0.3671 in one cell and in the ignition flag in 2 of 225 twin cells (\texttt{F110000} against \texttt{F011000}, $\beta$ 0.4 pair seed 1 and $\beta$ 0.5 pair seed 0); side C has no twin cell with a different ignition flag.
+% source: g7_cells.tsv (resolved by analyze_g7.py) and results/runs/index.jsonl, 1{,}710 records with note "G7 stage 2 row F<mask>" (kinds ours_composite_centrality_ablation, 855, and adv_gd_w_control_ablation, 855), compared with the existing C record and arm-B record of each pair and the G5 stage 2 records of C1 to C6; anchor lists from the anchor files of the records; make_tex_tables.py (cell counts)
+
+\tcap{G7.2}{Side C: mean $\chi$ and ignition count of each row by $\beta$.}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lllllll@{}}
+\toprule
+Row & Features & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endfirsthead
+\toprule
+Row & Features & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+@@G7_2@@
+\end{longtable}}
+\textbf{Fields:} Each cell: mean $\chi$ over 3 pairs (ignition count, 0 to 3). Rows of the 15 pairs of equal rows are listed as measured, not merged.
+
+\textbf{Reading:} At $\beta$ 0.1, 139 of 171 cells ignite and 43 of 57 rows ignite on 3 of 3 pairs; \texttt{F111111} has the highest mean $\chi$ (0.9062). At $\beta$ 0.2, 101 cells and 27 rows; no two-feature row ignites (0 of 45 cells), and \texttt{F110111} (equal to \texttt{F011111}) is 0.0015 above \texttt{F111111}. At $\beta$ 0.3, 51 cells and 13 rows; all 13 contain PageRank and have four or more features, and \texttt{F111111} has the highest mean (0.5947). At $\beta$ 0.4 and 0.5 no cell ignites (0 of 171 each; highest cell 0.0129 and 0.0044). \texttt{F101000} has $\chi \le 0.0001$ in every cell.
+% source: g7_cells.tsv column chi, ignites (side C, 855 cells); results/runs/index.jsonl kind ours_composite_centrality_ablation, note "G7 stage 2 row F<mask>"; make_tex_tables.py (g7_2_body.tex; facts.txt)
+
+\tcap{G7.3}{Side B: mean $\chi$, ignition count and mean seeds correct / found of each row by $\beta$.}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llllll@{}}
+\toprule
+Row & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endfirsthead
+\toprule
+Row & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+@@G7_3@@
+\end{longtable}}
+\textbf{Fields:} Each cell: mean $\chi$ over 3 pairs (ignition count); then mean correct / mean found of the seeds, which are the composite anchors of the row. The Features column of Table G7.2 is not repeated: the rows are in the same order. The final anchors of side B are in Table G7.4 (main effects) and Table G7.7.
+
+\textbf{Reading:} Side B ignites more often than side C: 154, 148, 123, 118 and 76 of 171 cells at $\beta$ 0.1 to 0.5, against 139, 101, 51, 0 and 0. The rows that ignite on 3 of 3 pairs number 44, 42, 38, 37 and 19. The default has mean $\chi$ 0.9178, 0.8349, 0.6950, 0.5067 and 0.2939; 39, 38, 33, 33 and 18 rows are at or above the default minus 0.02. At $\beta$ 0.5, all 16 rows with four or five distinct features ignite on 3 of 3 pairs (mean $\chi$ 0.2867 to 0.2972); of the 22 rows with three distinct features only \texttt{F100110}, \texttt{F001110} and \texttt{F101110} do, and no row with two or fewer distinct features does (best: \texttt{F110000}, 1 of 3, mean $\chi$ 0.0703). Distinct features count degree and ego-network size as one feature.
+% source: g7_cells.tsv columns chi, ignites, seeds_correct, seeds_found (side B, 855 cells); results/runs/index.jsonl kind adv_gd_w_control_ablation, note "G7 stage 2 row F<mask>"; make_tex_tables.py (g7_3_body.tex; facts.txt "side B beta 0.5 by distinct features")
+
+\tcap{G7.4}{Main effects (i) of each feature, by side and $\beta$: $\chi$, correct, wrong, ignition count.}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llllll@{}}
+\toprule
+Feature & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endfirsthead
+\toprule
+Feature & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+@@G7_4@@
+\end{longtable}}
+\textbf{Fields:} Each value is the mean row value over the 31 rows that contain the feature minus the mean over the 26 rows that do not (Table G7.S6 (i)). Correct and wrong are numbers of anchors: side C its composite anchors; side B its final anchors, and its seeds (the composite anchors of the row). Ignition count: difference of the mean number of igniting pairs (0 to 3) of a row. Rows with a feature are larger on average, so the effect also contains the effect of the number of features.
+
+\textbf{Reading:} Side C: all six main effects on $\chi$ are positive and at least 0.02 at $\beta$ 0.2 and 0.3, so each is a finding by the rule of the entry. PageRank has the largest one at $\beta$ 0.1, 0.2 and 0.3 ($+$0.2693, $+$0.3015, $+$0.2317); the effects of degree and ego-network size differ by at most 0.0002. At $\beta$ 0.4 and 0.5 every effect is at most $+$0.0023 and is not read. Side B at $\beta$ 0.5: PageRank $+$0.1126, core number $+$0.1054, eigenvector $+$0.0835, clustering $+$0.0434, degree $+$0.0286, ego-network size $+$0.0248. At $\beta$ 0.1 the effects of degree and ego-network size on $\chi$ of B are $-$0.0113 and $-$0.0143 (below 0.02, not read). On side B every feature has a positive effect on the final correct anchors and a negative effect on the final wrong anchors at all five $\beta$.
+% source: g7_results.json main_effects (analyze_g7.py) from the row means of g7_cells.tsv; make_tex_tables.py (g7_4_body.tex; facts.txt "findings count")
+
+\tcap{G7.5}{Interactions (ii) on $\chi$ for the 15 feature pairs, by side and $\beta$.}
+\begin{center}\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Pair of features & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+@@G7_5@@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Fields:} $(m_{fg} - m_{f\bar g}) - (m_{\bar f g} - m_{\bar f \bar g})$ with $m$ the mean row-mean $\chi$ of the rows in each cell of the $2 \times 2$ table (16, 15, 15 and 11 rows). The interactions with degree and with ego-network size are close to each other because the two columns are equal. The pair degree $\times$ ego-network size compares rows that have both columns with rows that have one or none, so it measures double weight of one column, not two features.
+
+\textbf{Reading:} Side C at $\beta$ 0.2 and 0.3: all 15 interactions are at least 0.02 in absolute value; side B: 13 of 15 at both $\beta$. Several signs change with $\beta$: on side C the interaction PageRank $\times$ eigenvector is $-$0.4191 at $\beta$ 0.1, $-$0.0432 at 0.2 and $+$0.1695 at 0.3; core number $\times$ PageRank is $-$0.1775, $-$0.0383 and $+$0.1692. On side B the largest at $\beta$ 0.2 is clustering $\times$ eigenvector ($-$0.2574) and at $\beta$ 0.3 degree $\times$ ego-network size ($-$0.2085, see Fields) then clustering $\times$ PageRank ($-$0.1547). At $\beta$ 0.4 and 0.5 the interactions of side C are at most 0.0020 in absolute value.
+% source: g7_results.json interactions (analyze_g7.py) from the row means of g7_cells.tsv; make_tex_tables.py (g7_5_body.tex; facts.txt "findings count")
+
+\tcap{G7.6}{Best and worst row per size (iii), by side and $\beta$.}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lp{2.9cm}p{2.9cm}p{2.9cm}p{2.9cm}p{2.9cm}@{}}
+\toprule
+Size & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+@@G7_6@@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Fields:} Row, mean $\chi$ and ignition count (0 to 3). Order: mean $\chi$, then mean precision (side B: of the final anchors), then mask, all descending; the worst row is the last of this order. $^\dagger$ The mean $\chi$ is exactly equal to that of the next row in the order (a twin row or an equal row), and the order was decided by precision or by mask. The single row of size 6 is both best and worst.
+
+\textbf{Reading:} Side C at $\beta$ 0.3: the best row of each size has 0.0004 (size 2, no pair ignites), 0.1873 (size 3, 1 of 3), 0.5749 (size 4), 0.5833 (size 5) and 0.5947 (size 6, \texttt{F111111}). At $\beta$ 0.1 the best row of size 2 is \texttt{F100010} (0.8198, 3 of 3). Side B at $\beta$ 0.5: 0.0703 (size 2, \texttt{F110000}, 1 of 3), 0.2816 (size 3), 0.2937 (size 4), 0.2972 (size 5, \texttt{F111101}) and 0.2939 (size 6). At $\beta$ 0.1 the best two-feature row of side B (\texttt{F000110}, core number and PageRank) has mean $\chi$ 0.9024 on 3 of 3 pairs, while on side C the same row has 0.2767 (1 of 3).
+% source: g7_results.json best_worst_per_size (analyze_g7.py) from the row means of g7_cells.tsv; Table G7.2 row F000110 beta 0.1; make_tex_tables.py (g7_6_body.tex)
+
+\tcap{G7.7}{Spearman $\rho$ (iv) of $\chi$ with wrong, correct, precision and found, over igniting cells.}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{2.3cm}p{2.9cm}p{2.9cm}p{2.9cm}p{2.9cm}p{2.9cm}@{}}
+\toprule
+Side, anchors & $\beta$ 0.1 & 0.2 & 0.3 & 0.4 & 0.5 \\
+\midrule
+@@G7_7@@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Fields:} Each cell: $\rho$ with wrong / correct / precision / found, over the cells with $\chi \ge 0.10$ of one $\beta$, pooled over the 3 pairs ($n$ cells; average ranks for ties; computed only if $n \ge 10$). Found range / mean: range of the anchors found over the igniting cells, divided by their mean (Table G7.S6, ``How the outcomes will be read'': under 0.20 means that wrong and correct cannot be separated). Over the row means of all 57 rows the ratio is 1.35, 1.27 and 1.22 at $\beta$ 0.1 to 0.3 (side C).
+
+\textbf{Reading:} Side C: $\chi$ follows the correct anchors and the precision more than the wrong ones at $\beta$ 0.1 ($+$0.981 and $+$0.981 against $-$0.660) and 0.2 ($+$0.970 and $+$0.968 against $-$0.916); at $\beta$ 0.3 the two are equal in size ($-$0.917 and $+$0.915) and the number found is nearly fixed (ratio 0.13), so the two cannot be separated. No cell of side C ignites at $\beta$ 0.4 and 0.5. Side B, final anchors: $\rho$ with wrong is $-$0.699, $-$0.854, $-$0.207, $-$0.586 and $-$0.831 and with correct $+$0.765, $+$0.830, $+$0.144, $+$0.767 and $+$0.836 at $\beta$ 0.1 to 0.5. Side B, seeds: $\rho$ with wrong is between $-$0.323 and $+$0.213 and with correct between $+$0.469 and $+$0.646.
+% source: g7_results.json spearman (analyze_g7.py) from g7_cells.tsv; found range / mean over the row means: g7_results.json spearman C found_spread_anchors row_means_all_rows (1.352, 1.271, 1.217); validation of the script on the G5 records: Table G7.S5 rows reproduced (n 21, 21, 20; rho to 3 decimals); make_tex_tables.py (g7_7_body.tex)
+
+\tcap{G7.8}{Spread (v): range and interquartile range of $\chi$ over the 57 rows, per pair, side C against side B.}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lp{6.8cm}p{6.8cm}@{}}
+\toprule
+Pair & Side C range, IQR & Side B range, IQR \\
+\midrule
+@@G7_8@@
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Fields:} Range: max $-$ min of $\chi$ over the 57 rows, then (min to max). IQR: 75th minus 25th percentile, by linear interpolation on $(n-1)p$ (the 15th and 43rd sorted values of 57). The entry does not name a rule; the IQR by the rule $(n+1)p$ is in the analysis output and gives the same verdicts. In the pair names, \texttt{b10} to \texttt{b50} are $\beta$ 0.1 to 0.5 and \texttt{s0} to \texttt{s2} are the pair seeds.
+
+\textbf{Reading:} On the 9 pairs at $\beta$ 0.1 to 0.3 the IQR of side B is 0.0184 to 0.6974; it is at most 0.010 on none. It is smaller than the IQR of side C on the 6 pairs \texttt{b10} and \texttt{b20}, and larger on the 3 pairs \texttt{b30} (0.6891 to 0.6974 against 0.0069 to 0.5521). At $\beta$ 0.4 and 0.5 the IQR of side B is 0.2834 to 0.5049 on every pair, while that of side C is at most 0.0037.
+% source: g7_results.json spread (analyze_g7.py) from g7_cells.tsv; make_tex_tables.py (g7_8_body.tex; facts.txt "IQR B, C")
+
+\paragraph{Notes}
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt]
+\item Code. K16 is commit \texttt{d10da51} (2026-12-06). Its check \texttt{scripts/composite\_check.py --g7-synthetic} passed on 2026-12-06 (Procedure step 8). All 1{,}710 records carry code commit \texttt{d10da51}.
+% source: GIT d10da51; results/runs/index.jsonl field git of the 1{,}710 records
+\item Submission. 2026-12-06 05:18 UTC at \texttt{d10da51}, by \texttt{submit\_g7\_h.sh}: side C job 70210 (array 0 to 14, 2 CPUs, 24 GB, 12 h limit) and side B job 70211 (array 0 to 14, one RTX6000ADA GPU, 4 CPUs, 32 GB, 6 h limit, \texttt{--device cuda}). Submission log: stamp 20261206T051830Z, code \texttt{d10da51}.
+% source: LOG submit_g7_h.log; submit_g7_h.sh
+\item Completion. All 30 tasks are COMPLETED with exit code 0:0 (\texttt{sacct}). Elapsed per task: side C 00:17:18 (task 13) to 02:06:16 (task 0); side B 00:37:26 (task 9) to 00:56:28 (task 2). Both arrays were finished by 08:35 UTC. Hosts: side C \texttt{pleiades-1-3} (399 records) and \texttt{pleiades-1-10} (456 records); side B \texttt{pleiades-0-17} (855 records, NVIDIA RTX 6000 Ada Generation). Each log has 57 ``done'' lines per task, 855 per side; no ABORT and no Traceback; no record without a ``done'' line and no ``done'' line without a record.
+% source: sacct (owner, 2026-12-06); LOG g7_h_{c,b}_20261206T051830Z_<jobid>_<task>.out (30 files); g7_results.json logs
+\item Records. 1{,}710 G7 records in \texttt{results/runs/index.jsonl}: 855 of kind \texttt{ours\_composite\_centrality\_ablation} (side C) and 855 of kind \texttt{adv\_gd\_w\_control\_ablation} (side B), one per row and pair, no duplicate, all with \texttt{status\_exit} ok and status exploratory. Invalid cells: 0. All 855 side-B records have \texttt{env.cuda.available} true, so no task was run again. The records are committed in the code repository as \texttt{d2c0240} (2026-12-06, local, not pushed).
+% source: results/runs/index.jsonl (note "G7 stage 2 row F"); GIT d2c0240; g7_results.json inventory (invalid 0, duplicates 0, cuda\_false 0)
+\item Dirty flag. 627 side-B records carry \texttt{+dirty} in the field \texttt{git} (\texttt{d10da51660a4+dirty}); 1{,}083 records carry the plain commit. The only modified tracked file was \texttt{results/runs/index.jsonl}, to which the running jobs appended records. No code file was modified (``dirty code'' 0 in the inventory).
+% source: results/runs/index.jsonl field git; git status of the code repository (owner, 2026-12-06); g7_results.json inventory sides B flags
+\item Measured compute (Table G7.S7 basis: task hours = sum of record \texttt{seconds} over 3{,}600; the pair load is not in \texttt{seconds}). Side C 56{,}475 s = 15.7 CPU-h (each task has 2 CPUs; in core hours 31.4). Side B 41{,}187 s = 11.4 GPU-h. The estimate was 24.0 CPU-h and 13.3 GPU-h. Per row, side C median / maximum: 107.9 / 301.9, 90.7 / 284.2, 34.5 / 212.6, 26.4 / 128.5 and 18.1 / 37.6 s at $\beta$ 0.1 to 0.5; side B: 46.7 / 151.2, 40.1 / 112.9, 38.0 / 133.5, 43.4 / 143.0 and 45.4 / 142.5 s.
+% source: g7_cells.tsv column seconds (make_tex_tables.py, facts.txt "sums of seconds"); Table G7.S7 Fields
+\item Prediction (1) holds in part. (1a) holds on 15 of 15 pairs on both sides. (1b) holds on 15 of 15 pairs (90 of 90 row-pairs). (1c) fails on 15 of 15 pairs (Table G7.1). Ambiguity: ``the same anchors and the same $\chi$'' is read as the same anchor list (strict, as in G5 prediction (2)); the numbers-only reading also fails (44 cells on side C, 42 on side B), so the verdict does not depend on it.
+% source: Table G7.1; g7_results.json checks\_1, ambiguities 1c\_equal
+\item Cause of the failed (1c) (tested on 2026-12-06 by scratchpad scripts \texttt{twin\_check2.py} and \texttt{twin\_check3.py}, not kept; container, CPU, node \texttt{pleiades-1-3}). The z-scored degree and ego-network size columns of the cached fingerprints are bit-equal in float32 (ego-network size = degree + 1), checked on \texttt{cit-HepTh\_b10\_s0} (earlier on 3 pairs). Swapping the two columns in a row changes the column order in the similarity product, and so the float32 rounding. On \texttt{cit-HepTh\_b10\_s0}, rows \texttt{F110000} against \texttt{F011000}, anchor pool 1{,}000 per graph, CSLS $k$ = 10: in float32, 398{,}639 of 1{,}000{,}000 CSLS entries differ (largest difference 4.77e-07) and the anchor lists have 391 and 386 anchors, with 123 pairs only in the first and 118 only in the second. In float64, 31 of 1{,}000{,}000 entries differ (largest 9.09e-13) and the two anchor lists are identical (384 and 384). With these two features the scores are nearly tied: in float64, 877 of the 1{,}000 pool rows have their best and second-best CSLS score within 1e-6, so float32 rounding decides most best matches. With more features the effect is small: on \texttt{cit-HepTh\_b50\_s1}, top 1{,}000 nodes by column 0, plain cosine, float32, \texttt{F110001} against \texttt{F011001}: 211{,}319 of 1{,}000{,}000 entries differ (largest 5.96e-08) and the best match differs on 0 of 1{,}000 rows; \texttt{F110100} against \texttt{F011100}: 219{,}419 entries differ (largest 5.96e-08), best match differs on 1 of 1{,}000 rows. The same recomputation in float32 in an interactive session gave 391 and 386 anchors where the job records have 390 and 384, so for the two-feature twin rows the float32 anchor list is not stable between runs of the same code (cause not tested). The data fit the explanation: the 45 differing cells are in the 7 twin pairs with clustering and at most four features, where the swap moves a column past the clustering column; in the 7 pairs without clustering the order of the columns is the same in both rows and no cell differs. By the rule of ``How the outcomes will be read'' (the analysis waits until the cause is found) the cause is found, and the analysis proceeds. Results of the two-feature rows are stable only at the level ``ignites or not'' on side C (no twin cell differs in ignition); on side B 2 of 225 twin cells differ in ignition. Twin rows are reported as measured, not merged. Whether to drop the duplicate column or to compute the anchors in float64 is open (Next actions).
+% source: exp\_G7 session scratchpad twin\_check2.py, twin\_check3.py (owner, 2026-12-06); Table G7.1; make\_tex\_tables.py (facts.txt "twin cells with different ignition flag", "twin pairs with 0 failing cells")
+\item The same kind of difference is the open G5 item (rows C1 and C3 differ by one anchor on \texttt{gplus\_combined\_b10\_s2}). The G7 test shows that float32 rounding with the column order produces such differences on HepTh and that float64 removes them on the pair tested; the gplus pair itself was not retested.
+% source: state.tex open item G5 rows C1 and C3; exp\_G5.tex Notes (prediction (2))
+\item Prediction (2) holds in part. (2a) holds: the mean correct anchors by size rise with the size at every $\beta$, for sizes 2, 3, 4, 5 (size 6): 11.0, 95.3, 236.5, 372.1 (487.3) at $\beta$ 0.1; 7.5, 55.1, 133.2, 215.2 (289.7) at 0.2; 6.2, 36.2, 88.0, 138.3 (185.0) at 0.3; 5.8, 26.7, 60.9, 97.1 (137.0) at 0.4; 4.0, 17.7, 40.2, 62.6 (80.0) at 0.5. (2b, lean) holds: 0 of 45 two-feature cells ignite at $\beta$ 0.3 (limit 22), and 17 of 18 five-feature cells ignite (\texttt{F111101}: 2 of 3). (2c, lean) fails: 4 of the 14 two-feature rows other than \texttt{F101000} ignite on 3 of 3 pairs at $\beta$ 0.1 (\texttt{F100010}, \texttt{F010010}, \texttt{F010001}, \texttt{F001010}); the prediction was at least 7. (2d) holds: \texttt{F101000} ignites on no pair on side C (0 of 15 cells, $\chi \le 0.0001$).
+% source: g7_results.json predictions 2a to 2d; g7_cells.tsv
+\item Prediction (3) holds in part. (3a) holds: at $\beta$ 0.2 \texttt{F110111} and \texttt{F011111} (equal rows, the C1 and C3 of G5) have mean $\chi$ 0.7972 against 0.7957 for \texttt{F111111}. (3b, lean) fails: the best row is \texttt{F111111} at $\beta$ 0.1 (0.9062) and 0.3 (0.5947), margin 0.0000, and at $\beta$ 0.2 the best margin is $+$0.0015; the prediction was $+$0.003 or more at each of the three.
+% source: g7_results.json predictions 3a, 3b; Table G7.2
+\item Prediction (4) holds in part. (4a) holds in part: $\rho$ of $\chi$ with wrong is $-$0.916 at $\beta$ 0.2 ($n$ = 101) and $-$0.917 at 0.3 ($n$ = 51), but $-$0.660 at 0.1 ($n$ = 139), above the limit $-$0.70. (4b) holds: $\rho$ with precision is $+$0.981, $+$0.968 and $+$0.918 at $\beta$ 0.1 to 0.3 (limit $+$0.70). (4c, lean) fails: $|\rho|$ with wrong is at least $|\rho|$ with correct at 1 of the 3 $\beta$ (0.3: 0.917 against 0.915). Ambiguity: ``holds if (4) holds'' in ``How the outcomes will be read'' is read as the main parts (4a) and (4b); the lean part is replaced by the stronger condition of that bullet (at all 3 $\beta$).
+% source: g7_results.json predictions 4a to 4c, spearman C; Table G7.7; ambiguities pred4\_holds, 4c\_missing\_beta
+\item Prediction (5) holds in part. (5a) fails: the IQR of side B is at most 0.010 on 0 of 9 pairs at $\beta$ 0.1 to 0.3 (0.0184 to 0.6974). (5b) holds in part: the IQR of side B is smaller than that of side C on 6 of 9 pairs (the \texttt{b10} and \texttt{b20} pairs). (5c) holds: all 350 side-B cells at $\beta$ 0.1 to 0.3 whose seeds hold 18 or more correct anchors ignite. Ambiguity: ``(5) holds on 9 of 9 pairs'' is read per pair as (5a) and (5b) together; the IQR by $(n+1)p$ gives the same verdicts.
+% source: g7_results.json predictions 5a to 5c; Table G7.8; ambiguities v\_iqr, 5\_on\_9\_pairs
+\item Prediction (6) fails (lean). Of the 240 side-B cells at $\beta$ 0.4 and 0.5 whose seeds hold 8 or more correct anchors among 300 or more found, 49 do not ignite: 7 of 122 at $\beta$ 0.4 (up to 17 correct seeds) and 42 of 118 at $\beta$ 0.5 (up to 32 correct seeds). Of the 102 cells outside this scope, 3 ignite.
+% source: g7_results.json predictions 6 (violations list); g7_cells.tsv columns seeds\_correct, seeds\_found, ignites (recomputed by make\_tex\_tables.py: 240 cells, 49 not igniting)
+\item Prediction (7) holds in part. (7a) holds: PageRank has the largest main effect on $\chi$ of side C at $\beta$ 0.2 ($+$0.3015) and 0.3 ($+$0.2317). (7b, lean) holds: at $\beta$ 0.1 it is PageRank ($+$0.2693), then eigenvector ($+$0.1852). (7c) fails: the main effects of degree and ego-network size are not equal (tolerance 1e-9); they differ by at most 0.0001 in $\chi$ on side C (and by up to 0.0082 on side B, $\beta$ 0.4), a consequence of the failed (1c). Largest effect: the reading by the largest signed value (the feature whose presence raises $\chi$ most) and by the largest absolute value give the same feature.
+% source: g7_results.json predictions 7a to 7c; Table G7.4; ambiguities 7\_largest
+\item Prediction (8) holds. No side-C cell ignites at $\beta$ 0.5 (0 of 171; highest 0.0044) and none at $\beta$ 0.4 (0 of 171, limit 2; highest 0.0129). No row enters the shortlist through a $\beta$ 0.4 cell.
+% source: g7_results.json predictions 8a, 8b; g7_cells.tsv
+\item Readings (``How the outcomes will be read''). Needed feature, side C: at $\beta$ 0.3 only PageRank is needed (none of the 26 rows without PageRank ignites on 3 of 3 pairs; 13 of the 31 rows with it do); at $\beta$ 0.1 and 0.2 no feature is needed. At $\beta$ 0.4 and 0.5 the rule marks all six features needed, but this is empty: no row ignites at all. Enough feature set, side C (row ignites on 3 of 3 pairs and its mean $\chi$ is within 0.02 of \texttt{F111111}): 16 rows at $\beta$ 0.1, 9 at 0.2, 6 at 0.3, none at 0.4 and 0.5. The smallest enough set at $\beta$ 0.3 has four features: \texttt{F100111} and \texttt{F001111} (equal rows: degree or ego-network size, core number, PageRank, eigenvector), mean $\chi$ 0.5749 against 0.5947 for \texttt{F111111}. Findings (effect of 0.02 or more at $\beta$ 0.2 or 0.3): see Tables G7.4 and G7.5; they are all six main effects and all 15 interactions on side C, and 6 of 6 main effects at $\beta$ 0.3 (4 of 6 at 0.2) and 13 of 15 interactions at both $\beta$ on side B. ``$\chi$ of C follows the wrong anchors more than the correct ones'': does not hold ((4) holds in part, and $|\rho|$ with wrong exceeds $|\rho|$ with correct only at $\beta$ 0.3, where the two cannot be separated, ratio 0.13). ``The refinement of B removes the differences between seed sets'': does not hold (0 of 9 pairs at $\beta$ 0.1 to 0.3; IQR 0.2834 to 0.5049 at 0.4 and 0.5). New default of C: not proposed (the best row at $\beta$ 0.3 is \texttt{F111111}, margin 0.0000). Ambiguity ``enough'': both readings (absolute difference 0.02 or less; at or above the default minus 0.02) give the same rows. Ambiguity ``found fixed'': the ratio of the range of the anchors found to its mean is computed over the igniting cells (0.84, 0.25, 0.13 at $\beta$ 0.1 to 0.3) and over the row means of all rows (1.35, 1.27, 1.22); on the first only $\beta$ 0.3 is under 0.20, on the second no $\beta$ is; the verdict does not change, because $|\rho|$ with wrong exceeds $|\rho|$ with correct only at $\beta$ 0.3 in both.
+% source: g7_results.json readings; g7_tables.md ``Readings''; ambiguities enough, iv\_found\_fixed; Tables G7.2, G7.4, G7.5, G7.7, G7.8
+\item Part G shortlist, by the rule fixed before the data (mechanical; Part G is still not approved). Side C ($\beta$ 0.3): \texttt{F111111} (highest mean $\chi$, also the default), \texttt{F010001} (best two-feature row, mean $\chi$ 0.0004, 0 of 3), \texttt{F100110} (best three-feature row, 0.1873, 1 of 3), \texttt{F010111} (worst row that ignites on 3 of 3, 0.5415); 3 new rows. Side B ($\beta$ 0.5): \texttt{F111101} (highest, 0.2972), \texttt{F110000} (best two-feature row, 0.0703, 1 of 3), \texttt{F100110} (best three-feature row, 0.2816), \texttt{F101110} (worst row on 3 of 3, 0.2512), \texttt{F111111} (default, 0.2939); 4 new rows. D-G7.2 alternative, side B ranked at $\beta$ 0.3: \texttt{F101011} (0.6993), \texttt{F110000} (0.2154, 1 of 3), \texttt{F100011} (0.6976), \texttt{F111100} (0.6281), \texttt{F111111}; 4 new rows. No side-C row ignites on a $\beta$ 0.4 pair. The twin rule (the row with degree) changes no pick. Two picks need care: the best two-feature rows (\texttt{F010001} on side C; \texttt{F110000} on side B) are chosen among rows that mostly do not ignite, and \texttt{F110000} is a row whose twin gives a different ignition on side B (Table G7.1).
+% source: g7_results.json shortlist; g7_tables.md ``Part G shortlist''; Table G7.2, G7.3; ambiguities shortlist
+\item Limits. 3 pairs per $\beta$, one GAE seed (cached embeddings), one record per cell, HepTh only; all 1{,}710 records are exploratory. The 15 twin pairs make 42 distinct rows, and the twin rows are not independent repeats, because the twin differences are rounding differences. A threshold read from these data (for example the correct seeds of side B) comes from one pair seed per pair and is a description of these cells.
+% source: Procedure steps 9 to 12; Table G7.S6 (Equal rows)
+\end{itemize}
+\f{Interpretation}
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt]
+\item \textbf{Which features carry side C:} At $\beta$ 0.3 only rows with PageRank and four or more features ignite on 3 of 3 pairs (13 of 57 rows); no row without PageRank does. The smallest set that is within 0.02 of the default is four features (degree or ego-network size, core number, PageRank, eigenvector; 0.5749 against 0.5947). At $\beta$ 0.1 many sets are enough (16 rows, down to four features); the four two-feature rows that ignite on 3 of 3 pairs have mean $\chi$ 0.8038 to 0.8198, and only 4 of the 14 do. At $\beta$ 0.4 and 0.5 no row of any size ignites, so G7 gives no subset that works where the default fails. Evidence: Tables G7.2, G7.4, G7.6; Notes (Readings, prediction (8)). Confidence: medium-low (3 pairs per $\beta$, one GAE seed).
+\item \textbf{PageRank:} PageRank has the largest main effect on $\chi$ of C at $\beta$ 0.1, 0.2 and 0.3 and is the only feature needed at $\beta$ 0.3. This agrees with G5, where dropping PageRank (C5) was the single drop that made C fail on a HepTh $\beta$ 0.3 pair (Table G7.S5). Evidence: Table G7.4; Notes (prediction (7), Readings); exp\_G5.tex. Confidence: medium-low.
+\item \textbf{The default is not beaten:} No row is above \texttt{F111111} by 0.003 at any of $\beta$ 0.1 to 0.3. At $\beta$ 0.2 the best row \texttt{F110111} (equal to \texttt{F011111}, the C1 and C3 of G5) is 0.0015 above it. G7 gives no case for a new default of C (the rule of ``How the outcomes will be read'' needs 0.02). Evidence: Tables G7.2 and G7.6; Notes (prediction (3)). Confidence: medium-low.
+\item \textbf{Correct anchors or wrong anchors, side C:} Over the feature subsets, $\chi$ of C follows the correct anchors and the precision at $\beta$ 0.1 and 0.2 ($\rho$ $+$0.981 and $+$0.970 with correct, against $-$0.660 and $-$0.916 with wrong). At $\beta$ 0.3 the two are equal and cannot be separated. So the pattern found on gplus (G7.S1: $\chi$ follows wrong anchors, not correct ones) does not appear on HepTh when the rows change the number found. Evidence: Table G7.7; Notes (prediction (4), Readings). Confidence: medium-low (the G7.S1 pattern was found after the data and is on gplus, where the number found was nearly fixed).
+\item \textbf{Side B:} The refinement keeps most rows igniting where C does not: B ignites in 118 of 171 cells at $\beta$ 0.4 and 76 at 0.5, C in none. It does not remove the differences between seed sets: the IQR of $\chi$ over the 57 rows is 0.0184 to 0.6974 at $\beta$ 0.1 to 0.3 and 0.2834 to 0.5049 at 0.4 and 0.5, and prediction (5) fails. The default row is 0.0000 to 0.0043 below the best of the 57 rows at every $\beta$ (best row: \texttt{F111011} at $\beta$ 0.1, equal to the default at 4 decimals; \texttt{F101111} at 0.2, $+$0.0009; \texttt{F101011} at 0.3, $+$0.0043; \texttt{F111111} at 0.4; \texttt{F111101} at 0.5, $+$0.0033). Evidence: Tables G7.3, G7.6, G7.8. Confidence: medium-low.
+\item \textbf{Side B, correct seeds:} Ignition of B follows the number of correct seeds, with a threshold that rises with $\beta$. Every cell with 20 or more correct seeds ignites at $\beta$ 0.1 to 0.4 (118 of 118, 114 of 114, 111 of 111, 109 of 109); at $\beta$ 0.5 every cell with 40 or more does (48 of 48), while 6 of 32 cells with 10 to 19, 13 of 21 with 20 to 29 and 9 of 12 with 30 to 39 do, and 0 of 58 with 0 to 9. The largest non-igniting cell has 15, 14, 10, 17 and 32 correct seeds at $\beta$ 0.1 to 0.5. The threshold of prediction (6) (8 correct seeds) was too low. One cell ignites with 0 correct seeds (\texttt{F000011}, $\beta$ 0.3, pair seed 0). Evidence: Table G7.3; Notes (prediction (6)); seed counts of g7\_cells.tsv. Confidence: medium-low.
+\item \textbf{Side B at $\beta$ 0.5, which features:} Every row with four or five distinct features ignites on 3 of 3 pairs. Of the rows with three distinct features only degree (or ego-network size) with core number and PageRank does (\texttt{F100110}, \texttt{F001110}, \texttt{F101110}); no row with two distinct features does. Evidence: Table G7.3. Confidence: medium-low.
+\item \textbf{Equal rows and float32:} The twin rows are not equal in the code (check (1c)). The cause is float32 rounding in the similarity product, which depends on the column order; in float64 the two lists are identical on the pair tested. The effect is large for two-feature rows with clustering (all 15 cells of \texttt{F110000} against \texttt{F011000} differ) and small for rows with more features. Results for these rows should be read at the level ``ignites or not''; even there, 2 of 225 twin cells of side B differ. Evidence: Table G7.1; Notes (cause). Confidence: medium (one pair tested in float64).
+\item \textbf{Hypothesis:} Which wrong seeds are kept matters for B at $\beta$ 0.5, not only how many correct ones. Support: in G5, rows B4 to B6 (8 to 41 correct seeds among 468 to 512, the wrong seeds of C0 kept) ignite on 9 of 9 cells at $\beta$ 0.5 (Table G7.S5), while the G7 cells with 10 to 19 correct seeds ignite on 6 of 32 and those with 20 to 29 on 13 of 21. Test: seed files that combine the correct seeds of one row with the wrong seeds of another row (not planned).
+\item \textbf{Hypothesis:} The large main effects at $\beta$ 0.2 and 0.3 are mostly an effect of the number of features, not of single features. Support: the mean correct anchors rise with the size (Notes, prediction (2a)), rows with a feature are larger on average (Table G7.4, Fields), and the interactions are large and change sign with $\beta$ (Table G7.5). Test: compare rows of equal size (Table G7.6), or fit the effects with the size as a covariate (not done; this would be a post hoc analysis).
+\item \textbf{Hypothesis:} The twin differences come from float32 rounding that depends on the column order. Support: Notes (cause): float64 gives identical lists on \texttt{cit-HepTh\_b10\_s0}; the differing cells are in the 7 twin pairs where the swap changes the column order. Test: compute the anchors in float64 for the 45 differing cells per side (open code question, Next actions).
+\end{itemize}
+\f{Next actions}
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=1pt]
+\item Owner: decision point 1 of Part G. Run G1 (anchors only on 9 gplus pairs, about 11.8 CPU-h and 1.9 GPU-h plus pair loads) or not. The shortlist for G2 is in the Notes, with the care noted there for the two-feature rows (side C: \texttt{F010001}, \texttt{F100110}, \texttt{F010111}; side B at $\beta$ 0.5: \texttt{F111101}, \texttt{F110000}, \texttt{F100110}, \texttt{F101110}; at $\beta$ 0.3, D-G7.2: \texttt{F101011}, \texttt{F110000}, \texttt{F100011}, \texttt{F111100}). Owner decides D-G7.2 and D-G7.3. Part G is not approved; no job is submitted.
+\item Open code question, not decided: drop the duplicate ego-network size column (or merge the equal rows), or compute the anchors in float64. Until then twin rows are reported as measured. Test on the second pair that differs, \texttt{gplus\_combined\_b10\_s2} (G5 rows C1 and C3), to close the open item of \texttt{state.tex}.
+\item Commit the filled entry and \texttt{state.tex} in the writeups repository. The records commit \texttt{d2c0240} of the code repository is local and not pushed.
+\item Write the predictions for Part G at each decision point, before its jobs, as the Part G plan says. The threshold of 8 correct seeds of prediction (6) was too low (Interpretation, side B).
+\item If the correct-seed hypothesis of side B is to be tested, plan seed files from mixed rows (Interpretation, Hypothesis); not planned.
+\end{enumerate}
+\f{Rerun} Part H was run on 2026-12-06 at 05:18 UTC at \texttt{d10da51} by \texttt{submit\_g7\_h.sh} (log \texttt{submit\_g7\_h.log}, stamp 20261206T051830Z). The commands below were run from the repository root on the head node.
+% source: LOG submit_g7_h.sh, submit_g7_h.log
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt]
+\item Common: \texttt{S=scripts/moes-cluster-scripts}; \texttt{L=/data/mmyatmau/Graph-De-Anonymization/logs}; \texttt{J=\$S/35\_g5\_ablation\_job.sh}; \texttt{T=\$(date -u +\%Y\%m\%dT\%H\%M\%SZ)}; \texttt{HB="--dataset hepth --betas 0.1 0.2 0.3 0.4 0.5 --pair-seeds 0 1 2 --pair-root runs/sweep\_nominal --status exploratory --feature-subsets all --entry G7"}; \texttt{GPU="--gres=gpu:1 --constraint=RTX6000ADA --cpus-per-task=4 --export=ALL,GDA\_NV=1"}.
+\item Run, H, C (job 70210): \texttt{sbatch -J g7\_h\_c --array=0-14 --cpus-per-task=2 --mem=24G --time=12:00:00 -o \$L/g7\_h\_c\_\$T\_\%A\_\%a.out -e \$L/g7\_h\_c\_\$T\_\%A\_\%a.out \$J --side C --stage 2 \$HB}
+\item Run, H, B (job 70211): \texttt{sbatch -J g7\_h\_b --array=0-14 \$GPU --mem=32G --time=06:00:00 -o \$L/g7\_h\_b\_\$T\_\%A\_\%a.out -e \$L/g7\_h\_b\_\$T\_\%A\_\%a.out \$J --side B --stage 2 \$HB --device cuda}
+\item Task $i$ is $\beta$ index $\lfloor i/3 \rfloor$ and pair seed $i \bmod 3$ (\texttt{build\_plan}: $\beta$, then pair seed).
+% source: scripts/g5_ablation_driver.py build_plan (working tree)
+\item Analysis: the scripts of the session scratchpad (\texttt{analyze\_g7.py}, which reads \texttt{results/runs/index.jsonl} and the job logs and writes the cell table, the tables and the verdicts; \texttt{make\_tex\_tables.py}, which writes the table rows of this entry) are not kept, as the comment in line 4 says. To redo the analysis, rewrite it from Table G7.S6, the verdict rules of the Predictions and the ambiguity readings in the Notes.
+\item G1 (not approved): as above with \texttt{--stage 1 --dataset gplus --betas 0.5 0.6 0.7 --pair-root runs/pilot\_gplus}, \texttt{--array=0-8}, \texttt{--mem=64G --time=12:00:00}; side B also \texttt{--allow-incomplete-records}. Not run.
+\item G2 (not approved): \texttt{--stage 3 --rows} \textit{shortlist} with \texttt{--time=48:00:00 --mem=64G}, as G5 stage 3. Not run.
+\end{itemize}
