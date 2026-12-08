@@ -1,5 +1,5 @@
 :root {
-  --accent-color:lightseagreen;
+  --accent-color:#ccc;
   --left-graph-color-75: #4a2ff940;
   --right-graph-color-75: #e6ac6d40; 
   --left-graph-color: #2f39f9;
@@ -18,10 +18,10 @@
     width: 20%;
     height: 200px;
 
-    border-radius: 10px;
+    border-radius: 8px;
     border-style: solid;
     border-width: 1px;
-    border-color: var(--accent-color);
+    border-color: #ccc;
 
     background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75))
 }
@@ -33,6 +33,7 @@
 .description {
     max-height: 70%;
     color: black;
+    font-size: 15px;
     width: 195px;
     height: 150px;
     background-color: white;
@@ -49,6 +50,11 @@
     border-style: solid;
     border-width: 1px;
     border-color: black;
+}
+
+.description p {
+    color: black;
+    text-align: center;   
 }
 
 .confirm-button {

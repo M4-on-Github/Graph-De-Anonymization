@@ -1,54 +1,50 @@
 import "../css/selectmethod.css"
 import { useState, useEffect } from 'react';
 
-function SelectMethod({ onMethodSelect }) { //onMethodSelect is for sending confirm status to parent page Graph.jsx
-  const [methods, setMethods] = useState({});
-  const [selectedMethod, setSelectedMethod] = useState('');
+function SelectMethod({ onMethodSelect }) {
+  const methods = [
+    {
+      id: 0,
+      name: 'Graph as is',
+      description: 'Display the graph as is, without applying any additional methods.'
+    },
+    {
+      id: 1,
+      name: 'Quickgraph',
+      description: 'Trade compute time for accuracy. Not yet implemented.'
+    }
+  ];
 
-  useEffect(() => {
-    fetch('http://127.0.0.1:5000/graph-methods.json')
-      .then(res => {
-        if (!res.ok) {
-          throw new Error('Failed to fetch methods');
-        }
-        return res.json();
-      })
-      .then(data => {
-        console.log("Received methods:", data);
-        setMethods(data.methods || {});
-      })
-      .catch(error => console.error(error));
-  }, []);
+  const [selectedMethod, setSelectedMethod] = useState('');
 
   return (
     <div className="options-container">
       <select
         className="dropdown-button"
         value={selectedMethod}
-        onChange={(e) => {
-          setSelectedMethod(e.target.value);
-        }}
+        onChange={(e) => setSelectedMethod(e.target.value)}
       >
         <option value="">-- Select a Method --</option>
 
-        {Object.entries(methods).map(([methodName, methodData]) => (
-          <option key={methodName} value={methodName}>
-            {methodName}
+        {methods.map((method) => (
+          <option key={method.id} value={method.id}>
+            {method.id} - {method.name}
           </option>
         ))}
       </select>
 
       <div className="description">
         <p>
-          {methods?.[selectedMethod]?.description ||
-            "No description available."}
+          {methods.find(
+            (method) => method.id === Number(selectedMethod)
+          )?.description || 'No description available.'}
         </p>
       </div>
 
       <button
         className="confirm-button"
-        onClick={() => onMethodSelect(selectedMethod)}
-        disabled={!selectedMethod}
+        onClick={() => onMethodSelect(Number(selectedMethod))}
+        disabled={selectedMethod === ''}
       >
         Confirm
       </button>

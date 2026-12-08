@@ -44,7 +44,7 @@ function SelectGraph( {onGraphSelect} ) {
   };
 
   return (
-    <div className="graph-container">
+    <div className="graph-container-s">
       {/* Network dropdown */}
       <select
         value={selectedFilename}
@@ -57,45 +57,16 @@ function SelectGraph( {onGraphSelect} ) {
             {filename}
           </option>
         ))}
+        
       </select>
 
-      {/* Display selected network */}
-      {selectedDataset && (
-        <div className="graph-dropdown">
-          <h2>{selectedDataset.description || selectedFilename}</h2>
-
-          {/* Network statistics */}
-          <h3>Network Statistics</h3>
-
+      {selectedDataset ? (
+        <>
           <p>Total Nodes: {selectedDataset.nodes?.length || 0}</p>
           <p>Total Edges: {selectedDataset.edges?.length || 0}</p>
-
-          {/* Nodes */}
-          <h3>Nodes</h3>
-
-          <ul>
-            {selectedDataset.nodes?.map((node, index) => (
-              <li key={node.data.id || index}>
-                ID: {node.data.id},
-                Label: {node.data.label}
-                GroupID: {node.data.groupID}
-              </li>
-            ))}
-          </ul>
-
-          {/* Edges */}
-          <h3>Edges</h3>
-
-          <ul>
-            {selectedDataset.edges?.map((edge, index) => (
-              <li key={edge.data.id || index}>
-                ID: {edge.data.id},
-                Source: {edge.data.source},
-                Target: {edge.data.target}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </>
+      ) : (
+        <p>Select a network to view its description and statistics.</p>
       )}
     </div>
   );

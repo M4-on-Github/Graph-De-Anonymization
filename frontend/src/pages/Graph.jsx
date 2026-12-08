@@ -15,28 +15,30 @@ function renderGraph(selectedGraph) {
 
 
 function Graph() {
-  const [selectedMethod, setSelectedMethod] = useState('');
-  const [leftGraph, setLeftGraph] = useState(null)
-  const [rightGraph, setRightGraph] = useState(null)
+  const [selectedMethod, setSelectedMethod] = useState(null);
+  const [leftGraph, setLeftGraph] = useState(null);
+  const [rightGraph, setRightGraph] = useState(null);
 
   return (
     <div className="graph-page">
       <h1>Graph Datasets</h1>
 
       <div className="graph-selection">
-        <SelectGraph onGraphSelect={setLeftGraph}/>
+        <div className="select-graph-container">
+          <SelectGraph onGraphSelect={setLeftGraph} />
+        </div>
         <SelectMethod onMethodSelect={setSelectedMethod} />
-        <SelectGraph onGraphSelect={setRightGraph}/>
+        <div className="select-graph-container">
+          <SelectGraph onGraphSelect={setRightGraph} />
+        </div>
       </div>
 
-      {selectedMethod && (
+      {selectedMethod !== null && (
         <div>
-          <CyGraph leftGraph={leftGraph} rightGraph={rightGraph}></CyGraph>
+          <CyGraph leftGraph={leftGraph} rightGraph={rightGraph}/>
         </div>
       )}
     </div>
-
-
   );
 }
 export default Graph;
