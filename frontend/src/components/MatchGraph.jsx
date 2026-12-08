@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import cytoscape from 'cytoscape';
+import cytoscape from '/cytoscape';
 
 const GAP = 160;
 const BOX = 560;

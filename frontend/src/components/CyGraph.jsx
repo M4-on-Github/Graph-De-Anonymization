@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import cytoscape from 'cytoscape';
+import cytoscape from '/cytoscape';
 
 function CyGraph({ leftGraph, rightGraph }) {
   const cyRef = useRef(null);
