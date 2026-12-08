@@ -6,7 +6,12 @@ function Datasets() {
   const [selectedDataset, setSelectedDataset] = useState(null);
 
   return (
-    <DescriptionPanel></DescriptionPanel>
+    <>
+      <div className="info-blurb">
+        Examine Networks before graphing them
+      </div>
+      <DescriptionPanel></DescriptionPanel>
+    </>
   )
 }
 

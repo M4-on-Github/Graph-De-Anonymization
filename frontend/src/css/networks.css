@@ -1,3 +1,31 @@
+:root {
+  --accent-color:lightseagreen;
+  --left-graph-color-75: #4a2ff940;
+  --right-graph-color-75: #e6ac6d40; 
+  --left-graph-color: #2f39f9;
+  --right-graph-color: #e6ab6d; 
+}
+
+.info-blurb {
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  line-height: 1.2;
+
+  margin: 20px auto;
+
+  width: fit-content;
+  height: auto;
+
+  padding: 5px 8px;
+
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+
+  color: white;
+  background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75))
+}
 
 .network-page-container {
   display: flex;
@@ -12,10 +40,14 @@
 .network-page-dropdown {
   flex: 0 0 30%;
   min-width: 0;
+  margin-top: 10px;
   overflow-y: auto;
   padding: 15px;
   border: 1px solid #ccc;
   border-radius: 8px;
+  color: white;
+
+  background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75))
 }
 
 .network-page-dropdown select {
@@ -24,6 +56,7 @@
   min-height: 200px;
   overflow-y: auto;
   padding: 8px;
+  color:black;
   border: 1px solid #ccc;
   border-radius: 8px;
   background: white;
