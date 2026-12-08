@@ -1,0 +1,1231 @@
+{
+  "nodes": [
+    {
+      "data": {
+        "id": "U.0.40",
+        "label": "U.0.40_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.11",
+        "label": "U.0.11_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.25",
+        "label": "U.0.25_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.39",
+        "label": "U.0.39_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.19",
+        "label": "U.0.19_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5",
+        "label": "U.0.5_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.15",
+        "label": "U.0.15_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.12",
+        "label": "U.0.12_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.14",
+        "label": "U.0.14_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.30",
+        "label": "U.0.30_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.20",
+        "label": "U.0.20_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2",
+        "label": "U.0.2_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8",
+        "label": "U.0.8_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.46",
+        "label": "U.0.46_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.26",
+        "label": "U.0.26_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.48",
+        "label": "U.0.48_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0",
+        "label": "U.0.0_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.38",
+        "label": "U.0.38_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.44",
+        "label": "U.0.44_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.16",
+        "label": "U.0.16_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.49",
+        "label": "U.0.49_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4",
+        "label": "U.0.4_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.36",
+        "label": "U.0.36_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.10",
+        "label": "U.0.10_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.21",
+        "label": "U.0.21_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.28",
+        "label": "U.0.28_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.17",
+        "label": "U.0.17_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.43",
+        "label": "U.0.43_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.45",
+        "label": "U.0.45_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3",
+        "label": "U.0.3_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6",
+        "label": "U.0.6_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.23",
+        "label": "U.0.23_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.13",
+        "label": "U.0.13_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.18",
+        "label": "U.0.18_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.34",
+        "label": "U.0.34_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.35",
+        "label": "U.0.35_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.27",
+        "label": "U.0.27_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.47",
+        "label": "U.0.47_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1",
+        "label": "U.0.1_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.32",
+        "label": "U.0.32_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.33",
+        "label": "U.0.33_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.22",
+        "label": "U.0.22_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.42",
+        "label": "U.0.42_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.37",
+        "label": "U.0.37_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7",
+        "label": "U.0.7_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.24",
+        "label": "U.0.24_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.41",
+        "label": "U.0.41_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.29",
+        "label": "U.0.29_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9",
+        "label": "U.0.9_label",
+        "groupID": "U.0."
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.31",
+        "label": "U.0.31_label",
+        "groupID": "U.0."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "data": {
+        "id": "U.0.6,U.0.7",
+        "source": "U.0.6",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.3",
+        "source": "U.0.1",
+        "target": "U.0.3"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.13",
+        "source": "U.0.4",
+        "target": "U.0.13"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.1",
+        "source": "U.0.0",
+        "target": "U.0.1"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.4",
+        "source": "U.0.0",
+        "target": "U.0.4"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.15",
+        "source": "U.0.6",
+        "target": "U.0.15"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.40",
+        "source": "U.0.0",
+        "target": "U.0.40"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.47",
+        "source": "U.0.8",
+        "target": "U.0.47"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.27",
+        "source": "U.0.8",
+        "target": "U.0.27"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.44",
+        "source": "U.0.4",
+        "target": "U.0.44"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.8",
+        "source": "U.0.5",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.9",
+        "source": "U.0.8",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.43",
+        "source": "U.0.4",
+        "target": "U.0.43"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.33",
+        "source": "U.0.4",
+        "target": "U.0.33"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.18",
+        "source": "U.0.9",
+        "target": "U.0.18"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.9",
+        "source": "U.0.6",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.5",
+        "source": "U.0.0",
+        "target": "U.0.5"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.3",
+        "source": "U.0.2",
+        "target": "U.0.3"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.9",
+        "source": "U.0.0",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.43",
+        "source": "U.0.3",
+        "target": "U.0.43"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.6",
+        "source": "U.0.0",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.9",
+        "source": "U.0.3",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.24",
+        "source": "U.0.5",
+        "target": "U.0.24"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.48",
+        "source": "U.0.8",
+        "target": "U.0.48"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.31",
+        "source": "U.0.1",
+        "target": "U.0.31"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.28",
+        "source": "U.0.8",
+        "target": "U.0.28"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.32",
+        "source": "U.0.3",
+        "target": "U.0.32"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.30",
+        "source": "U.0.1",
+        "target": "U.0.30"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.4",
+        "source": "U.0.1",
+        "target": "U.0.4"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.21",
+        "source": "U.0.1",
+        "target": "U.0.21"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.29",
+        "source": "U.0.0",
+        "target": "U.0.29"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.45",
+        "source": "U.0.5",
+        "target": "U.0.45"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.2",
+        "source": "U.0.1",
+        "target": "U.0.2"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.11",
+        "source": "U.0.1",
+        "target": "U.0.11"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.49",
+        "source": "U.0.0",
+        "target": "U.0.49"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.6",
+        "source": "U.0.1",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.8",
+        "source": "U.0.0",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.5",
+        "source": "U.0.4",
+        "target": "U.0.5"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.7",
+        "source": "U.0.1",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.8",
+        "source": "U.0.4",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.33",
+        "source": "U.0.3",
+        "target": "U.0.33"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.29",
+        "source": "U.0.9",
+        "target": "U.0.29"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.16",
+        "source": "U.0.6",
+        "target": "U.0.16"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.48",
+        "source": "U.0.9",
+        "target": "U.0.48"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.7",
+        "source": "U.0.0",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.14",
+        "source": "U.0.5",
+        "target": "U.0.14"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.20",
+        "source": "U.0.1",
+        "target": "U.0.20"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.18",
+        "source": "U.0.8",
+        "target": "U.0.18"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.4",
+        "source": "U.0.2",
+        "target": "U.0.4"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.9",
+        "source": "U.0.5",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.3",
+        "source": "U.0.0",
+        "target": "U.0.3"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.14",
+        "source": "U.0.4",
+        "target": "U.0.14"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.22",
+        "source": "U.0.3",
+        "target": "U.0.22"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.25",
+        "source": "U.0.6",
+        "target": "U.0.25"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.9",
+        "source": "U.0.4",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.37",
+        "source": "U.0.7",
+        "target": "U.0.37"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.38",
+        "source": "U.0.9",
+        "target": "U.0.38"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.5",
+        "source": "U.0.2",
+        "target": "U.0.5"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.49",
+        "source": "U.0.9",
+        "target": "U.0.49"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.2",
+        "source": "U.0.0",
+        "target": "U.0.2"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.8",
+        "source": "U.0.2",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.15",
+        "source": "U.0.5",
+        "target": "U.0.15"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.12",
+        "source": "U.0.2",
+        "target": "U.0.12"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.32",
+        "source": "U.0.2",
+        "target": "U.0.32"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.8",
+        "source": "U.0.1",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.7",
+        "source": "U.0.3",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.20",
+        "source": "U.0.0",
+        "target": "U.0.20"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.31",
+        "source": "U.0.2",
+        "target": "U.0.31"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.46",
+        "source": "U.0.6",
+        "target": "U.0.46"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.17",
+        "source": "U.0.8",
+        "target": "U.0.17"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.34",
+        "source": "U.0.4",
+        "target": "U.0.34"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.19",
+        "source": "U.0.0",
+        "target": "U.0.19"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.34",
+        "source": "U.0.5",
+        "target": "U.0.34"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.6",
+        "source": "U.0.3",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.6",
+        "source": "U.0.4",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.16",
+        "source": "U.0.7",
+        "target": "U.0.16"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.41",
+        "source": "U.0.2",
+        "target": "U.0.41"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.38",
+        "source": "U.0.8",
+        "target": "U.0.38"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.26",
+        "source": "U.0.7",
+        "target": "U.0.26"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.7",
+        "source": "U.0.5",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.7",
+        "source": "U.0.2",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.36",
+        "source": "U.0.6",
+        "target": "U.0.36"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.5",
+        "source": "U.0.3",
+        "target": "U.0.5"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.5",
+        "source": "U.0.1",
+        "target": "U.0.5"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.8",
+        "source": "U.0.7",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.35",
+        "source": "U.0.6",
+        "target": "U.0.35"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.6",
+        "source": "U.0.2",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.12",
+        "source": "U.0.3",
+        "target": "U.0.12"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.26",
+        "source": "U.0.6",
+        "target": "U.0.26"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.9",
+        "source": "U.0.7",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.19",
+        "source": "U.0.9",
+        "target": "U.0.19"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.8,U.0.37",
+        "source": "U.0.8",
+        "target": "U.0.37"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.11",
+        "source": "U.0.2",
+        "target": "U.0.11"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.9",
+        "source": "U.0.1",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.8",
+        "source": "U.0.3",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.44",
+        "source": "U.0.5",
+        "target": "U.0.44"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.30",
+        "source": "U.0.0",
+        "target": "U.0.30"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.8",
+        "source": "U.0.6",
+        "target": "U.0.8"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.10",
+        "source": "U.0.1",
+        "target": "U.0.10"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.24",
+        "source": "U.0.4",
+        "target": "U.0.24"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.36",
+        "source": "U.0.7",
+        "target": "U.0.36"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.47",
+        "source": "U.0.7",
+        "target": "U.0.47"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.22",
+        "source": "U.0.2",
+        "target": "U.0.22"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.6",
+        "source": "U.0.5",
+        "target": "U.0.6"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.42",
+        "source": "U.0.2",
+        "target": "U.0.42"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.23",
+        "source": "U.0.4",
+        "target": "U.0.23"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.25",
+        "source": "U.0.5",
+        "target": "U.0.25"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.9",
+        "source": "U.0.2",
+        "target": "U.0.9"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.41",
+        "source": "U.0.1",
+        "target": "U.0.41"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.5,U.0.35",
+        "source": "U.0.5",
+        "target": "U.0.35"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.6,U.0.45",
+        "source": "U.0.6",
+        "target": "U.0.45"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.4,U.0.7",
+        "source": "U.0.4",
+        "target": "U.0.7"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.17",
+        "source": "U.0.7",
+        "target": "U.0.17"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.1,U.0.40",
+        "source": "U.0.1",
+        "target": "U.0.40"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.27",
+        "source": "U.0.7",
+        "target": "U.0.27"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.39",
+        "source": "U.0.9",
+        "target": "U.0.39"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.23",
+        "source": "U.0.3",
+        "target": "U.0.23"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.9,U.0.28",
+        "source": "U.0.9",
+        "target": "U.0.28"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.7,U.0.46",
+        "source": "U.0.7",
+        "target": "U.0.46"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.4",
+        "source": "U.0.3",
+        "target": "U.0.4"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.13",
+        "source": "U.0.3",
+        "target": "U.0.13"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.2,U.0.21",
+        "source": "U.0.2",
+        "target": "U.0.21"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.3,U.0.42",
+        "source": "U.0.3",
+        "target": "U.0.42"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.10",
+        "source": "U.0.0",
+        "target": "U.0.10"
+      }
+    },
+    {
+      "data": {
+        "id": "U.0.0,U.0.39",
+        "source": "U.0.0",
+        "target": "U.0.39"
+      }
+    }
+  ]
+}
