@@ -51,7 +51,7 @@
 /* Statistics */
 .graph-container-s p {
   font-size: 16px;
-  color: #555;
+  color: white;
 }
 
 /* Node and edge lists */
@@ -62,4 +62,14 @@
 .graph-container-s li {
   padding: 5px;
   font-size: 14px;
+}
+
+
+/* Select Graph containers */
+.select-graph-container {
+  border-radius: 8px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #ccc;
+  background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75))
 }
