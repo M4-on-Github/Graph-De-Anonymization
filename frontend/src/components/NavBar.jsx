@@ -17,6 +17,9 @@ function NavBar() {
         <Link to="/datasets" className="nav-link">
           Available Networks
         </Link>
+        <Link to="/deanonymize" className="nav-link">
+          De-anonymize
+        </Link>
       </div>
     </nav>
   );
