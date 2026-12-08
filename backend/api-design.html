@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  svg { width: 100%; height: auto; display: block; }
+  .box { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+  .fast { stroke: var(--accent); stroke-width: 1.6; }
+  .slow { stroke: var(--muted-foreground); stroke-dasharray: 5 4; stroke-width: 1.4; }
+  .lock { stroke: var(--foreground); stroke-width: 1.6; }
+  .err { stroke: #d0574f; stroke-width: 1.4; }
+  .col { font-size: 13px; font-weight: 700; fill: var(--foreground); letter-spacing: .04em; }
+  .m { font-size: 11px; fill: var(--muted-foreground); }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; fill: var(--foreground); }
+  .verb { font-weight: 700; fill: var(--accent); }
+  .obj { font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; fill: var(--foreground); }
+  .wire { fill: none; stroke-width: 1.5; }
+  .wire.req { stroke: var(--accent); }
+  .wire.res { stroke: #2e9e6a; stroke-dasharray: 6 3; }
+  .hreq { fill: var(--accent); } .hres { fill: #2e9e6a; }
+</style></head><body>
+<svg viewBox="0 0 960 812" role="img" aria-label="API contract: request and response of each endpoint">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hreq" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hres" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="col" x="16" y="26">FRONTEND SENDS</text><text class="m" x="16" y="44">route + request body</text>
+<text class="col" x="318" y="26">BACKEND DOES</text><text class="m" x="318" y="44">adapter → src functions</text>
+<text class="col" x="616" y="26">FRONTEND RECEIVES</text><text class="m" x="616" y="44">response object + main fields</text>
+<rect class="box fast" x="16" y="70" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="85"><tspan class="verb">GET</tspan> /graphs</text>
+<text class="m" x="26" y="99">—</text>
+<rect class="box" x="318" y="70" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="91">list raw-datasets/</text>
+<rect class="box fast" x="616" y="70" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="85">GraphList</text>
+<text class="m" x="626" y="99">graphs[ name, nodes, edges ]</text>
+<path class="wire req" d="M266,87 L315,87" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,87 L613,87" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="114" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="129"><tspan class="verb">GET</tspan> /methods</text>
+<text class="m" x="26" y="143">—</text>
+<rect class="box" x="318" y="114" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="135">graph-methods.json</text>
+<rect class="box fast" x="616" y="114" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="129">MethodList</text>
+<text class="m" x="626" y="143">methods{ id: label, description, slow, steps }</text>
+<path class="wire req" d="M266,131 L315,131" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,131 L613,131" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="158" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="173"><tspan class="verb">POST</tspan> /pair</text>
+<text class="m" x="26" y="187">PairInputs</text>
+<rect class="box" x="318" y="158" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="179">load_parent, make_pair</text>
+<rect class="box fast" x="616" y="158" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="173">PairResult</text>
+<text class="m" x="626" y="187">Ga, Gu (CyGraph), truth, stats</text>
+<path class="wire req" d="M266,175 L315,175" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,175 L613,175" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="202" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="217"><tspan class="verb">POST</tspan> /fingerprint</text>
+<text class="m" x="26" y="231">PairInputs</text>
+<rect class="box" x="318" y="202" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="223">fingerprint ×2</text>
+<rect class="box fast" x="616" y="202" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="217">FingerprintResult</text>
+<text class="m" x="626" y="231">features[6], a{node: 6 values}, u{…}</text>
+<path class="wire req" d="M266,219 L315,219" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,219 L613,219" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="246" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="261"><tspan class="verb">POST</tspan> /anchors</text>
+<text class="m" x="26" y="275">PairInputs, method</text>
+<rect class="box" x="318" y="246" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="267">match</text>
+<rect class="box fast" x="616" y="246" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="261">AnchorResult</text>
+<text class="m" x="626" y="275">anchors MatchPair[], found, correct, precision</text>
+<path class="wire req" d="M266,263 L315,263" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,263 L613,263" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="290" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="305"><tspan class="verb">POST</tspan> /candidates</text>
+<text class="m" x="26" y="319">PairInputs</text>
+<rect class="box" x="318" y="290" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="311">match</text>
+<rect class="box fast" x="616" y="290" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="305">CandidateResult</text>
+<text class="m" x="626" y="319">candidates{node: [u, correct] ×10}, recall</text>
+<path class="wire req" d="M266,307 L315,307" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,307 L613,307" marker-end="url(#as)"/>
+<rect class="box slow" x="16" y="334" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="349"><tspan class="verb">POST</tspan> /embed</text>
+<text class="m" x="26" y="363">PairInputs, gae_seed</text>
+<rect class="box" x="318" y="334" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="355">gae_embed ×2  (job)</text>
+<rect class="box slow" x="616" y="334" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="349">202 JobAccepted</text>
+<text class="m" x="626" y="363">→ job result: EmbedResult  projection{a, u: [x, y]}</text>
+<path class="wire req" d="M266,351 L315,351" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,351 L613,351" marker-end="url(#as)"/>
+<rect class="box slow" x="16" y="378" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="393"><tspan class="verb">POST</tspan> /align</text>
+<text class="m" x="26" y="407">PairInputs, method, gae_seed</text>
+<rect class="box" x="318" y="378" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="399">align / align_from_seeds  (job)</text>
+<rect class="box slow" x="616" y="378" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="393">202 JobAccepted</text>
+<text class="m" x="626" y="407">→ job result: AlignResult  W, anchors, rounds[]</text>
+<path class="wire req" d="M266,395 L315,395" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,395 L613,395" marker-end="url(#as)"/>
+<rect class="box fast" x="16" y="422" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="437"><tspan class="verb">POST</tspan> /propagate</text>
+<text class="m" x="26" y="451">PairInputs, method, gae_seed</text>
+<rect class="box" x="318" y="422" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="443">propagate + sweep slicer, evaluate</text>
+<rect class="box fast" x="616" y="422" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="437">PropagateResult</text>
+<text class="m" x="626" y="451">anchors, sweeps[ sweep, stage, added ], chi, gamma</text>
+<path class="wire req" d="M266,439 L315,439" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,439 L613,439" marker-end="url(#as)"/>
+<rect class="box lock" x="16" y="466" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="481"><tspan class="verb">POST</tspan> /deanonymize</text>
+<text class="m" x="26" y="495">PairInputs, method, gae_seed</text>
+<rect class="box" x="318" y="466" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="487">all steps</text>
+<rect class="box lock" x="616" y="466" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="481">DeanonymizeResult</text>
+<text class="m" x="626" y="495">pair, anchors, propagate  (or 202 JobAccepted)</text>
+<path class="wire req" d="M266,483 L315,483" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,483 L613,483" marker-end="url(#as)"/>
+<rect class="box slow" x="16" y="510" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="525"><tspan class="verb">GET</tspan> /jobs/&lt;id&gt;</text>
+<text class="m" x="26" y="539">—</text>
+<rect class="box" x="318" y="510" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="531">job thread</text>
+<rect class="box slow" x="616" y="510" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="525">Job</text>
+<text class="m" x="626" y="539">status, step, result | null, error | null</text>
+<path class="wire req" d="M266,527 L315,527" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,527 L613,527" marker-end="url(#as)"/>
+<rect class="box err" x="16" y="554" width="250" height="34" rx="6"/>
+<text class="code" x="26" y="569"><tspan class="verb">any</tspan> error</text>
+<text class="m" x="26" y="583">bad input / unknown id</text>
+<rect class="box" x="318" y="554" width="230" height="34" rx="6"/>
+<text class="code" x="328" y="575">—</text>
+<rect class="box err" x="616" y="554" width="328" height="34" rx="6"/>
+<text class="obj" x="626" y="569">ApiError  400 · 404 · 500</text>
+<text class="m" x="626" y="583">error, message, field?</text>
+<path class="wire req" d="M266,571 L315,571" marker-end="url(#ar)"/>
+<path class="wire res" d="M548,571 L613,571" marker-end="url(#as)"/>
+<text class="col" x="16" y="626">SHARED TYPES  (inside the response objects)</text>
+<rect class="box" x="16.0" y="640" width="454.0" height="36" rx="6"/>
+<text class="obj" x="26.0" y="655">PairInputs</text><text class="m" x="26.0" y="669">graph, beta, pair_seed</text>
+<rect class="box" x="490.0" y="640" width="454.0" height="36" rx="6"/>
+<text class="obj" x="500.0" y="655">NodeId</text><text class="m" x="500.0" y="669">&quot;a:17&quot; (Ga) · &quot;u:203&quot; (Gu)</text>
+<rect class="box" x="16.0" y="686" width="454.0" height="36" rx="6"/>
+<text class="obj" x="26.0" y="701">CyGraph</text><text class="m" x="26.0" y="715">nodes[ data{id, label} ], edges[ data{id, source, target, shared} ]</text>
+<rect class="box" x="490.0" y="686" width="454.0" height="36" rx="6"/>
+<text class="obj" x="500.0" y="701">MatchPair</text><text class="m" x="500.0" y="715">[ a, u, correct ]</text>
+<rect class="box" x="16.0" y="732" width="454.0" height="36" rx="6"/>
+<text class="obj" x="26.0" y="747">JobAccepted</text><text class="m" x="26.0" y="761">job_id, status: &quot;queued&quot;, poll: &quot;/jobs/&lt;id&gt;&quot;</text>
+<rect class="box" x="490.0" y="732" width="454.0" height="36" rx="6"/>
+<text class="obj" x="500.0" y="747">ApiError</text><text class="m" x="500.0" y="761">error, message, field?</text>
+<path class="wire req" d="M16,792 L56,792" marker-end="url(#ar)"/><text class="m" x="64" y="796">request (frontend → backend)</text>
+<path class="wire res" d="M276,792 L316,792" marker-end="url(#as)"/><text class="m" x="324" y="796">response (backend → frontend)</text>
+<rect class="box fast" x="556" y="786" width="14" height="12" rx="3"/><text class="m" x="576" y="796">fast, in the request</text>
+<rect class="box slow" x="696" y="786" width="14" height="12" rx="3"/><text class="m" x="716" y="796">slow, background job</text>
+<rect class="box lock" x="836" y="786" width="14" height="12" rx="3"/><text class="m" x="856" y="796">full run</text>
+</svg></body></html>
