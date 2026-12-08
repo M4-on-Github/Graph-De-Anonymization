@@ -1,7 +1,10 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 import os
 import json
+
+import deanon
+from deanon import ApiError
 
 app = Flask(__name__)
 CORS(app)
@@ -49,6 +52,99 @@ def get_dataset(filename):
         data = json.load(file)
 
     return jsonify(data)
+
+
+@app.errorhandler(ApiError)
+def handle_api_error(error):
+    return jsonify(error.to_json()), error.status
+
+
+@app.errorhandler(404)
+def handle_not_found(error):
+    return jsonify({"error": "not_found", "message": "No such route."}), 404
+
+
+@app.errorhandler(500)
+def handle_internal(error):
+    return jsonify({"error": "internal", "message": str(getattr(error, "original_exception", error))}), 500
+
+
+def _body():
+    return request.get_json(silent=True) or {}
+
+
+@app.route('/graphs')
+def get_graphs():
+    return jsonify(deanon.list_graphs())
+
+
+@app.route('/methods')
+def get_methods():
+    return jsonify(deanon.list_methods())
+
+
+@app.route('/pair', methods=['POST'])
+def post_pair():
+    return jsonify(deanon.pair_result(deanon.parse_pair_inputs(_body())))
+
+
+@app.route('/fingerprint', methods=['POST'])
+def post_fingerprint():
+    return jsonify(deanon.fingerprint_result(deanon.parse_pair_inputs(_body())))
+
+
+@app.route('/anchors', methods=['POST'])
+def post_anchors():
+    body = _body()
+    inputs = deanon.parse_pair_inputs(body)
+    return jsonify(deanon.anchors_result(inputs, deanon.parse_method(body, deanon.METHODS)))
+
+
+@app.route('/candidates', methods=['POST'])
+def post_candidates():
+    return jsonify(deanon.candidates_result(deanon.parse_pair_inputs(_body())))
+
+
+@app.route('/embed', methods=['POST'])
+def post_embed():
+    body = _body()
+    inputs = deanon.parse_pair_inputs(body)
+    accepted = deanon.jobs.submit("embed", deanon.embed_result, inputs, deanon.parse_gae_seed(body))
+    return jsonify(accepted), 202
+
+
+@app.route('/align', methods=['POST'])
+def post_align():
+    body = _body()
+    inputs = deanon.parse_pair_inputs(body)
+    method = deanon.parse_method(body, deanon.ALIGN_METHODS)
+    accepted = deanon.jobs.submit("align", deanon.align_result, inputs, method, deanon.parse_gae_seed(body))
+    return jsonify(accepted), 202
+
+
+def _run_or_submit(step, fn):
+    body = _body()
+    inputs = deanon.parse_pair_inputs(body)
+    method = deanon.parse_method(body, deanon.METHODS)
+    gae_seed = deanon.parse_gae_seed(body)
+    if deanon.METHODS[method]["slow"]:
+        return jsonify(deanon.jobs.submit(step, fn, inputs, method, gae_seed)), 202
+    return jsonify(fn(inputs, method, gae_seed))
+
+
+@app.route('/propagate', methods=['POST'])
+def post_propagate():
+    return _run_or_submit("propagate", deanon.propagate_result)
+
+
+@app.route('/deanonymize', methods=['POST'])
+def post_deanonymize():
+    return _run_or_submit("deanonymize", deanon.deanonymize_result)
+
+
+@app.route('/jobs/<job_id>')
+def get_job(job_id):
+    return jsonify(deanon.jobs.get(job_id))
 
 
 if __name__ == '__main__':
