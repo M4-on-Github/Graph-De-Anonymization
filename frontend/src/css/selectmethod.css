@@ -1,0 +1,57 @@
+:root {
+  --accent-color:lightseagreen;
+  --left-graph-color-75: #4a2ff940;
+  --right-graph-color-75: #e6ac6d40; 
+  --left-graph-color: #2f39f9;
+  --right-graph-color: #e6ab6d; 
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 0;
+    box-sizing: border-box;
+
+    width: 20%;
+    height: 200px;
+
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--accent-color);
+
+    background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75))
+}
+
+.dropdown-button {
+    margin: 0;
+}
+
+.description {
+    max-height: 70%;
+    color: black;
+    width: 195px;
+    height: 150px;
+    background-color: white;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+    display: flex;
+    justify-content: center; 
+    align-items: center;             
+
+    border-width: 2px;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: black;
+}
+
+.confirm-button {
+    margin: 0;
+    height: 20px;
+}

@@ -1,3 +1,4 @@
+raw_datasets/
 # Datasets are never committed. The Google+ download unpacks as a directory
 # named gplus_combined.txt holding a 1.3 GB file of the same name; the HepTh
 # one carries ~29,000 abstract files beside the edge list. Both are documented

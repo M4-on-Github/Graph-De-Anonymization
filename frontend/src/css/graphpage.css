@@ -1,0 +1,14 @@
+.graph-selection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 55px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+/* Individual components */
+.graph-selection > * {
+  flex: 0 1 300px;
+  min-width: 0;
+}

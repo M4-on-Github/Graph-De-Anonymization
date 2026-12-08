@@ -1,0 +1,13 @@
+{
+    "methods": {
+        "0 - Graph Only Visualization": {
+            "description": "Graph both datasets as-is, no connecting algorithms.",
+            "script": null},
+        "accuracy-test": {
+            "description": "placeholder", 
+            "script": "script.py"},
+        "accuracy-test2": {
+            "description": "placeholder2", 
+            "script": "script2.py"}
+    }
+}
