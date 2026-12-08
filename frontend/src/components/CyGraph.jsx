@@ -29,7 +29,7 @@ function CyGraph({ leftGraph, rightGraph }) {
         {
           selector: `node[groupID = "${leftGroupID}"]`,
           style: {
-            'background-color': '#4a2ff9',
+            'background-color': '#2f39f9',
             'label': 'data(label)',
             'color': '#fff'
           }
