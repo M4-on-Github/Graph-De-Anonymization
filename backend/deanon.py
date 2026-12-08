@@ -21,6 +21,7 @@ import numpy as np
 BACKEND = Path(__file__).resolve().parent
 REPO = BACKEND.parent
 RAW_DATASETS = BACKEND / "raw-datasets"
+VISUAL_DATASETS = REPO / "data" / "visualization"
 
 sys.modules.setdefault("fcntl", types.ModuleType("fcntl"))
 for sub in ("src/beta_noise_generator", "src/baselines", "src/adv_gd"):
@@ -63,6 +64,15 @@ METHODS = {
         "slow": True,
         "steps": ["pair", "embed", "align", "propagate"],
     },
+    "g2ta": {
+        "label": "G2TA",
+        "description": "Probabilistic record linkage using structural features, calibrated "
+                       "cosine scores, and one-to-one candidate resolution. Demo calibration "
+                       "uses synthetic ground truth; real inputs need supplied seed pairs.",
+        "slow": False,
+        "steps": ["pair", "features", "calibrate", "score", "resolve"],
+        "input_mode": "g2ta",
+    },
 }
 ALIGN_METHODS = ("adv_gd", "centrality_refine")
 
@@ -82,8 +92,24 @@ class ApiError(Exception):
         return body
 
 
+def _dataset_paths():
+    paths = {}
+    for root in (RAW_DATASETS, VISUAL_DATASETS):
+        if root.is_dir():
+            for path in root.glob("*.txt"):
+                paths.setdefault(path.stem, path)
+    return paths
+
+
 def graph_names():
-    return sorted(p.stem for p in RAW_DATASETS.glob("*.txt"))
+    return sorted(_dataset_paths())
+
+
+def dataset_path(graph):
+    path = _dataset_paths().get(graph)
+    if path is None:
+        raise ApiError(404, "not_found", f"Unknown graph {graph!r}.", "graph")
+    return path
 
 
 def parse_pair_inputs(body):
@@ -131,7 +157,7 @@ def _inputs(key):
 
 @lru_cache(maxsize=None)
 def _parent(graph):
-    return load_parent(RAW_DATASETS / f"{graph}.txt", verbose=False)
+    return load_parent(dataset_path(graph), verbose=False)
 
 
 @lru_cache(maxsize=64)

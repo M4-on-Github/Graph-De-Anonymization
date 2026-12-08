@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import MatchGraph from '../components/MatchGraph';
 import {
   getGraphs, getMethods, postPair, postAnchors, postAlign, postPropagate,
-  postFingerprint, postCandidates,
+  postFingerprint, postCandidates, postG2ta,
 } from '../api/deanon';
 import '../css/deanonymize.css';
 
@@ -16,10 +16,15 @@ function Deanonymize() {
   const [pairSeed, setPairSeed] = useState(1);
   const [method, setMethod] = useState('centrality');
   const [gaeSeed, setGaeSeed] = useState(0);
+  const [g2taGraphType, setG2taGraphType] = useState('undirected');
+  const [g2taNoiseMode, setG2taNoiseMode] = useState('individual');
+  const [g2taCalibration, setG2taCalibration] = useState(0.2);
+  const [g2taMinGap, setG2taMinGap] = useState(0.0);
 
   const [pair, setPair] = useState(null);
   const [anchorInfo, setAnchorInfo] = useState(null);
   const [run, setRun] = useState(null);
+  const [g2taResult, setG2taResult] = useState(null);
   const [sweep, setSweep] = useState(0);
   const [showTruth, setShowTruth] = useState(false);
   const [status, setStatus] = useState('');
@@ -38,17 +43,53 @@ function Deanonymize() {
   }, []);
 
   const inputs = useMemo(() => ({ graph, beta, pair_seed: pairSeed }), [graph, beta, pairSeed]);
+  const isG2ta = method === 'g2ta';
+  const g2taInputs = useMemo(() => ({
+    graph,
+    edge_noise: beta,
+    seed: pairSeed,
+    graph_type: g2taGraphType,
+    noise_mode: g2taGraphType === 'directed' ? g2taNoiseMode : 'individual',
+    calibration_fraction: g2taCalibration,
+    min_gap: g2taMinGap,
+  }), [graph, beta, pairSeed, g2taGraphType, g2taNoiseMode, g2taCalibration, g2taMinGap]);
   const slow = methods[method]?.slow;
 
   const start = async () => {
     setBusy(true);
     setError('');
     setRun(null);
+    setG2taResult(null);
     setAnchorInfo(null);
     setSelected(null);
     setDetails({ inputs: null, fingerprint: null, candidates: null });
     const onStatus = (job) => setStatus(`${job.step}: ${job.status}…`);
     try {
+      if (isG2ta) {
+        setStatus('Running G2TA structural features and assignment...');
+        const result = await postG2ta(g2taInputs, onStatus);
+        setG2taResult(result);
+        setPair(result.pair);
+        setAnchorInfo({
+          found: result.calibration.length,
+          correct: result.calibration.length,
+          precision: 1,
+          rounds: [],
+        });
+        setRun({
+          anchors: result.calibration,
+          sweeps: [{ sweep: 1, stage: 0, added: result.links }],
+          mapped: result.metrics.predicted + result.calibration.length,
+          correct: result.metrics.correct + result.calibration.length,
+          chi: null,
+          gamma: null,
+          seconds: result.seconds,
+          params: result.params,
+        });
+        setSweep(1);
+        setStatus('');
+        return;
+      }
       setStatus('Making the noisy pair…');
       const p = await postPair(inputs);
       if (slow) setPair(p);
@@ -87,6 +128,7 @@ function Deanonymize() {
 
   useEffect(() => {
     if (!selected || !pair) return;
+    if (isG2ta) return;
     const same = details.inputs === pair.inputs;
     if (same && details.fingerprint && (method !== 'centrality' || details.candidates)) return;
     const jobs = [same && details.fingerprint ? Promise.resolve(details.fingerprint) : postFingerprint(pair.inputs)];
@@ -96,7 +138,7 @@ function Deanonymize() {
     Promise.all(jobs)
       .then(([fingerprint, candidates]) => setDetails({ inputs: pair.inputs, fingerprint, candidates }))
       .catch((e) => setError(e.message));
-  }, [selected, pair, method, details]);
+  }, [selected, pair, method, details, isG2ta]);
 
   const nodeInfo = useMemo(() => {
     if (!selected || !pair) return null;
@@ -105,9 +147,15 @@ function Deanonymize() {
     const mapped = matches.find((m) => m.pair[0] === selected || m.pair[1] === selected);
     const side = selected.startsWith('a:') ? 'a' : 'u';
     const features = details.fingerprint?.[side]?.[selected];
-    const candidates = side === 'a' ? details.candidates?.candidates?.[selected] : null;
+    const candidates = side === 'a'
+      ? (isG2ta
+        ? g2taResult?.candidates
+          ?.filter((candidate) => candidate.a === selected)
+          .map((candidate) => [candidate.u, candidate.correct, candidate.score])
+        : details.candidates?.candidates?.[selected])
+      : null;
     return { truePartner, mapped, features, candidates };
-  }, [selected, pair, matches, details]);
+  }, [selected, pair, matches, details, g2taResult, isG2ta]);
 
   return (
     <div className="deanon-page">
@@ -133,6 +181,33 @@ function Deanonymize() {
           <input type="number" min="0" value={pairSeed}
                  onChange={(e) => setPairSeed(Math.max(0, Math.floor(Number(e.target.value) || 0)))} disabled={busy} />
         </label>
+        {isG2ta && (
+          <>
+            <label>Graph type
+              <select value={g2taGraphType} onChange={(e) => setG2taGraphType(e.target.value)} disabled={busy}>
+                <option value="undirected">undirected</option>
+                <option value="directed">directed</option>
+              </select>
+            </label>
+            {g2taGraphType === 'directed' && (
+              <label>Noise mode
+                <select value={g2taNoiseMode} onChange={(e) => setG2taNoiseMode(e.target.value)} disabled={busy}>
+                  <option value="individual">individual</option>
+                  <option value="reciprocal">reciprocal</option>
+                  <option value="density">density</option>
+                </select>
+              </label>
+            )}
+            <label>Calibration {Math.round(g2taCalibration * 100)}%
+              <input type="range" min="0.1" max="0.8" step="0.05" value={g2taCalibration}
+                     onChange={(e) => setG2taCalibration(Number(e.target.value))} disabled={busy} />
+            </label>
+            <label>Min score gap {g2taMinGap.toFixed(2)}
+              <input type="range" min="0" max="1" step="0.05" value={g2taMinGap}
+                     onChange={(e) => setG2taMinGap(Number(e.target.value))} disabled={busy} />
+            </label>
+          </>
+        )}
         <label>Method
           <select value={method} onChange={(e) => setMethod(e.target.value)} disabled={busy}>
             {Object.entries(methods).map(([id, m]) => (
@@ -198,7 +273,7 @@ function Deanonymize() {
                   </tbody></table>
                 )}
                 {nodeInfo.candidates && (
-                  <p className="hint">top-10 candidates: {nodeInfo.candidates.map(([u, ok]) => `${u}${ok ? '✓' : ''}`).join(', ')}</p>
+                  <p className="hint">top-10 candidates: {nodeInfo.candidates.map(([u, ok, score]) => `${u}${ok ? '✓' : ''}${score === undefined ? '' : ` (${fmt(score, 2)})`}`).join(', ')}</p>
                 )}
               </div>
             ) : (
@@ -235,6 +310,24 @@ function Deanonymize() {
                   <tr><td>γ (gamma)</td><td>{fmt(run.gamma)}</td></tr>
                   <tr><td>time</td><td>{fmt(run.seconds, 1)} s</td></tr>
                 </tbody></table>
+                {g2taResult && (
+                  <>
+                    <h3>G2TA metrics</h3>
+                    <table><tbody>
+                      <tr><td>predicted links</td><td>{g2taResult.metrics.predicted}</td></tr>
+                      <tr><td>precision</td><td>{fmt(g2taResult.metrics.precision, 3)}</td></tr>
+                      <tr><td>recall</td><td>{fmt(g2taResult.metrics.recall, 3)}</td></tr>
+                      <tr><td>F1</td><td>{fmt(g2taResult.metrics.f1, 3)}</td></tr>
+                      <tr><td>coverage</td><td>{fmt(g2taResult.metrics.coverage, 3)}</td></tr>
+                    </tbody></table>
+                    <h3>G2TA stages</h3>
+                    <table className="small"><tbody>
+                      {g2taResult.stages.map((stage) => (
+                        <tr key={stage.stage}><td>{stage.stage}</td><td>{fmt(stage.seconds, 3)} s</td></tr>
+                      ))}
+                    </tbody></table>
+                  </>
+                )}
                 <h3>Sweeps</h3>
                 <table className="small"><thead><tr><th>sweep</th><th>stage</th><th>added</th><th>correct</th></tr></thead>
                   <tbody>

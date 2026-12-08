@@ -4,6 +4,7 @@ import os
 import json
 
 import deanon
+import g2ta_adapter
 from deanon import ApiError
 
 app = Flask(__name__)
@@ -140,6 +141,12 @@ def post_propagate():
 @app.route('/deanonymize', methods=['POST'])
 def post_deanonymize():
     return _run_or_submit("deanonymize", deanon.deanonymize_result)
+
+
+@app.route('/g2ta/run', methods=['POST'])
+@app.route('/g2ta', methods=['POST'])
+def post_g2ta():
+    return jsonify(g2ta_adapter.run_g2ta(g2ta_adapter.parse_inputs(_body())))
 
 
 @app.route('/jobs/<job_id>')

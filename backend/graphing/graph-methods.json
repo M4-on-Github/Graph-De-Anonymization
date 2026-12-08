@@ -7,7 +7,10 @@
             "description": "placeholder", 
             "script": "script.py"},
         "accuracy-test2": {
-            "description": "placeholder2", 
-            "script": "script2.py"}
+        "description": "placeholder2",
+        "script": "script2.py"},
+    "g2ta": {
+        "description": "Probabilistic record linkage with structural features and one-to-one assignment. Demo calibration uses synthetic ground truth.",
+        "script": null}
     }
 }

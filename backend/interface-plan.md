@@ -278,6 +278,38 @@ Each step has a check. Do not start the next step before the check gives PASS.
 4. **Slow methods.** Add the job thread, `/embed`, `/align`, `/jobs/<id>`, Adv-GD and Centrality + refine. Check: the two methods finish on the demo graphs on a CPU. The job status changes from `running` to `done`.
 5. **Parameters for small graphs.** Try different `n_anch` and `m` values on the demo graphs. Check: write the values and their chi in this file.
 
+## G2TA integration
+
+G2TA is integrated as a parallel method pipeline. It does not reuse the
+`/pair` -> `/anchors` -> `/propagate` sequence because its semantics differ:
+it creates one shuffled copy, calibrates a structural-feature score, and
+resolves one-to-one links with a score gap.
+
+The implementation keeps the G2TA source in `src/G2TA/` and adds the adapter
+in `backend/g2ta_adapter.py`. The adapter imports the reusable functions from
+G2TA rather than calling its CLI or copying its algorithm. The API exposes:
+
+```text
+POST /g2ta/run
+```
+
+with `graph`, `edge_noise`, `seed`, `graph_type`, `noise_mode`,
+`calibration_fraction`, `bandwidth`, and `min_gap`. The response contains the
+two Cytoscape graphs, calibration pairs, top candidates, accepted links,
+metrics, and stage timings. The existing `Jobs` system can wrap this route
+later if larger graphs need background execution.
+
+The graph catalog now includes the five files in `data/visualization/`.
+Those graphs are useful for the demo, but G2TA's current calibration pairs are
+sampled from synthetic ground truth. The UI must label that as demo
+calibration; real uploaded graphs will need user-provided seed pairs.
+
+The frontend exposes G2TA-specific controls for graph direction, directed
+noise mode, calibration fraction, and minimum score gap. It renders the
+calibration pairs and resolved links through the existing Cytoscape match
+view. G2TA currently reports stage-level progress; detailed per-candidate
+streaming is intentionally deferred so the algorithm remains unchanged.
+
 ## Open questions
 
 1. Can users upload a graph, or only select a graph from `raw-datasets/`? Upload adds file limits and input checks.

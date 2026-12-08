@@ -49,3 +49,5 @@ export const postPropagate = (inputs, method, gaeSeed, onStatus) =>
   resultOrJob('/propagate', { ...inputs, method, gae_seed: gaeSeed }, onStatus);
 export const postDeanonymize = (inputs, method, gaeSeed, onStatus) =>
   resultOrJob('/deanonymize', { ...inputs, method, gae_seed: gaeSeed }, onStatus);
+export const postG2ta = (inputs, onStatus) =>
+  resultOrJob('/g2ta/run', inputs, onStatus);

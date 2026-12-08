@@ -31,7 +31,7 @@ def test_catalog(client):
     graphs = client.get("/graphs").get_json()["graphs"]
     assert {"facebook_test0", "facebook_test1", "facebook_test2"} <= {g["name"] for g in graphs}
     methods = client.get("/methods").get_json()["methods"]
-    assert set(methods) == {"centrality", "centrality_refine", "adv_gd"}
+    assert {"centrality", "centrality_refine", "adv_gd", "g2ta"} <= set(methods)
     assert methods["centrality"]["slow"] is False and methods["adv_gd"]["slow"] is True
 
 
@@ -50,6 +50,26 @@ def test_pair(client):
     assert len(p["truth"]) == p["stats"]["matchable_nodes"]
     edge = p["Ga"]["edges"][0]["data"]
     assert set(edge) == {"id", "source", "target", "shared"}
+
+
+def test_g2ta_route(client):
+    r = client.post("/g2ta/run", json={
+        "graph": "02_star_outer_ring",
+        "edge_noise": 0.0,
+        "seed": 1,
+        "graph_type": "undirected",
+        "noise_mode": "individual",
+        "calibration_fraction": 0.2,
+        "min_gap": 0.0,
+    })
+    assert r.status_code == 200
+    result = r.get_json()
+    assert result["pair"]["stats"]["nodes_a"] == 50
+    assert result["pair"]["stats"]["nodes_u"] == 50
+    assert [stage["stage"] for stage in result["stages"]] == [
+        "pair", "features", "calibrate", "score", "resolve"
+    ]
+    assert result["metrics"]["predicted"] == len(result["links"])
 
 
 def test_fingerprint(client):
