@@ -1,0 +1,17 @@
+{
+  "run_id": "20261206T0739Z_cit-HepTh_b40_s2_343f4211",
+  "started_utc": "2026-12-06T07:39:04+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b40_s2",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.4,
+  "n_restarts": null,
+  "anchor_precision": 0.025830258302583026,
+  "chi": 0.00038337678270203957,
+  "gamma": 0.007501875468867217,
+  "seconds": 22.6,
+  "git": "d10da51660a4+dirty",
+  "note": "G7 stage 2 row F000011: seeds: the composite anchors of features pagerank, eigenvector (no ground truth); pair cit-HepTh_b40_s2, nominal beta 0.4, pair seed 2, driver task 11"
+}

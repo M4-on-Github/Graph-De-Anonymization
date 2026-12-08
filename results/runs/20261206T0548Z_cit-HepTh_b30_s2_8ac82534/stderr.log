@@ -1,0 +1,42 @@
+pair cit-HepTh_b30_s2  beta=0.3  G1 27,156n  G2 27,133n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 526 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,133: 3.5s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +0 -> 526 mapped  8s
+  sweep   2  stage 1  +215 -> 741 mapped  14s
+  sweep   3  stage 1  +140 -> 881 mapped  22s
+  sweep   4  stage 1  +81 -> 962 mapped  30s
+  sweep   5  stage 1  +58 -> 1,020 mapped  37s
+  sweep   6  stage 1  +59 -> 1,079 mapped  44s
+  sweep   7  stage 1  +70 -> 1,149 mapped  52s
+  sweep   8  stage 1  +99 -> 1,248 mapped  59s
+  sweep   9  stage 1  +123 -> 1,371 mapped  66s
+  sweep  10  stage 1  +194 -> 1,565 mapped  74s
+  sweep  11  stage 1  +372 -> 1,937 mapped  82s
+  sweep  12  stage 1  +846 -> 2,783 mapped  91s
+  sweep  13  stage 1  +1,592 -> 4,375 mapped  100s
+  sweep  14  stage 1  +2,567 -> 6,942 mapped  110s
+  sweep  15  stage 1  +2,955 -> 9,897 mapped  118s
+  sweep  16  stage 1  +2,959 -> 12,856 mapped  123s
+  sweep  17  stage 1  +2,349 -> 15,205 mapped  126s
+  sweep  18  stage 1  +1,598 -> 16,803 mapped  128s
+  sweep  19  stage 1  +988 -> 17,791 mapped  129s
+  sweep  20  stage 1  +673 -> 18,464 mapped  130s
+  sweep  21  stage 1  +481 -> 18,945 mapped  130s
+  sweep  22  stage 1  +361 -> 19,306 mapped  131s
+  sweep  23  stage 1  +258 -> 19,564 mapped  131s
+  sweep  24  stage 1  +173 -> 19,737 mapped  132s
+  sweep  25  stage 1  +117 -> 19,854 mapped  132s
+  sweep  26  stage 1  +84 -> 19,938 mapped  132s
+  sweep  27  stage 1  +49 -> 19,987 mapped  132s
+  sweep  28  stage 1  +33 -> 20,020 mapped  133s
+  sweep  29  stage 1  +37 -> 20,057 mapped  133s
+  sweep  30  stage 1  +19 -> 20,076 mapped  133s
+  sweep  31  stage 1  +13 -> 20,089 mapped  133s
+  sweep  32  stage 1  +12 -> 20,101 mapped  133s
+  sweep  33  stage 1  +1 -> 20,102 mapped  133s
+  sweep  34  stage 1  +2 -> 20,104 mapped  133s
+  sweep  35  stage 1  +0 -> 20,104 mapped  133s

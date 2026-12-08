@@ -1,0 +1,17 @@
+{
+  "run_id": "20261130T1226Z_gplus_combined_b50_s0_1e4dea89",
+  "started_utc": "2026-11-30T12:26:11+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b50_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.3761435608726249,
+  "chi": 0.49717277903874485,
+  "gamma": 0.7848566758863464,
+  "seconds": 33834.5,
+  "git": "57b8fe99f302",
+  "note": "G5 stage 3 row C2: drop clustering; pair gplus_combined_b50_s0, nominal beta 0.5, pair seed 0, driver task 0"
+}

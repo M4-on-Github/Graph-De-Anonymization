@@ -1,0 +1,44 @@
+pair cit-HepTh_b30_s0  beta=0.3  G1 27,124n  G2 27,147n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 549 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,147: 3.8s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +7 -> 556 mapped  8s
+  sweep   2  stage 0  +4 -> 560 mapped  12s
+  sweep   3  stage 0  +2 -> 562 mapped  12s
+  sweep   4  stage 0  +1 -> 563 mapped  13s
+  sweep   5  stage 0  +0 -> 563 mapped  13s
+  sweep   6  stage 1  +321 -> 884 mapped  20s
+  sweep   7  stage 1  +323 -> 1,207 mapped  28s
+  sweep   8  stage 1  +434 -> 1,641 mapped  36s
+  sweep   9  stage 1  +681 -> 2,322 mapped  44s
+  sweep  10  stage 1  +1,442 -> 3,764 mapped  53s
+  sweep  11  stage 1  +2,503 -> 6,267 mapped  60s
+  sweep  12  stage 1  +3,248 -> 9,515 mapped  67s
+  sweep  13  stage 1  +2,799 -> 12,314 mapped  71s
+  sweep  14  stage 1  +2,565 -> 14,879 mapped  74s
+  sweep  15  stage 1  +1,825 -> 16,704 mapped  76s
+  sweep  16  stage 1  +1,212 -> 17,916 mapped  77s
+  sweep  17  stage 1  +839 -> 18,755 mapped  78s
+  sweep  18  stage 1  +533 -> 19,288 mapped  78s
+  sweep  19  stage 1  +358 -> 19,646 mapped  79s
+  sweep  20  stage 1  +267 -> 19,913 mapped  79s
+  sweep  21  stage 1  +163 -> 20,076 mapped  80s
+  sweep  22  stage 1  +88 -> 20,164 mapped  80s
+  sweep  23  stage 1  +60 -> 20,224 mapped  80s
+  sweep  24  stage 1  +27 -> 20,251 mapped  80s
+  sweep  25  stage 1  +27 -> 20,278 mapped  80s
+  sweep  26  stage 1  +20 -> 20,298 mapped  80s
+  sweep  27  stage 1  +19 -> 20,317 mapped  80s
+  sweep  28  stage 1  +12 -> 20,329 mapped  80s
+  sweep  29  stage 1  +6 -> 20,335 mapped  80s
+  sweep  30  stage 1  +3 -> 20,338 mapped  80s
+  sweep  31  stage 1  +10 -> 20,348 mapped  80s
+  sweep  32  stage 1  +11 -> 20,359 mapped  81s
+  sweep  33  stage 1  +6 -> 20,365 mapped  81s
+  sweep  34  stage 1  +2 -> 20,367 mapped  81s
+  sweep  35  stage 1  +5 -> 20,372 mapped  81s
+  sweep  36  stage 1  +1 -> 20,373 mapped  81s
+  sweep  37  stage 1  +0 -> 20,373 mapped  81s

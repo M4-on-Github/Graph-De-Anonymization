@@ -1,0 +1,17 @@
+{
+  "run_id": "20261206T0711Z_cit-HepTh_b10_s0_b07581f8",
+  "started_utc": "2026-12-06T07:11:42+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b10_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.018229166666666668,
+  "chi": 0.0003643783704999271,
+  "gamma": 0.011148272017837236,
+  "seconds": 62.6,
+  "git": "d10da51660a4",
+  "note": "G7 stage 2 row F011000: features clustering, egonet_size; pair cit-HepTh_b10_s0, nominal beta 0.1, pair seed 0, driver task 0"
+}

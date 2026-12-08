@@ -1,0 +1,45 @@
+phase 1: cached embeddings (read only)
+  z1 ea1bd122  z2 bef7c560
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9965  G2 0.9958
+W_0 source: composite_centrality_anchors
+  G5 row F111010: seeds read from the seed file
+  seed pairs 53/502  precision 0.1056
+phase 2: refinement from W_0
+W_0: Procrustes fit to 502 seed pairs
+    refine 0/5  anchors 345  mean cosine 0.8009
+    refine 1/5  anchors 711  mean cosine 0.9264
+    refine 2/5  anchors 784  mean cosine 0.9514
+    refine 3/5  anchors 796  mean cosine 0.9520
+    refine 4/5  anchors 797  mean cosine 0.9522
+    refine 5/5  anchors 796  mean cosine 0.9523
+phase 3: propagation
+  sweep   1  stage 0  +3,940 -> 4,736 mapped  13s
+  sweep   2  stage 0  +2,263 -> 6,999 mapped  20s
+  sweep   3  stage 0  +570 -> 7,569 mapped  23s
+  sweep   4  stage 0  +106 -> 7,675 mapped  26s
+  sweep   5  stage 0  +25 -> 7,700 mapped  28s
+  sweep   6  stage 0  +2 -> 7,702 mapped  28s
+  sweep   7  stage 0  +0 -> 7,702 mapped  28s
+  sweep   8  stage 1  +5,588 -> 13,290 mapped  31s
+  sweep   9  stage 1  +2,664 -> 15,954 mapped  32s
+  sweep  10  stage 1  +1,725 -> 17,679 mapped  33s
+  sweep  11  stage 1  +1,244 -> 18,923 mapped  33s
+  sweep  12  stage 1  +831 -> 19,754 mapped  33s
+  sweep  13  stage 1  +658 -> 20,412 mapped  34s
+  sweep  14  stage 1  +453 -> 20,865 mapped  34s
+  sweep  15  stage 1  +272 -> 21,137 mapped  34s
+  sweep  16  stage 1  +162 -> 21,299 mapped  34s
+  sweep  17  stage 1  +121 -> 21,420 mapped  34s
+  sweep  18  stage 1  +82 -> 21,502 mapped  34s
+  sweep  19  stage 1  +54 -> 21,556 mapped  34s
+  sweep  20  stage 1  +30 -> 21,586 mapped  34s
+  sweep  21  stage 1  +5 -> 21,591 mapped  34s
+  sweep  22  stage 1  +3 -> 21,594 mapped  34s
+  sweep  23  stage 1  +2 -> 21,596 mapped  34s
+  sweep  24  stage 1  +0 -> 21,596 mapped  34s
+
+  seed pairs       53/502  precision 0.1056
+  anchors (final)  759/796  precision 0.9535
+  de-anonymized    18,467/21,596 mapped  chi 0.6930  gamma 0.8551  ignited True
+  37s total

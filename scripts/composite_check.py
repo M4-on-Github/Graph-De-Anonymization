@@ -50,6 +50,16 @@ written; outputs go to a temporary directory. Prints a PASS/FAIL table; exit 1 o
 FAIL. --task-id N runs case N only (one array task per case).
     python3 scripts/composite_check.py --g5-default --side C --task-id 0
     python3 scripts/composite_check.py --g5-default --side B --device cuda --task-id 2
+
+--g7-synthetic (CPU, no pair, no record): the G7 feature-subset rows of
+scripts/g5_ablation_driver.py: row-name parsing and refusal, the 57-row order, the
+F row -> run() kwargs mapping (F111111 vs C0, F011111 vs C1 ...), the driver flags
+(--rows, --feature-subsets, --entry and the unchanged default note), and on a
+synthetic pair in a temporary directory: F111111 == C0 and F011111 == C1 (anchor
+list, candidate sets, chi, mapping), each G7 seed file == the C-side anchor list
+of its subset, F111111's == B0's seeds, the reuse rule, and no extra fingerprint
+cache file.
+    python3 scripts/composite_check.py --g7-synthetic
 """
 import argparse
 import importlib.util
@@ -643,6 +653,187 @@ def g5_default(args) -> None:
           f"{'K15 FAIL' if n['FAIL'] else 'K15 PASS'}", flush=True)
 
 
+# ---------------------------------------------------------------------------------------
+# G7: the feature-subset rows of scripts/g5_ablation_driver.py, on synthetic inputs
+# ---------------------------------------------------------------------------------------
+
+def g7_synthetic(args) -> None:
+    import contextlib
+    import io
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import g5_ablation_driver as drv
+    import g5_seed_files
+    import w_control
+    from adv_gd import load_pair as adv_load_pair
+    from provenance import sha256_text
+    F = list(new.FEATURES)
+
+    say("\n=== G7: row names ===")
+    check("F100010 -> degree, pagerank",
+          drv.feature_row_features("F100010") == ["degree", "pagerank"])
+    check("F111111 -> all six, FEATURES order", drv.feature_row_features("F111111") == F)
+    accepted = []
+    for row in ("F100000", "F000001", "F000000", "F11111", "F1111111", "F11a111",
+                "F11 111", "C111111", "f111111", "F"):
+        try:
+            drv.feature_row_features(row)
+            accepted.append(row)
+        except ValueError:
+            pass
+    check("single-feature, empty and malformed rows raise ValueError", not accepted,
+          f"accepted {accepted}" if accepted else "")
+    rows = drv.feature_subset_rows()
+    check("57 F rows, all distinct, all parse",
+          len(rows) == 57 and len(set(rows)) == 57
+          and all(len(drv.feature_row_features(r)) == r.count("1") for r in rows))
+    check("order: number of features descending, then mask descending",
+          rows == sorted(rows, key=lambda r: (r.count("1"), r), reverse=True))
+    check("first and last rows", rows[:8] == ["F111111", "F111110", "F111101", "F111011",
+                                              "F110111", "F101111", "F011111", "F111100"]
+          and rows[-1] == "F000011", f"{rows[:8]} ... {rows[-1]}")
+    check("sizes 6/5/4/3/2 give 1/6/15/20/15 rows",
+          [len(drv.feature_subset_rows({k})) for k in (6, 5, 4, 3, 2)] == [1, 6, 15, 20, 15])
+
+    say("\n=== G7: F row -> composite_centrality.run kwargs ===")
+    check("F111111: features == all six (C0: features None, the same columns)",
+          drv.c_row_kwargs("F111111", "hepth") == {"features": F}
+          and new.feature_columns(F) == new.feature_columns(None))
+    for c, drop in drv.FEATURE_ROWS.items():
+        mask = "".join("0" if f == drop else "1" for f in F)
+        check(f"F{mask} kwargs == {c} kwargs",
+              drv.c_row_kwargs("F" + mask, "hepth") == drv.c_row_kwargs(c, "hepth"))
+    check("row_desc of existing rows == C_DESC / B_DESC",
+          all(drv.row_desc("C", r) == d for r, d in drv.C_DESC.items())
+          and all(drv.row_desc("B", r) == d for r, d in drv.B_DESC.items()))
+
+    say("\n=== G7: driver flags ===")
+    common = ["--plan", "--betas", "0.1", "--pair-seeds", "0"]
+
+    def plan_rows(argv):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            drv.main(argv + common)
+        return buf.getvalue().splitlines()[0].split(", rows ")[1].split(", phases")[0].split()
+
+    check("--feature-subsets all -> the 57 rows in order",
+          plan_rows(["--side", "C", "--stage", "2", "--feature-subsets", "all"]) == rows)
+    check("--rows C0 C1 --feature-subsets 6 5 -> C0 C1 then the 7 rows",
+          plan_rows(["--side", "C", "--stage", "2", "--rows", "C0", "C1",
+                     "--feature-subsets", "6", "5"]) == ["C0", "C1"] + rows[:7])
+    check("side B: --rows F111111 B0", plan_rows(["--side", "B", "--stage", "2", "--rows",
+                                                  "F111111", "B0"]) == ["F111111", "B0"])
+    check("default rows unchanged (C stage 1: C0-C13, B stage 2: B1-B8)",
+          plan_rows(["--side", "C", "--stage", "1"]) == [f"C{i}" for i in range(14)]
+          and plan_rows(["--side", "B", "--stage", "2"]) == [f"B{i}" for i in range(1, 9)])
+    not_refused = []
+    for argv in (["--rows", "F100000"], ["--rows", "F1111"], ["--feature-subsets", "1"],
+                 ["--feature-subsets", "all", "6"], ["--feature-subsets", "x"],
+                 ["--rows", "F111111", "--feature-subsets", "6"], ["--rows", "C99"]):
+        try:
+            with contextlib.redirect_stderr(io.StringIO()), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                drv.main(["--side", "C", "--stage", "2"] + argv + common)
+            not_refused.append(argv)
+        except SystemExit as exc:
+            if exc.code != 2:
+                not_refused.append(argv)
+    check("bad rows / sizes / duplicate F rows are refused (exit 2)", not not_refused,
+          f"not refused: {not_refused}" if not_refused else "")
+    a5 = drv.make_parser().parse_args(["--side", "B", "--stage", "2"])
+    a7 = drv.make_parser().parse_args(["--side", "C", "--stage", "2", "--entry", "G7"])
+    cell = {"pair": Path("runs/sweep_nominal/cit-HepTh_b10_s0"), "beta": 0.1,
+            "pair_seed": 0, "task_id": 0}
+    check("default --entry: note byte-identical to the G5 format (B4, with the GT flag)",
+          drv._note(a5, cell, "B4", drv.B_DESC["B4"]) ==
+          "G5 stage 2 row B4: 50% of the correct seeds and all wrong seeds; GROUND-TRUTH "
+          "CONTROL (seeds built from the ground truth); pair cit-HepTh_b10_s0, nominal "
+          "beta 0.1, pair seed 0, driver task 0")
+    check("--entry G7: note names G7 and the features",
+          drv._note(a7, cell, "F100010", drv.row_desc("C", "F100010")) ==
+          "G7 stage 2 row F100010: features degree, pagerank; pair cit-HepTh_b10_s0, "
+          "nominal beta 0.1, pair seed 0, driver task 0")
+
+    say("\n=== G7: synthetic pair ===")
+    rng = np.random.default_rng(0)
+    G = nx.relabel_nodes(nx.powerlaw_cluster_graph(1500, 4, 0.5, seed=1), str)
+    Gu_, truth = perturbed_copy(G, rng)
+    tmp = Path(tempfile.mkdtemp(prefix="g7_check_"))
+    try:
+        pair = tmp / "synthetic_b10_s0"
+        pair.mkdir()
+        nx.write_edgelist(G, pair / "G1.edgelist", data=False)
+        nx.write_edgelist(Gu_, pair / "G2.edgelist", data=False)
+        (pair / "mapping.txt").write_text("".join(f"{a} {u}\n" for a, u in truth.items()))
+        (pair / "stats.json").write_text(json.dumps({"beta": 0.1,
+                                                     "matchable_nodes": len(truth)}))
+        loaded = adv_load_pair(pair)
+        Ga, Gu, _, _ = loaded
+        test_rows = ("C0", "C1", "C5", "F111111", "F011111", "F111101", "F100010")
+        outs = {}
+        for row in test_rows:
+            outs[row] = timed(f"run {row}", new.run, pair, "hepth", phases="123",
+                              record=False, verbose=False, loaded=loaded,
+                              ablation_row=row, out_dir=tmp / row,
+                              **drv.c_row_kwargs(row, "hepth"))
+
+        def text(out, key):
+            return Path(out[key]).read_text()
+        for a, b in (("F111111", "C0"), ("F011111", "C1"), ("F111101", "C5")):
+            oa, ob = outs[a], outs[b]
+            check(f"{a} == {b}: anchors, candidate sets, chi, mapping, features",
+                  text(oa, "anchors_path") == text(ob, "anchors_path")
+                  and oa["candidates_sha256"] == ob["candidates_sha256"]
+                  and oa["chi"] == ob["chi"]
+                  and text(oa, "mapping_path") == text(ob, "mapping_path")
+                  and oa["ablation"]["features"] == ob["ablation"]["features"],
+                  f"anchors {oa['anchors_correct']}/{oa['anchors_found']} chi {oa['chi']}")
+        check("F100010 differs from C0 (the subset is used)",
+              text(outs["F100010"], "anchors_path") != text(outs["C0"], "anchors_path"),
+              f"anchors {outs['F100010']['anchors_correct']}/"
+              f"{outs['F100010']['anchors_found']}")
+        check("result files named by the row",
+              all((tmp / r / f"{new.KIND_ABLATION}_{r}_phases123_result.json").exists()
+                  for r in test_rows))
+
+        f_rows = {r: drv.feature_row_features(r) for r in test_rows if r.startswith("F")}
+        paths = g5_seed_files.write_feature_seed_files(pair, "hepth", f_rows,
+                                                       loaded=loaded, verbose=False)
+        check("seed files in <pair>/g7_seeds/F<mask>.txt",
+              all(p == pair / "g7_seeds" / f"{r}.txt" for r, p in paths.items()))
+        for r, p in paths.items():
+            seeds, meta = w_control.read_seed_file(p)
+            check(f"seed file {r} == C-side anchor list of {r}; meta: no ground truth",
+                  p.read_text() == text(outs[r], "anchors_path")
+                  and meta["uses_ground_truth"] is False and meta["features"] == f_rows[r]
+                  and meta["n_kept"] == len(seeds) == outs[r]["anchors_found"])
+        b0 = w_control.composite_seed_pairs(Ga, Gu, DATASETS["hepth"]["n_anch"],
+                                            DEFAULTS["csls_k"], False, pair=pair)
+        check("seed file F111111 == B0's seeds (composite_seed_pairs default)",
+              paths["F111111"].read_text() == "".join(f"{a} {u}\n" for a, u in b0)
+              and sha256_text(paths["F111111"].read_text())
+              == json.loads(Path(str(paths["F111111"]) + ".meta.json").read_text())["sha256"])
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            g5_seed_files.write_feature_seed_files(pair, "hepth", f_rows, loaded=loaded)
+        check("second call reuses every seed file",
+              err.getvalue().count("reusing") == len(f_rows)
+              and "wrote" not in err.getvalue())
+        paths["F100010"].write_text("x y\n")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            g5_seed_files.write_feature_seed_files(pair, "hepth", f_rows, loaded=loaded)
+        check("a changed seed file is rewritten, the others reused",
+              err.getvalue().count("wrote") == 1 and err.getvalue().count("reusing")
+              == len(f_rows) - 1
+              and paths["F100010"].read_text() == text(outs["F100010"], "anchors_path"))
+        cache = sorted(p.name for p in pair.glob("composite_fingerprint*"))
+        check("fingerprint cache: only the full G1/G2 files (subsets are columns of it)",
+              all(n.split(".")[0] in ("composite_fingerprint_G1", "composite_fingerprint_G2")
+                  for n in cache), f"{cache}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--pair", type=str)
@@ -663,6 +854,8 @@ def main(argv=None) -> int:
                     help="Do not read or write composite_fingerprint_G*.npz.")
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--records", nargs=2, metavar=("OLD_RUN_ID", "NEW_RUN_ID"))
+    ap.add_argument("--g7-synthetic", action="store_true",
+                    help="G7 feature-subset rows of g5_ablation_driver.py (CPU, synthetic).")
     g = ap.add_argument_group("G5 K15 (--g5-default)")
     g.add_argument("--g5-default", action="store_true",
                    help="Default path of the G5 code against the existing C and B "
@@ -684,6 +877,8 @@ def main(argv=None) -> int:
 
     if args.g5_default:
         g5_default(args)
+    elif args.g7_synthetic:
+        g7_synthetic(args)
     elif args.records:
         compare_records(*args.records)
     elif args.synthetic:

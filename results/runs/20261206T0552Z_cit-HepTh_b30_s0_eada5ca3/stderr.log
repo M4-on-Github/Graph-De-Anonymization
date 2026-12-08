@@ -1,0 +1,34 @@
+pair cit-HepTh_b30_s0  beta=0.3  G1 27,124n  G2 27,147n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 533 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,147: 3.9s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +4 -> 537 mapped  8s
+  sweep   2  stage 0  +0 -> 537 mapped  14s
+  sweep   3  stage 1  +289 -> 826 mapped  21s
+  sweep   4  stage 1  +249 -> 1,075 mapped  30s
+  sweep   5  stage 1  +248 -> 1,323 mapped  38s
+  sweep   6  stage 1  +409 -> 1,732 mapped  46s
+  sweep   7  stage 1  +827 -> 2,559 mapped  55s
+  sweep   8  stage 1  +2,030 -> 4,589 mapped  64s
+  sweep   9  stage 1  +3,366 -> 7,955 mapped  72s
+  sweep  10  stage 1  +3,354 -> 11,309 mapped  77s
+  sweep  11  stage 1  +2,670 -> 13,979 mapped  80s
+  sweep  12  stage 1  +1,867 -> 15,846 mapped  82s
+  sweep  13  stage 1  +1,316 -> 17,162 mapped  83s
+  sweep  14  stage 1  +990 -> 18,152 mapped  84s
+  sweep  15  stage 1  +711 -> 18,863 mapped  84s
+  sweep  16  stage 1  +541 -> 19,404 mapped  85s
+  sweep  17  stage 1  +330 -> 19,734 mapped  85s
+  sweep  18  stage 1  +198 -> 19,932 mapped  86s
+  sweep  19  stage 1  +162 -> 20,094 mapped  86s
+  sweep  20  stage 1  +124 -> 20,218 mapped  86s
+  sweep  21  stage 1  +71 -> 20,289 mapped  87s
+  sweep  22  stage 1  +30 -> 20,319 mapped  87s
+  sweep  23  stage 1  +18 -> 20,337 mapped  87s
+  sweep  24  stage 1  +8 -> 20,345 mapped  87s
+  sweep  25  stage 1  +1 -> 20,346 mapped  87s
+  sweep  26  stage 1  +2 -> 20,348 mapped  87s
+  sweep  27  stage 1  +0 -> 20,348 mapped  87s

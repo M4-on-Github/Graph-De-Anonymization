@@ -1,0 +1,35 @@
+pair gplus_combined_b50_s1  beta=0.5  G1 103,109n  G2 103,174n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.4s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.4s)
+  anchors: 1,549 mutual CSLS nearest neighbours (k=10) among top 2,500 degree nodes
+    anchor CSLS 2,500 x 2,500: 0.6s
+    candidate CSLS top-10 50,000 x 103,174: 74.2s
+    fingerprints + anchors + candidates: 76s
+  sweep   1  stage 0  +2,477 -> 4,026 mapped  3078s
+  sweep   2  stage 0  +4,888 -> 8,914 mapped  6452s
+  sweep   3  stage 0  +2,207 -> 11,121 mapped  9013s
+  sweep   4  stage 0  +411 -> 11,532 mapped  11178s
+  sweep   5  stage 0  +96 -> 11,628 mapped  13288s
+  sweep   6  stage 0  +23 -> 11,651 mapped  15377s
+  sweep   7  stage 0  +2 -> 11,653 mapped  17360s
+  sweep   8  stage 0  +0 -> 11,653 mapped  18110s
+  sweep   9  stage 1  +31,159 -> 42,812 mapped  20463s
+  sweep  10  stage 1  +8,628 -> 51,440 mapped  20967s
+  sweep  11  stage 1  +4,890 -> 56,330 mapped  21274s
+  sweep  12  stage 1  +3,692 -> 60,022 mapped  21520s
+  sweep  13  stage 1  +1,958 -> 61,980 mapped  21729s
+  sweep  14  stage 1  +1,018 -> 62,998 mapped  21921s
+  sweep  15  stage 1  +718 -> 63,716 mapped  22105s
+  sweep  16  stage 1  +505 -> 64,221 mapped  22284s
+  sweep  17  stage 1  +329 -> 64,550 mapped  22460s
+  sweep  18  stage 1  +214 -> 64,764 mapped  22630s
+  sweep  19  stage 1  +198 -> 64,962 mapped  22793s
+  sweep  20  stage 1  +175 -> 65,137 mapped  22956s
+  sweep  21  stage 1  +144 -> 65,281 mapped  23117s
+  sweep  22  stage 1  +139 -> 65,420 mapped  23277s
+  sweep  23  stage 1  +80 -> 65,500 mapped  23432s
+  sweep  24  stage 1  +60 -> 65,560 mapped  23583s
+  sweep  25  stage 1  +38 -> 65,598 mapped  23732s
+  sweep  26  stage 1  +23 -> 65,621 mapped  23866s
+  sweep  27  stage 1  +13 -> 65,634 mapped  24004s
+  sweep  28  stage 1  +0 -> 65,634 mapped  24102s

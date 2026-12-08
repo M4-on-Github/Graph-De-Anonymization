@@ -1,0 +1,47 @@
+phase 1: cached embeddings (read only)
+  z1 0efaef5a  z2 3a69dac7
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9962
+W_0 source: composite_centrality_anchors
+  G5 row F111010: seeds read from the seed file
+  seed pairs 44/497  precision 0.0885
+phase 2: refinement from W_0
+W_0: Procrustes fit to 497 seed pairs
+    refine 0/5  anchors 303  mean cosine 0.7746
+    refine 1/5  anchors 584  mean cosine 0.9000
+    refine 2/5  anchors 771  mean cosine 0.9427
+    refine 3/5  anchors 770  mean cosine 0.9460
+    refine 4/5  anchors 775  mean cosine 0.9460
+    refine 5/5  anchors 776  mean cosine 0.9460
+phase 3: propagation
+  sweep   1  stage 0  +4,026 -> 4,802 mapped  14s
+  sweep   2  stage 0  +2,123 -> 6,925 mapped  20s
+  sweep   3  stage 0  +445 -> 7,370 mapped  23s
+  sweep   4  stage 0  +86 -> 7,456 mapped  26s
+  sweep   5  stage 0  +26 -> 7,482 mapped  28s
+  sweep   6  stage 0  +5 -> 7,487 mapped  29s
+  sweep   7  stage 0  +0 -> 7,487 mapped  29s
+  sweep   8  stage 1  +5,789 -> 13,276 mapped  33s
+  sweep   9  stage 1  +2,700 -> 15,976 mapped  33s
+  sweep  10  stage 1  +1,627 -> 17,603 mapped  34s
+  sweep  11  stage 1  +1,259 -> 18,862 mapped  34s
+  sweep  12  stage 1  +987 -> 19,849 mapped  35s
+  sweep  13  stage 1  +740 -> 20,589 mapped  35s
+  sweep  14  stage 1  +515 -> 21,104 mapped  35s
+  sweep  15  stage 1  +326 -> 21,430 mapped  35s
+  sweep  16  stage 1  +150 -> 21,580 mapped  35s
+  sweep  17  stage 1  +83 -> 21,663 mapped  35s
+  sweep  18  stage 1  +39 -> 21,702 mapped  35s
+  sweep  19  stage 1  +23 -> 21,725 mapped  35s
+  sweep  20  stage 1  +15 -> 21,740 mapped  35s
+  sweep  21  stage 1  +12 -> 21,752 mapped  35s
+  sweep  22  stage 1  +11 -> 21,763 mapped  35s
+  sweep  23  stage 1  +7 -> 21,770 mapped  35s
+  sweep  24  stage 1  +4 -> 21,774 mapped  35s
+  sweep  25  stage 1  +3 -> 21,777 mapped  35s
+  sweep  26  stage 1  +0 -> 21,777 mapped  35s
+
+  seed pairs       44/497  precision 0.0885
+  anchors (final)  739/776  precision 0.9523
+  de-anonymized    18,691/21,777 mapped  chi 0.7011  gamma 0.8583  ignited True
+  38s total

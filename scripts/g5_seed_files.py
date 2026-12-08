@@ -22,6 +22,12 @@ seed list (equal to the sha256 of row B0's seed_anchors file). A file whose
 content and key fields are already those it would write is left as it is, so
 tasks that share a pair do not rewrite each other's files.
 
+G7 (feature subsets): `write_feature_seed_files` writes <pair>/g7_seeds/F<mask>.txt,
+the whole composite_centrality anchor list of that feature subset
+(`w_control.composite_seed_pairs(..., features=...)`, the B0 call with fewer
+columns), with a FILE.meta.json (uses_ground_truth false) and the same reuse rule.
+F111111's list is B0's seeds.
+
     python3 scripts/g5_seed_files.py --pair runs/sweep_nominal/cit-HepTh_b10_s0 \\
         --dataset hepth [--rows B3 B4] [--out-dir DIR]
 """
@@ -59,6 +65,9 @@ RNG_SEED = 0
 # Fields that decide a file's content; an existing file is reused only if they match.
 KEY_FIELDS = ("row", "rule", "share", "rng_seed", "uses_ground_truth",
               "source_sha256", "n_kept")
+# The same for the G7 feature-subset seed files (write_feature_seed_files).
+FEATURE_KEY_FIELDS = ("row", "rule", "features", "uses_ground_truth", "n_kept",
+                      "sha256", "n_anch", "csls_k", "inputs_sha256")
 
 
 def _count(share: float, n: int) -> int:
@@ -146,6 +155,63 @@ def write_seed_files(pair: Path, dataset: str, rows, out_dir: Path | None = None
                 print(f"  seed file {row}: wrote {path} ({len(kept)} of "
                       f"{len(seeds)} pairs, ground truth used: "
                       f"{spec['uses_ground_truth']})", file=sys.stderr)
+        paths[row] = path
+    return paths
+
+
+def write_feature_seed_files(pair: Path, dataset: str, subsets: dict,
+                             out_dir: Path | None = None, loaded: tuple | None = None,
+                             verbose: bool = True) -> dict:
+    """G7: write (or reuse) one seed file per {row: features}; returns {row: path}.
+
+    The file of row F<mask> holds composite_seed_pairs(..., features=...) in its
+    order: arm B's seeds computed from those columns of the pair's cached
+    fingerprint (no ground truth). Default `out_dir`: <pair>/g7_seeds."""
+    pair = Path(pair)
+    out_dir = Path(out_dir) if out_dir is not None else pair / "g7_seeds"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    Ga, Gu, _, _ = load_pair(pair) if loaded is None else loaded
+    n_anch, csls_k = DATASETS[dataset]["n_anch"], DEFAULTS["csls_k"]
+    inputs = {f: sha256_file(pair / f) for f in ("G1.edgelist", "G2.edgelist",
+                                                  "mapping.txt")}
+    git = git_state()[0]
+    paths = {}
+    for row, features in subsets.items():
+        seeds = w_control.composite_seed_pairs(Ga, Gu, n_anch, csls_k, False,
+                                               pair=pair, features=list(features))
+        text = "".join(f"{a} {u}\n" for a, u in seeds)
+        meta = {
+            "kind": "g7_seed_file", "row": row,
+            "rule": "composite_anchors_of_feature_subset",
+            "features": list(features), "uses_ground_truth": False,
+            "source": "w_control.composite_seed_pairs(..., features=...) (arm B "
+                      "seeds from these columns of the composite fingerprint)",
+            "n_kept": len(seeds), "sha256": sha256_text(text),
+            "pair": pair.name, "pair_dir": str(pair), "dataset": dataset,
+            "n_anch": n_anch, "csls_k": csls_k, "inputs_sha256": inputs,
+            "script": "scripts/g5_seed_files.py",
+            "git": git["head"] + ("+dirty" if git["dirty"] else ""),
+        }
+        path = out_dir / f"{row}.txt"
+        meta_path = Path(str(path) + w_control.SEED_META_SUFFIX)
+        old = None
+        if path.exists() and meta_path.exists():
+            try:
+                old = json.loads(meta_path.read_text())
+            except ValueError:
+                old = None
+        if (old is not None and path.read_text() == text
+                and all(old.get(k) == meta[k] for k in FEATURE_KEY_FIELDS)):
+            if verbose:
+                print(f"  seed file {row}: reusing {path} ({len(seeds)} pairs)",
+                      file=sys.stderr)
+        else:
+            _write_atomic(path, text)
+            _write_atomic(meta_path, json.dumps(meta, indent=2, sort_keys=True) + "\n")
+            if verbose:
+                print(f"  seed file {row}: wrote {path} ({len(seeds)} pairs, features "
+                      f"{', '.join(features)}, ground truth used: False)",
+                      file=sys.stderr)
         paths[row] = path
     return paths
 

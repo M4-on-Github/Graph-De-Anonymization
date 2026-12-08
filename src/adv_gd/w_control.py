@@ -290,16 +290,19 @@ def hash_rule(z1: str, z2: str, found: dict, stale: int = 0,
 # --------------------------------------------------------------------------------------
 
 def composite_seed_pairs(Ga, Gu, n_anch: int, csls_k: int, verbose: bool = True,
-                         pair: Path | None = None):
+                         pair: Path | None = None, features=None):
     """Arm B: the anchors composite_centrality returns. No ground truth.
 
     With `pair`, the fingerprints come from (or go to) the pair's on-disk
     cache that composite_centrality.run also uses; the anchors are the same.
+    `features` (G7 seed files only; default None = all six) keeps those
+    columns of the fingerprints, as composite_centrality.run(features=...).
     """
     sys.path.insert(0, str(REPO_ROOT / "src" / "baselines"))
     import composite_centrality
     return composite_centrality.find_anchors(Ga, Gu, n_anch, csls_k=csls_k,
-                                             verbose=verbose, pair=pair)
+                                             verbose=verbose, pair=pair,
+                                             features=features)
 
 
 def oracle_seed_pairs(Ga, Gu, nodes_a: list, nodes_u: list, truth: dict,

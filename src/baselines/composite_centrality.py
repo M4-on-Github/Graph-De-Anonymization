@@ -469,7 +469,7 @@ def find_anchors(Ga: nx.Graph, Gu: nx.Graph, n_anch: int,
                  csls_k: int = DEFAULTS["csls_k"], nodes_a: list | None = None,
                  nodes_u: list | None = None, Fa: np.ndarray | None = None,
                  Fu: np.ndarray | None = None, verbose: bool = True,
-                 pair: Path | None = None) -> list:
+                 pair: Path | None = None, features=None) -> list:
     """The anchor list `match` returns, without its candidate sets and without
     `propagate`.
 
@@ -486,6 +486,10 @@ def find_anchors(Ga: nx.Graph, Gu: nx.Graph, n_anch: int,
     / `Fu` to reuse fingerprints already computed for these node lists. Pass
     `pair` (the directory Ga / Gu were loaded from as G1 / G2) to read and
     write the on-disk fingerprint cache `run` uses (see `fingerprint_cached`).
+
+    G7 only: `features` (a subset of FEATURES) keeps those columns of the
+    six-column fingerprints, as `run(features=...)` does; None (default) is
+    the code path above, unchanged.
     """
     import torch
     nodes_a = sorted(Ga.nodes()) if nodes_a is None else nodes_a
@@ -497,6 +501,9 @@ def find_anchors(Ga: nx.Graph, Gu: nx.Graph, n_anch: int,
                                 verbose=verbose, label="G2") if Fu is None else Fu
     Fa = fingerprint(Ga, nodes_a, verbose=verbose, label="G1") if Fa is None else Fa
     Fu = fingerprint(Gu, nodes_u, verbose=verbose, label="G2") if Fu is None else Fu
+    if features is not None:
+        cols = feature_columns(features)
+        Fa, Fu = Fa[:, cols], Fu[:, cols]
     anch_a = top_degree(Ga, nodes_a, n_anch)
     anch_u = top_degree(Gu, nodes_u, n_anch)
     s_anch = csls_matrix(torch.as_tensor(Fa[anch_a]), torch.as_tensor(Fu[anch_u]), csls_k)

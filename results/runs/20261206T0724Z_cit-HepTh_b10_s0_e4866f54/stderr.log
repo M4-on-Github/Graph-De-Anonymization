@@ -1,0 +1,42 @@
+pair cit-HepTh_b10_s0  beta=0.1  G1 27,602n  G2 27,584n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 403 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 27,584: 4.0s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +0 -> 403 mapped  6s
+  sweep   2  stage 1  +195 -> 598 mapped  10s
+  sweep   3  stage 1  +163 -> 761 mapped  17s
+  sweep   4  stage 1  +70 -> 831 mapped  23s
+  sweep   5  stage 1  +52 -> 883 mapped  28s
+  sweep   6  stage 1  +43 -> 926 mapped  33s
+  sweep   7  stage 1  +30 -> 956 mapped  37s
+  sweep   8  stage 1  +29 -> 985 mapped  40s
+  sweep   9  stage 1  +16 -> 1,001 mapped  42s
+  sweep  10  stage 1  +14 -> 1,015 mapped  42s
+  sweep  11  stage 1  +9 -> 1,024 mapped  42s
+  sweep  12  stage 1  +9 -> 1,033 mapped  42s
+  sweep  13  stage 1  +6 -> 1,039 mapped  42s
+  sweep  14  stage 1  +1 -> 1,040 mapped  42s
+  sweep  15  stage 1  +5 -> 1,045 mapped  42s
+  sweep  16  stage 1  +2 -> 1,047 mapped  43s
+  sweep  17  stage 1  +7 -> 1,054 mapped  43s
+  sweep  18  stage 1  +11 -> 1,065 mapped  43s
+  sweep  19  stage 1  +11 -> 1,076 mapped  43s
+  sweep  20  stage 1  +15 -> 1,091 mapped  43s
+  sweep  21  stage 1  +19 -> 1,110 mapped  43s
+  sweep  22  stage 1  +21 -> 1,131 mapped  44s
+  sweep  23  stage 1  +26 -> 1,157 mapped  44s
+  sweep  24  stage 1  +20 -> 1,177 mapped  45s
+  sweep  25  stage 1  +19 -> 1,196 mapped  45s
+  sweep  26  stage 1  +21 -> 1,217 mapped  45s
+  sweep  27  stage 1  +16 -> 1,233 mapped  45s
+  sweep  28  stage 1  +11 -> 1,244 mapped  45s
+  sweep  29  stage 1  +17 -> 1,261 mapped  46s
+  sweep  30  stage 1  +20 -> 1,281 mapped  46s
+  sweep  31  stage 1  +7 -> 1,288 mapped  47s
+  sweep  32  stage 1  +3 -> 1,291 mapped  48s
+  sweep  33  stage 1  +2 -> 1,293 mapped  48s
+  sweep  34  stage 1  +1 -> 1,294 mapped  48s
+  sweep  35  stage 1  +0 -> 1,294 mapped  48s

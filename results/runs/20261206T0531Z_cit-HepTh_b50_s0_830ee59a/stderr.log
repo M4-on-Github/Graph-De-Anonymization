@@ -1,0 +1,19 @@
+pair cit-HepTh_b50_s0  beta=0.5  G1 26,325n  G2 26,376n
+    fingerprint G1: reusing composite_fingerprint_G1.npz (0.0s)
+    fingerprint G2: reusing composite_fingerprint_G2.npz (0.0s)
+  anchors: 502 mutual CSLS nearest neighbours (k=10) among top 1,000 degree nodes
+    anchor CSLS 1,000 x 1,000: 0.1s
+    candidate CSLS top-10 10,000 x 26,376: 3.4s
+    fingerprints + anchors + candidates: 4s
+  sweep   1  stage 0  +0 -> 502 mapped  4s
+  sweep   2  stage 1  +188 -> 690 mapped  6s
+  sweep   3  stage 1  +113 -> 803 mapped  10s
+  sweep   4  stage 1  +38 -> 841 mapped  14s
+  sweep   5  stage 1  +25 -> 866 mapped  15s
+  sweep   6  stage 1  +10 -> 876 mapped  15s
+  sweep   7  stage 1  +10 -> 886 mapped  15s
+  sweep   8  stage 1  +10 -> 896 mapped  15s
+  sweep   9  stage 1  +2 -> 898 mapped  15s
+  sweep  10  stage 1  +3 -> 901 mapped  15s
+  sweep  11  stage 1  +2 -> 903 mapped  15s
+  sweep  12  stage 1  +0 -> 903 mapped  15s

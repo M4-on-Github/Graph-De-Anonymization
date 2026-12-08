@@ -1,0 +1,17 @@
+{
+  "run_id": "20261206T0523Z_cit-HepTh_b50_s0_003b4061",
+  "started_utc": "2026-12-06T05:23:27+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b50_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.0967741935483871,
+  "chi": 0.0023207331943515715,
+  "gamma": 0.06462212486308871,
+  "seconds": 20.8,
+  "git": "d10da51660a4",
+  "note": "G7 stage 2 row F110110: features degree, clustering, k_core, pagerank; pair cit-HepTh_b50_s0, nominal beta 0.5, pair seed 0, driver task 12"
+}

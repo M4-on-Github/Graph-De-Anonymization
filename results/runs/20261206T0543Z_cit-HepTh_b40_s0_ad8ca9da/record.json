@@ -1,0 +1,181 @@
+{
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "cit-HepTh_b40_s0",
+  "status": "exploratory",
+  "note": "G7 stage 2 row F011010: features clustering, egonet_size, pagerank; pair cit-HepTh_b40_s0, nominal beta 0.4, pair seed 0, driver task 9",
+  "supersedes": null,
+  "started_utc": "2026-12-06T05:43:43+00:00",
+  "argv": [
+    "/home/mmyatmau/Graph-De-Anonymization/scripts/g5_ablation_driver.py",
+    "--task-id",
+    "9",
+    "--side",
+    "C",
+    "--stage",
+    "2",
+    "--dataset",
+    "hepth",
+    "--betas",
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "--pair-seeds",
+    "0",
+    "1",
+    "2",
+    "--pair-root",
+    "runs/sweep_nominal",
+    "--status",
+    "exploratory",
+    "--feature-subsets",
+    "all",
+    "--entry",
+    "G7"
+  ],
+  "git": {
+    "head": "d10da51660a4",
+    "head_full": "d10da51660a4bba305ee02fc48ee1a385e7902fc",
+    "branch": "moe-dev",
+    "dirty": false,
+    "dirty_paths": [],
+    "untracked_inlined": [],
+    "untracked_hashed": [],
+    "diff_sha256": null,
+    "diff_bytes": 0
+  },
+  "env": {
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-477.10.1.el8_8.x86_64-x86_64-with-glibc2.41",
+    "host": "pleiades-1-10",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "numpy": "2.5.3",
+      "networkx": "3.7",
+      "scipy": "1.18.1",
+      "sklearn": null
+    },
+    "cuda": {
+      "available": false
+    },
+    "hashseed": "0"
+  },
+  "inputs": [
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/G1.edgelist",
+      "bytes": 2361366,
+      "sha256": "7b6b240a3e2db73b3b429827637613bd02de65962459e2c2f834f24aec0c1269"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/G2.edgelist",
+      "bytes": 2356538,
+      "sha256": "cd38d754bc41e05d12d4fe9d043b98ec5230ae18d4e247025178f72dab0c239b"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/mapping.txt",
+      "bytes": 292018,
+      "sha256": "00c26a80ba347252229f2b4e867c9997f9410bfdc23c0b6280f576ebf2a20e37"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/stats.json",
+      "bytes": 659,
+      "sha256": "9e20c62bc5dbca7c386d9db7023314860c93a9679e8238169ad1215d17c76ff4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/out_mapping_ours_composite_centrality_ablation_20261206T0543Z_cit-HepTh_b40_s0_ad8ca9da.txt",
+      "bytes": 9385,
+      "sha256": "9c690210b707ad82c8861e60c12efd298d0bf8873660ee025c04e77b1f9dceaa"
+    },
+    {
+      "path": "runs/sweep_nominal/cit-HepTh_b40_s0/anchors_ours_composite_centrality_ablation_20261206T0543Z_cit-HepTh_b40_s0_ad8ca9da.txt",
+      "bytes": 5602,
+      "sha256": "cd2f141ee6c79cd1fa2e898dc6fd051ca76c7c70f1d52f6a81e96ee2c23da27c"
+    }
+  ],
+  "metrics": {
+    "anchors_found": 499,
+    "anchors_correct": 51,
+    "anchor_precision": 0.10220440881763528,
+    "mapped": 838,
+    "correct": 64,
+    "chi": 0.002448542352130997,
+    "gamma": 0.07637231503579953,
+    "candidate_keys": 10000,
+    "candidate_keys_matchable": 10000,
+    "candidate_hits": 517,
+    "candidate_recall": 0.0517,
+    "candidate_recall_all": 0.0517,
+    "candidates_sha256": "1068783f08140a8f99b25bf0f1eeac7f7a373b483ebc2a248d543f3397ea3cd0"
+  },
+  "seed": 0,
+  "beta": 0.4,
+  "dataset": "hepth",
+  "phases": "123",
+  "theta": 0.5,
+  "eccen_support": "all",
+  "csls_k": 10,
+  "n_anch": 1000,
+  "m": 10000,
+  "matchable_nodes": 26138,
+  "pair_stats": {
+    "parent_edges": 352285,
+    "edges_a": 211262,
+    "edges_u": 211178,
+    "shared_edges": 126667,
+    "retention_a": 0.5996905914245568,
+    "retention_u": 0.5994521481187107,
+    "retention_predicted": 0.6,
+    "overlap_ratio": 0.3595583121620279,
+    "overlap_predicted": 0.36,
+    "overlap_sigma": 0.0008087125104797734,
+    "jaccard": 0.42825748124406215,
+    "jaccard_predicted": 0.4285714285714286,
+    "beta": 0.4,
+    "beta_nominal": 0.4,
+    "beta_mode": "nominal",
+    "seed": 0,
+    "mode": "bernoulli",
+    "permuted": true,
+    "parent_nodes": 27769,
+    "nodes_a": 26798,
+    "nodes_u": 26831,
+    "isolated_dropped_a": 971,
+    "isolated_dropped_u": 938,
+    "matchable_nodes": 26138
+  },
+  "pair_dir": "/home/mmyatmau/Graph-De-Anonymization/runs/sweep_nominal/cit-HepTh_b40_s0",
+  "ablation_row": "F011010",
+  "ablation": {
+    "features": [
+      "clustering",
+      "egonet_size",
+      "pagerank"
+    ],
+    "zscore": true,
+    "similarity": "csls",
+    "anchor_rule": "mutual",
+    "csls_k": 10,
+    "n_anch": 1000,
+    "m": 10000,
+    "phases": "123",
+    "theta": 0.5,
+    "eccen_support": "all"
+  },
+  "n_anch_default": 1000,
+  "features": [
+    "clustering",
+    "egonet_size",
+    "pagerank"
+  ],
+  "zscore": true,
+  "similarity": "csls",
+  "anchor_rule": "mutual",
+  "run_id": "20261206T0543Z_cit-HepTh_b40_s0_ad8ca9da",
+  "config_sha256": "ad8ca9da",
+  "status_exit": "ok",
+  "seconds": 27.5,
+  "finished_utc": "2026-12-06T05:44:10+00:00"
+}

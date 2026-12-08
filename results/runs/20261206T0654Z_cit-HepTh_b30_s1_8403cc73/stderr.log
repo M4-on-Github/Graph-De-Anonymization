@@ -1,0 +1,46 @@
+phase 1: cached embeddings (read only)
+  z1 0efaef5a  z2 3a69dac7
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9963  G2 0.9962
+W_0 source: composite_centrality_anchors
+  G5 row F000101: seeds read from the seed file
+  seed pairs 6/386  precision 0.0155
+phase 2: refinement from W_0
+W_0: Procrustes fit to 386 seed pairs
+    refine 0/5  anchors 221  mean cosine 0.6541
+    refine 1/5  anchors 248  mean cosine 0.7423
+    refine 2/5  anchors 246  mean cosine 0.7650
+    refine 3/5  anchors 248  mean cosine 0.7829
+    refine 4/5  anchors 236  mean cosine 0.7937
+    refine 5/5  anchors 250  mean cosine 0.7947
+phase 3: propagation
+  sweep   1  stage 0  +2 -> 252 mapped  3s
+  sweep   2  stage 0  +0 -> 252 mapped  3s
+  sweep   3  stage 1  +226 -> 478 mapped  5s
+  sweep   4  stage 1  +264 -> 742 mapped  8s
+  sweep   5  stage 1  +209 -> 951 mapped  11s
+  sweep   6  stage 1  +180 -> 1,131 mapped  14s
+  sweep   7  stage 1  +151 -> 1,282 mapped  16s
+  sweep   8  stage 1  +102 -> 1,384 mapped  18s
+  sweep   9  stage 1  +72 -> 1,456 mapped  20s
+  sweep  10  stage 1  +59 -> 1,515 mapped  21s
+  sweep  11  stage 1  +69 -> 1,584 mapped  23s
+  sweep  12  stage 1  +69 -> 1,653 mapped  24s
+  sweep  13  stage 1  +64 -> 1,717 mapped  25s
+  sweep  14  stage 1  +53 -> 1,770 mapped  27s
+  sweep  15  stage 1  +52 -> 1,822 mapped  28s
+  sweep  16  stage 1  +43 -> 1,865 mapped  28s
+  sweep  17  stage 1  +33 -> 1,898 mapped  29s
+  sweep  18  stage 1  +23 -> 1,921 mapped  29s
+  sweep  19  stage 1  +21 -> 1,942 mapped  30s
+  sweep  20  stage 1  +12 -> 1,954 mapped  30s
+  sweep  21  stage 1  +18 -> 1,972 mapped  31s
+  sweep  22  stage 1  +9 -> 1,981 mapped  32s
+  sweep  23  stage 1  +2 -> 1,983 mapped  32s
+  sweep  24  stage 1  +1 -> 1,984 mapped  32s
+  sweep  25  stage 1  +0 -> 1,984 mapped  32s
+
+  seed pairs       6/386  precision 0.0155
+  anchors (final)  18/250  precision 0.0720
+  de-anonymized    60/1,984 mapped  chi 0.0023  gamma 0.0302  ignited False
+  35s total

@@ -1,0 +1,17 @@
+{
+  "run_id": "20261130T1416Z_gplus_combined_b50_s0_8e92b7d3",
+  "started_utc": "2026-11-30T14:16:40+00:00",
+  "kind": "ours_composite_centrality_ablation",
+  "pair": "gplus_combined_b50_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.5,
+  "n_restarts": null,
+  "anchor_precision": 0.3231858407079646,
+  "chi": 0.48904949627682875,
+  "gamma": 0.780967823985756,
+  "seconds": 46932.3,
+  "git": "57b8fe99f302",
+  "note": "G5 stage 3 row C6: drop eigenvector; pair gplus_combined_b50_s0, nominal beta 0.5, pair seed 0, driver task 0"
+}
