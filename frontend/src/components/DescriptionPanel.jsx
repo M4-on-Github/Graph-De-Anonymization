@@ -1,3 +1,4 @@
+
 import '../css/networks.css'
 import { useState, useEffect } from 'react';
 
@@ -78,46 +79,58 @@ function DescriptionPanel( {onGraphSelect} ) {
 
       {selectedDataset ? (
         <>
-          <h3>Network Statistics</h3>
+          {/* Basic Statistics */}
+          <div className="network-statistics">
+            <h3>Basic Statistics</h3>
 
-          <p>Total Nodes: {selectedDataset.nodes?.length || 0}</p>
-          <p>Total Edges: {selectedDataset.edges?.length || 0}</p>
+            <p>Total Nodes: {selectedDataset.nodes?.length || 0}</p>
+            <p>Total Edges: {selectedDataset.edges?.length || 0}</p>
+          </div>
 
-          {/* Network Image */}
-          {selectedImage && (
+          {/* Bottom Three-Column Layout */}
+          <div className="network-details-grid">
+
+            {/* Network Image */}
             <div className="network-image">
-                <h3>Network Visualization</h3>
+
+              {selectedImage && (
                 <img
-                    src={selectedImage}
-                    alt={`${selectedFilename} has no saved visualization in public/images folder, or the filename is mismatched.`}
-                    onError={() => console.error("Could not load image.")}
+                  src={selectedImage}
+                  alt={`${selectedFilename} Has no network visulization OR path could not be resolved`}
+                  onError={() => console.error("Could not load image.")}
                 />
+              )}
             </div>
-          )}
 
-          <h3>Nodes</h3>
+            {/* Nodes */}
+            <div className="scroll-panel">
+              <h3>Nodes</h3>
+              <ul>
+                {selectedDataset.nodes?.map((node, index) => (
+                  <li key={node.data.id || index}>
+                    ID: {node.data.id},
+                    Label: {node.data.label},
+                    GroupID: {node.data.groupID}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <ul>
-            {selectedDataset.nodes?.map((node, index) => (
-              <li key={node.data.id || index}>
-                ID: {node.data.id},
-                Label: {node.data.label},
-                GroupID: {node.data.groupID}
-              </li>
-            ))}
-          </ul>
+            {/* Edges */}
+            <div className="scroll-panel">
+              <h3>Edges</h3>
+              <ul>
+                {selectedDataset.edges?.map((edge, index) => (
+                  <li key={edge.data.id || index}>
+                    ID: {edge.data.id},
+                    Source: {edge.data.source},
+                    Target: {edge.data.target}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <h3>Edges</h3>
-
-          <ul>
-            {selectedDataset.edges?.map((edge, index) => (
-              <li key={edge.data.id || index}>
-                ID: {edge.data.id},
-                Source: {edge.data.source},
-                Target: {edge.data.target}
-              </li>
-            ))}
-          </ul>
+          </div>
         </>
       ) : (
         <p>Select a network to view its description and statistics.</p>
