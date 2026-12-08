@@ -3,14 +3,14 @@ import DescriptionPanel from '../components/DescriptionPanel';
 import '../css/networks.css'
 
 function Datasets() {
-  const [selectedDataset, setSelectedDataset] = useState(null);
+  const [selectedGraph, setSelectedGraph] = useState(null);
 
   return (
     <>
       <div className="info-blurb">
         Examine Networks before graphing them
       </div>
-      <DescriptionPanel></DescriptionPanel>
+      <DescriptionPanel onGraphSelect={setSelectedGraph}></DescriptionPanel>
     </>
   )
 }

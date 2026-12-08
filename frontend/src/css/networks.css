@@ -108,3 +108,17 @@
   border: 1px solid #ccc;
   border-radius: 8px;
 }
+
+/* image */
+.network-image {
+  margin: 20px 0;
+}
+
+.network-image img {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}

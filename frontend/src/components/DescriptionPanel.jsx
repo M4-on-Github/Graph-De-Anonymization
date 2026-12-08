@@ -5,6 +5,7 @@ function DescriptionPanel( {onGraphSelect} ) {
   const [datasets, setDatasets] = useState([]);
   const [selectedDataset, setSelectedDataset] = useState(null);
   const [selectedFilename, setSelectedFilename] = useState('');
+  const [selectedImage, setSelectedImage] = useState('');
 
   useEffect(() => {
     fetch('http://127.0.0.1:5000/cyto-datasets')
@@ -32,6 +33,13 @@ function DescriptionPanel( {onGraphSelect} ) {
 
       const data = await response.json();
       setSelectedDataset(data);
+
+      // Remove the JSON extension -> Construct -> Set react element
+      const imageName = filename.replace(/_outfile\.json$/i, '.png');
+      const imagePath = `/images/${imageName}`;
+      console.log(imagePath);
+      setSelectedImage(imagePath);
+
 
       onGraphSelect({
         filename: filename,
@@ -70,14 +78,22 @@ function DescriptionPanel( {onGraphSelect} ) {
 
       {selectedDataset ? (
         <>
-          <h2>
-            {selectedDataset.description || selectedFilename}
-          </h2>
-
           <h3>Network Statistics</h3>
 
           <p>Total Nodes: {selectedDataset.nodes?.length || 0}</p>
           <p>Total Edges: {selectedDataset.edges?.length || 0}</p>
+
+          {/* Network Image */}
+          {selectedImage && (
+            <div className="network-image">
+                <h3>Network Visualization</h3>
+                <img
+                    src={selectedImage}
+                    alt={`${selectedFilename} has no saved visualization in public/images folder, or the filename is mismatched.`}
+                    onError={() => console.error("Could not load image.")}
+                />
+            </div>
+          )}
 
           <h3>Nodes</h3>
 
