@@ -46,7 +46,7 @@ The paper's FB graph was never found, so Google+ was uploaded in its place on 20
 
 ## 4. Experiments
 
-All entries of the logbook, in its order. "Planned test" (confirmatory) means the predictions were written and approved before the run; "early result" (exploratory) means they were not. "Mixed" means some records of the entry are confirmatory and some exploratory. Dates are plan → result.
+All entries of the logbook, in its order. "Planned test" (confirmatory) means the predictions were written and approved before the run; "early result" (exploratory) means they were not. "Mixed" means some records of the entry are confirmatory and some exploratory. Dates are plan → result. The entry files are in the logbook's `experiments/` folder.
 
 | Id | Dates | Question | Data | Status | Outcome in one line | Logbook file |
 |---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ The summary in the slide deck: on these two graphs, centrality anchors plus Proc
 | Run records | `results/runs/<run_id>/` (`record.json`, `ledger.json`, `stderr.log`, `diff.patch` if the tree was dirty); `results/runs/index.jsonl`; `results/runs/corrections.jsonl` | yes |
 | As-run analysis scripts and their outputs (G4 to G7) | `analysis/` (see `analysis/README.md`) | yes |
 | Record policy, proposal, Report 1 | `docs/experiment_logging_policy.md`, `docs/proposal.md`, `docs/Project_Report_1_Seed_Based_Seed_Free_.pdf` | yes |
-| Logbook (methods, state, one file per experiment, run log, record index) and slide deck | a separate private Overleaf git project, cloned into `overleaf_writeups/`, which this repo ignores; main file `main.tex`; start with `state.tex`; slides `slide_main.tex` | no |
+| Logbook (methods, state, one file per experiment, run log, record index) and slide deck | a separate private Overleaf git project, cloned into `overleaf_writeups/`, which this repo ignores; main file `main.tex`; start with `state.tex`; folders `methods/` (`meth_*.tex`), `experiments/` (`exp_*.tex`), `slides/` (`slide_main.tex`) and `reports/`; `state.tex`, `records.tex` and `references.tex` sit beside `main.tex` | no |
 | Run outputs, datasets, job logs, container image | the cluster working copy and `/data/mmyatmau/Graph-De-Anonymization/` (Section 7) | no |
 
 The logbook is built on Overleaf; it has never been compiled on the cluster (there is no TeX there).

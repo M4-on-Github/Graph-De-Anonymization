@@ -7,7 +7,7 @@ Paths inside the scripts are hardcoded to the original locations and must be edi
 - Repo root `/home/mmyatmau/Graph-De-Anonymization` (g4, g5, g6, `g7/analyze_g7.py`, `logs_update`, `records_index`, `tex_checks`, `submit`).
 - Job logs `/data/mmyatmau/Graph-De-Anonymization/logs` (`g7/analyze_g7.py`, and every `submit/*.sh`).
 - Session scratch folders `/tmp/claude-6016032/-home-mmyatmau-Graph-De-Anonymization/0c254aee-.../scratchpad` (`g7/check_tex.py`, `g7/prep/g7_an.py`, `g7/prep/g7_hep.py`, `g7/prep/gen1.py`) and `/tmp/claude-6016032/.../e651d36c-.../scratchpad/g5_analysis` (`g5/common.py`). These folders are temporary and no longer exist in a fresh checkout.
-- `/home/mmyatmau/Graph-De-Anonymization/overleaf_writeups/exp_G4.tex`, `exp_G5.tex`, `slide_main.tex` (the tex-editing and tex-checking scripts). That folder is not part of this repo checkout.
+- `/home/mmyatmau/Graph-De-Anonymization/overleaf_writeups/exp_G4.tex`, `exp_G5.tex`, `slide_main.tex` (the tex-editing and tex-checking scripts). That folder is not part of this repo checkout. Since 2026-12-08 the logbook files are in subfolders there (`experiments/exp_*.tex`, `methods/meth_*.tex`, `slides/slide_main.tex`), so these paths need the folder added.
 - Relative paths (`results/runs/...`, `runs/sweep_nominal/...`, `overleaf_writeups/exp_G7.tex`, `exp_G4.orig.tex`, `g5_part2.tex.txt`) assume the working directory was the repo root or the original scratch folder. `*.orig.tex` and `*.before_final.tex` inputs of the g4/g5 assemble scripts were not copied.
 
 ## Which inputs are in the repo
