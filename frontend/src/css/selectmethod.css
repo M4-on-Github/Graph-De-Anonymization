@@ -33,6 +33,7 @@
 .description {
     max-height: 70%;
     color: black;
+    font-size: 15px;
     width: 195px;
     height: 150px;
     background-color: white;
@@ -49,6 +50,11 @@
     border-style: solid;
     border-width: 1px;
     border-color: black;
+}
+
+.description p {
+    color: black;
+    text-align: center;   
 }
 
 .confirm-button {

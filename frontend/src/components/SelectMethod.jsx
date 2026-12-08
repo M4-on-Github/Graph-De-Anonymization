@@ -11,7 +11,7 @@ function SelectMethod({ onMethodSelect }) {
     {
       id: 1,
       name: 'Quickgraph',
-      description: 'PLACEHOLDER: Quickgraph method (saves computation). Note implemented'
+      description: 'Trade compute time for accuracy. Not yet implemented.'
     }
   ];
 
