@@ -44,10 +44,10 @@ function DescriptionPanel( {onGraphSelect} ) {
   };
 
  return (
-  <div className="graph-container">
+  <div className="network-page-container">
 
     {/* LEFT: Network Selection */}
-    <div className="network-dropdown">
+    <div className="network-page-dropdown">
       <h3>Available Networks</h3>
 
       <select
@@ -66,7 +66,7 @@ function DescriptionPanel( {onGraphSelect} ) {
     </div>
 
     {/* RIGHT: Selected Network Information */}
-    <div className="graph-dropdown">
+    <div className="network-page-graph-dropdown">
 
       {selectedDataset ? (
         <>

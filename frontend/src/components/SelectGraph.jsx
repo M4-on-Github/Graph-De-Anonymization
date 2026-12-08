@@ -44,7 +44,7 @@ function SelectGraph( {onGraphSelect} ) {
   };
 
   return (
-    <div className="graph-container">
+    <div className="graph-container-s">
       {/* Network dropdown */}
       <select
         value={selectedFilename}
@@ -61,7 +61,7 @@ function SelectGraph( {onGraphSelect} ) {
 
       {/* Display selected network */}
       {selectedDataset && (
-        <div className="graph-dropdown">
+        <div className="graph-dropdown-s">
           <h2>{selectedDataset.description || selectedFilename}</h2>
 
           {/* Network statistics */}
