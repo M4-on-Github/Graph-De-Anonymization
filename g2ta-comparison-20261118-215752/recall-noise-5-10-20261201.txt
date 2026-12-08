@@ -1,0 +1,10 @@
+5000 directed HepTH nodes; seed 6767; PYTHONHASHSEED=1; 1000 known links; 3000 test; overlap weight 0.5 fixed from 1% validation
+noise 0.01 replaced 967
+weight 0 correct 2447 of 3000 precision and recall 81.57%
+weight 0.5 correct 2938 of 3000 precision and recall 97.93%
+noise 0.05 replaced 4836
+weight 0 correct 1048 of 3000 precision and recall 34.93%
+weight 0.5 correct 2843 of 3000 precision and recall 94.77%
+noise 0.1 replaced 9672
+weight 0 correct 432 of 3000 precision and recall 14.40%
+weight 0.5 correct 2743 of 3000 precision and recall 91.43%

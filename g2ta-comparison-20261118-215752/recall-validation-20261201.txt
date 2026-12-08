@@ -1,0 +1,29 @@
+5000 nodes; seed 6767; PYTHONHASHSEED=1; 1000 calibration, 1000 validation, 3000 test; separate candidate pools
+noise 0
+max sampled KDE interpolation error 3.481521844150848e-07
+validation 0 (1.0, 0.993, 993, 993)
+validation 0.001 (1.0, 0.954, 954, 954)
+validation 0.002 (1.0, 0.921, 921, 921)
+validation 0.005 (1.0, 0.858, 858, 858)
+validation 0.01 (1.0, 0.792, 792, 792)
+validation 0.02 (1.0, 0.654, 654, 654)
+validation 0.03 (1.0, 0.566, 566, 566)
+validation 0.05 (1.0, 0.41, 410, 410)
+validation 0.075 (1.0, 0.292, 292, 292)
+validation 0.1 (1.0, 0.205, 205, 205)
+test baseline 0.1 (1.0, 0.11933333333333333, 358, 358)
+test selected 0 (1.0, 0.9923333333333333, 2977, 2977)
+noise 0.01
+max sampled KDE interpolation error 3.7169998599040355e-06
+validation 0 (0.7994791666666666, 0.614, 614, 768)
+validation 0.001 (0.8137651821862348, 0.603, 603, 741)
+validation 0.002 (0.8277777777777777, 0.596, 596, 720)
+validation 0.005 (0.8475336322869955, 0.567, 567, 669)
+validation 0.01 (0.8717948717948718, 0.51, 510, 585)
+validation 0.02 (0.9069767441860465, 0.429, 429, 473)
+validation 0.03 (0.9298701298701298, 0.358, 358, 385)
+validation 0.05 (0.9501779359430605, 0.267, 267, 281)
+validation 0.075 (0.9619565217391305, 0.177, 177, 184)
+validation 0.1 (0.9662162162162162, 0.143, 143, 148)
+test baseline 0.1 (0.9209302325581395, 0.066, 198, 215)
+test selected 0.01 (0.8259286234522942, 0.378, 1134, 1373)

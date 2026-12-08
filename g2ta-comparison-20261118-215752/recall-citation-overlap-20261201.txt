@@ -1,0 +1,14 @@
+5000 directed HepTH papers, 1% edge replacement, seed 6767, PYTHONHASHSEED=1, same validation/test split
+validation weight 0: correct 886/1000
+validation weight 0.05: correct 967/1000
+validation weight 0.1: correct 980/1000
+validation weight 0.25: correct 997/1000
+validation weight 0.5: correct 1000/1000
+validation weight 1: correct 1000/1000
+validation weight 2: correct 1000/1000
+validation weight 4: correct 1000/1000
+validation weight 8: correct 1000/1000
+validation weight 16: correct 1000/1000
+selected weight 0.5
+test scaled L1 baseline: correct 2447/3000, precision and recall 81.57%
+test calibration citation overlap + scaled L1: correct 2938/3000, precision and recall 97.93%

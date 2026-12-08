@@ -1,0 +1,9 @@
+Seed 6767, 1000 known pairs, 3000 test papers
+Noise 0%, replaced 0, citation weight 0, TP=2991, FP=9, FN=9, TN=8996991, precision=99.70%, recall=99.70%
+Noise 0%, replaced 0, citation weight 0.5, TP=2994, FP=6, FN=6, TN=8996994, precision=99.80%, recall=99.80%
+Noise 1%, replaced 967, citation weight 0, TP=2442, FP=558, FN=558, TN=8996442, precision=81.40%, recall=81.40%
+Noise 1%, replaced 967, citation weight 0.5, TP=2945, FP=55, FN=55, TN=8996945, precision=98.17%, recall=98.17%
+Noise 5%, replaced 4,836, citation weight 0, TP=1042, FP=1958, FN=1958, TN=8995042, precision=34.73%, recall=34.73%
+Noise 5%, replaced 4,836, citation weight 0.5, TP=2840, FP=160, FN=160, TN=8996840, precision=94.67%, recall=94.67%
+Noise 10%, replaced 9,672, citation weight 0, TP=434, FP=2566, FN=2566, TN=8994434, precision=14.47%, recall=14.47%
+Noise 10%, replaced 9,672, citation weight 0.5, TP=2751, FP=249, FN=249, TN=8996751, precision=91.70%, recall=91.70%
