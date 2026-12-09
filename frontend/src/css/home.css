@@ -1,0 +1,38 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.home-continer h1 {
+  place-items: center;
+  font-size: 40px;
+  line-height: 1.2;
+
+  margin: 20px auto;
+
+  width: fit-content;
+  height: auto;
+
+  padding: 5px 8px;
+
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+
+  color: white;
+  background: linear-gradient(to left, var(--right-graph-color-75), var(--left-graph-color-75)) 
+}
+
+.home-logo {
+  width: 300px;
+  height: auto;
+  display: block;
+  border: 1px;
+  border-color: #ccc;
+  border-radius: 8px;
+  margin: 20px auto;
+}
