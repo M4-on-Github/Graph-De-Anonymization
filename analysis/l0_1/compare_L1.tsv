@@ -1,0 +1,4 @@
+method	L1_line	L1_chi	this_entry_chi	max_abs_diff
+composite_centrality	exp_L1.tex:134	0.961 0.937 0.9 0.842 0.756 0.606	0.9606 0.9373 0.8995 0.8419 0.7561 0.6059	0.0005
+structural_fingerprint	exp_L1.tex:146	0.957 0.878 0.001 0.001 0.0 0.0	0.9568 0.8784 0.0007 0.0006 0.0003 0.0003	0.0004
+isorank	exp_L1.tex:148	0.0 0.0 0.0 0.0 0.0 0.0	0.0 0.0 0.0 0.0 0.0 0.0	0.0

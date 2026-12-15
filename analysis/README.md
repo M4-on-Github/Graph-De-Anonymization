@@ -126,4 +126,31 @@ Shell scripts that submitted the SLURM jobs (they need the repo's `scripts/moes-
 | `submit_g4_s3.sh`, `.log` | G4 stage 3: A then B at beta 0.8 (jobs 68799, 68800) |
 | `submit_g5_s3x.sh`, `.log` | G5 stage 3 extension: rows C12, C2, C4, C6 on gplus beta 0.5 (jobs 69136, 69137) |
 
+## l0/, l0_1/, l1_2/ (entries logged after the fact, 2026-12-15)
+
+Each folder has the script that extracts every number of one logbook entry from the files that still exist, the extracted values, and a static check of the entry's LaTeX. The entries are `experiments/exp_L0.tex`, `exp_L0_1.tex` and `exp_L1_2.tex` of the logbook.
+
+| file | what it does | reads | writes |
+|---|---|---|---|
+| `l0/extract_l0.py` | Numbers of entry L0 (Adv-GD development runs before the record policy) | `src/adv_gd/adv_gd_protocol.md` (working tree and three commits), the two `backfill_*` records, `index.jsonl`, `src/beta_noise_generator/perturbation_protocol.md`, `docs/experiment_logging_policy.md`, the logbook, `l0/sacct_before_20261008.psv` | `l0/l0_facts.tsv` |
+| `l0/sacct_before_20261008.psv` | Scheduler history before 2026-10-08; jobs of other projects are named `other_project` | - | - |
+| `l0_1/extract_l0_1.py` | Numbers of entry L0.1 (first cluster runs of 2026-10-08) | job logs `gda_sb_49921_*`, `gda_sf_*`, `adv_gd_*_5013*`, `baseline_*`, `build_gda_*` and the two `report1_*` manifests in `/data/mmyatmau/Graph-De-Anonymization/logs`, `l0_1/sacct_l0_1.psv`, the six `20261008*` records | the `.tsv` files, `summary.json`, `tex_rows.txt` in `l0_1/` |
+| `l0_1/sacct_exitcodes_49921.psv` | Exit codes of the 144 tasks of job 49921, read from the scheduler on 2026-12-15 | - | - |
+| `l1_2/extract_l1_2.py` | Numbers of entry L1.2 (review check jobs of 2026-10-18) | `/data/mmyatmau/Graph-De-Anonymization/review_scratch_20261018/` (scripts, logs, snapshots), `l1_2/sacct_rows.psv`, one record, and a session transcript that holds the only copy of the output of job 52839 | `l1_2/l1_2_numbers.tsv` |
+| `*/check_tex.py`, `l1_2/check_numbers.py` | Static checks of the entry file: braces, environments, table columns, and that each number is in the extracted values | the entry `.tex`, the extracted values | stdout |
+
+The job logs, the review scratch folder and the session transcript are not in the repo, so these scripts rerun only on the cluster while those files exist. The extracted values in each folder are the lasting copy.
+
+## logbook_audit/
+
+The audit of 2026-12-15 that looked for runs with no logbook entry.
+
+| file | what it does | reads | writes |
+|---|---|---|---|
+| `sacct_project.psv` | This project's rows of the scheduler history since 2026-09-01, read on 2026-12-15 (local times) | - | - |
+| `jobs_vs_logbook.py` | Lists every project job and whether the logbook names its id | `sacct_project.psv`, the logbook `.tex` files | `jobs_table.tsv` |
+| `logs_to_records.py` | Maps run records to jobs through the run ids printed in the job logs | the job logs, `results/runs/index.jsonl`, `jobs_table.tsv` | `job_records.tsv` |
+
+Result on 2026-12-15 after the logbook update: 151 project jobs, all named in the logbook; 3,604 of the 3,683 records appear in a kept job log.
+
 Not copied: slide-building and tex-editing scripts (`slides2/`, `ed/edit.py`, `pass/edit.py`), `.tex` drafts, `.orig` files, `.pkl`, `__pycache__`.

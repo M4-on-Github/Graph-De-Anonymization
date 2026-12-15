@@ -46,12 +46,15 @@ The paper's FB graph was never found, so Google+ was uploaded in its place on 20
 
 ## 4. Experiments
 
-All entries of the logbook, in its order. "Planned test" (confirmatory) means the predictions were written and approved before the run; "early result" (exploratory) means they were not. "Mixed" means some records of the entry are confirmatory and some exploratory. Dates are plan → result. The entry files are in the logbook's `experiments/` folder.
+All entries of the logbook, in its order. "Planned test" (confirmatory) means the predictions were written and approved before the run; "early result" (exploratory) means they were not. "Mixed" means some records of the entry are confirmatory and some exploratory. "Logged after the fact" means the entry was written on 2026-12-15 from job logs and documents, after an audit of the job history found runs with no entry. Dates are plan → result. The entry files are in the logbook's `experiments/` folder.
 
 | Id | Dates | Question | Data | Status | Outcome in one line | Logbook file |
 |---|---|---|---|---|---|---|
+| L0 | by 2026-10-07, logged 2026-12-15 | What Adv-GD gave on HepTh during development, before runs wrote records | HepTh | exploratory, logged after the fact | χ 0.9131 at β 0.1 against the paper's about 0.97; the alignment step lands in one of two modes per restart; raw outputs not kept | `exp_L0.tex` |
+| L0.1 | 2026-10-08, logged 2026-12-15 | First cluster runs: the course baseline grid and the first Adv-GD suite | HepTh, another noise model | exploratory, logged after the fact | Seed-based grid (144 cells) and seed-free grid (30 cells) ran; 2 of 24 Adv-GD cells finished, the others stopped with a CUDA error; no cluster run record survives | `exp_L0_1.tex` |
 | L1 | → 2026-10-12 | First Adv-GD rebuild against seed-free baselines | HepTh, another noise model | exploratory | Adv-GD and Centrality only decline slowly with noise; every other baseline collapses in one step | `exp_L1.tex` |
 | L1.1 | 2026-10-18 → 2026-10-22 | The same with the paper's noise model, a fixed IsoRank, and repeats | HepTh | mixed | Our Adv-GD anchor precision is below the paper's at all five β | `exp_L1_1.tex` |
+| L1.2 | 2026-10-18, logged 2026-12-15 | Did the IsoRank fix and the embedding-cache fix do what they claim? | HepTh, another noise model | exploratory, logged after the fact | Fixed IsoRank χ 0.9302 to 0.6835 on four pairs, about 0.001 on two; the fixed cache code gave one shared embedding across three nodes in one CPU run; the sparse product on the RTX 6000 Ada was not repeatable; no run record | `exp_L1_2.tex` |
 | L2 | 2026-10-18 → 2026-10-22 | What L1 shows and what to run next | HepTh, β 0 | design | Some alignment is needed; the adversarial step was not shown to be needed; a GAE retrain does not reproduce | `exp_L2.tex` |
 | E0 | 2026-10-22 (approved 2026-10-28) → 2026-10-29 | Does the course's Report 1 baseline give its 88.88%? | Report 1 pair | mixed | 88.73% to 88.97% over five hash seeds (median 88.82%); 3 of 5 predictions pass | `exp_E0.tex` |
 | E1 | 2026-10-22 (approved 2026-10-28) → 2026-10-29 | Is Adv-GD's anchor precision below the paper's at every β, on three pairs? | HepTh, β 0.1, 0.2, 0.5 | confirmatory | Yes at all three; one prediction (the expected range at β 0.1) fails | `exp_E1.tex` |

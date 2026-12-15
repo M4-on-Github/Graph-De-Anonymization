@@ -1,0 +1,17 @@
+job	field	value	source
+49915	sif	/data/mmyatmau/graph_deanon.sif	build_gda_49915.out:6
+49915	hash	6711a8445255b8f5946cc54054fb71f88f5aed4f1cfb3bb4d4324003f82bbf70	build_gda_49915.out:414
+49915	pip	--no-cache-dir networkx==3.7 numpy==2.5.3 matplotlib==3.11.2 torch==2.14.1	build_gda_49915.out:246
+49915	pkg networkx	3.7	build_gda_49915.out:400
+49915	pkg numpy	2.5.3	build_gda_49915.out:401
+49915	pkg matplotlib	3.11.2	build_gda_49915.out:402
+49915	pkg torch	2.14.1+cu130	build_gda_49915.out:403
+49985	sif	/data/mmyatmau/Graph-De-Anonymization/graph_deanon.sif	build_gda_49985.out:6
+49985	hash	7b81e2c79fb93faf8798c9aff1cf1d417cf6e8e3e4eed5f0b6952419d879b915	build_gda_49985.out:387
+49985	pkg networkx	3.7	build_gda_49985.out:377
+49985	pkg numpy	2.5.3	build_gda_49985.out:378
+49985	pkg scipy	1.18.1	build_gda_49985.out:379
+49985	pkg matplotlib	3.11.2	build_gda_49985.out:380
+49985	pkg torch	2.14.1+cu130	build_gda_49985.out:381
+49985	pip	--no-cache-dir networkx==3.7 numpy==2.5.3 scipy matplotlib==3.11.2 torch==2.14.1	build_gda_49985.err:22
+49917	error	/var/spool/slurmd/job49917/slurm_script: line 25: /var/spool/slurmd/job49917/common.sh: No such file or directory	gda_generate_49917.err:1

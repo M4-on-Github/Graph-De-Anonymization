@@ -1,0 +1,14 @@
+commit	author_date_local	author_date_utc	subject
+26e58ba3	2026-10-06T19:28:12-04:00	2026-10-06 23:28:12	fix(seed_free): Repair mode 1 import and make generated pairs loadable
+4b950cb1	2026-10-07T23:31:20-04:00	2026-10-08 03:31:20	feat(adv-gd): Add the Adv-GD reimplementation and a run-record policy
+cbc2ae7e	2026-10-07T23:31:55-04:00	2026-10-08 03:31:55	feat(adv-gd): Add the beta x seed sweep driver
+89650468	2026-10-08T00:40:28-04:00	2026-10-08 04:40:28	feat(scripts): Add Report 1 reimplementation cluster pipeline
+0369ca4b	2026-10-08T00:48:41-04:00	2026-10-08 04:48:41	fix(scripts): Source common.sh via SLURM_SUBMIT_DIR under sbatch
+bd938912	2026-10-08T01:18:23-04:00	2026-10-08 05:18:23	fix(scripts): Pin scipy in the container, missing dependency for pagerank
+f779dfbb	2026-10-08T01:44:43-04:00	2026-10-08 05:44:43	fix(scripts): Stage the container image to node-local tmpfs before exec
+9ba649a5	2026-10-08T02:01:58-04:00	2026-10-08 06:01:58	feat(adv-gd): Add skip_adversarial ablation (identity-start ablation)
+180b0ddd	2026-10-08T02:02:07-04:00	2026-10-08 06:02:07	feat(baselines): Add structural-fingerprint and IsoRank classic baselines
+67e18e17	2026-10-08T02:08:43-04:00	2026-10-08 06:08:43	feat(scripts): Add Adv-GD suite cluster pipeline
+b8ff6656	2026-10-08T03:07:49-04:00	2026-10-08 07:07:49	feat(baselines): Add centrality rank-match and composite-centrality baselines
+e81419e0	2026-10-08T09:55:36-04:00	2026-10-08 13:55:36	fix(baselines): Select centrality_rank anchors by rank, not node id
+dcedd7d3	2026-10-08T09:55:43-04:00	2026-10-08 13:55:43	fix(scripts): Exclude incompatible 1080Ti node from Adv-GD GPU jobs

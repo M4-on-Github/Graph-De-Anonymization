@@ -1,0 +1,25 @@
+job	pair_dir	matchable	edges_a	edges_u	overlap	overlap_predicted	source
+49920	runs/report1_divergence/cit-HepTh_b00_s0	27,769	352,285	352,285	1.0000	1.0000	gda_generate_49920.out:15
+49920	runs/report1_divergence/cit-HepTh_b00_s1	27,769	352,285	352,285	1.0000	1.0000	gda_generate_49920.out:17
+49920	runs/report1_divergence/cit-HepTh_b00_s2	27,769	352,285	352,285	1.0000	1.0000	gda_generate_49920.out:19
+49920	runs/report1_divergence/cit-HepTh_b05_s0	27,605	334,228	333,977	0.8994	0.9000	gda_generate_49920.out:21
+49920	runs/report1_divergence/cit-HepTh_b05_s1	27,614	334,220	334,340	0.9003	0.9000	gda_generate_49920.out:23
+49920	runs/report1_divergence/cit-HepTh_b05_s2	27,580	334,144	334,086	0.8995	0.9000	gda_generate_49920.out:25
+49920	runs/report1_divergence/cit-HepTh_b11_s0	27,426	314,961	314,766	0.7985	0.8000	gda_generate_49920.out:27
+49920	runs/report1_divergence/cit-HepTh_b11_s1	27,448	315,248	315,286	0.8007	0.8000	gda_generate_49920.out:29
+49920	runs/report1_divergence/cit-HepTh_b11_s2	27,407	315,314	315,085	0.8002	0.8000	gda_generate_49920.out:31
+49920	runs/report1_divergence/cit-HepTh_b16_s0	27,233	294,570	294,487	0.6985	0.7000	gda_generate_49920.out:33
+49920	runs/report1_divergence/cit-HepTh_b16_s1	27,237	295,131	295,032	0.7015	0.7000	gda_generate_49920.out:35
+49920	runs/report1_divergence/cit-HepTh_b16_s2	27,194	295,196	294,695	0.7003	0.7000	gda_generate_49920.out:37
+49920	runs/report1_divergence/cit-HepTh_b23_s0	26,983	272,627	272,597	0.5987	0.6000	gda_generate_49920.out:39
+49920	runs/report1_divergence/cit-HepTh_b23_s1	26,966	273,243	273,298	0.6016	0.6000	gda_generate_49920.out:41
+49920	runs/report1_divergence/cit-HepTh_b23_s2	26,961	273,457	272,843	0.6007	0.6000	gda_generate_49920.out:43
+49920	runs/report1_divergence/cit-HepTh_b29_s0	26,698	249,021	248,998	0.4995	0.5000	gda_generate_49920.out:45
+49920	runs/report1_divergence/cit-HepTh_b29_s1	26,693	249,234	249,449	0.5010	0.5000	gda_generate_49920.out:47
+49920	runs/report1_divergence/cit-HepTh_b29_s2	26,675	249,310	249,159	0.4998	0.5000	gda_generate_49920.out:49
+50138	runs/sweep_divergence/cit-HepTh_b00_s0	27,769	352,285	352,285	1.0000	1.0000	adv_gd_gen_20261008T060850Z.out:15
+50138	runs/sweep_divergence/cit-HepTh_b05_s0					existing pair reused	adv_gd_gen_20261008T060850Z.out:17
+50138	runs/sweep_divergence/cit-HepTh_b11_s0	27,426	314,961	314,766	0.7985	0.8000	adv_gd_gen_20261008T060850Z.out:21
+50138	runs/sweep_divergence/cit-HepTh_b16_s0	27,233	294,570	294,487	0.6985	0.7000	adv_gd_gen_20261008T060850Z.out:26
+50138	runs/sweep_divergence/cit-HepTh_b23_s0	26,983	272,627	272,597	0.5987	0.6000	adv_gd_gen_20261008T060850Z.out:31
+50138	runs/sweep_divergence/cit-HepTh_b29_s0	26,698	249,021	248,998	0.4995	0.5000	adv_gd_gen_20261008T060850Z.out:36

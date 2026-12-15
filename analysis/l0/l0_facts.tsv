@@ -1,0 +1,300 @@
+id	value	source	line	note
+gae.200.auc	0.988	src/adv_gd/adv_gd_protocol.md	285	reconstruction AUC
+gae.200.ceiling	394/478	src/adv_gd/adv_gd_protocol.md	285	ceiling anchors correct/found
+gae.200.ceiling_prec	0.824	src/adv_gd/adv_gd_protocol.md	285	ceiling precision
+gae.200.rank1	0.103	src/adv_gd/adv_gd_protocol.md	285	supervised rank-1 over all matchable nodes
+gae.600.auc	0.996	src/adv_gd/adv_gd_protocol.md	286	reconstruction AUC
+gae.600.ceiling	823/848	src/adv_gd/adv_gd_protocol.md	286	ceiling anchors correct/found
+gae.600.ceiling_prec	0.971	src/adv_gd/adv_gd_protocol.md	286	ceiling precision
+gae.600.rank1	0.420	src/adv_gd/adv_gd_protocol.md	286	supervised rank-1 over all matchable nodes
+gae.matchable	27,444	src/adv_gd/adv_gd_protocol.md	283	denominator of rank-1
+gae.200.loss_g1	0.4059	src/adv_gd/adv_gd_protocol.md	296	GAE loss at 200 epochs, other graph still falling
+gae.600.loss	0.3847/0.3849	src/adv_gd/adv_gd_protocol.md	297	GAE losses of the two graphs at 600 epochs
+gae.200.unsup_s0	342/472	src/adv_gd/adv_gd_protocol.md	310	unsupervised anchors, seed 0, 200 epochs
+gae.600.unsup_s0	7/282	src/adv_gd/adv_gd_protocol.md	311	unsupervised anchors, seed 0, 600 epochs
+gae.200.unsup_share	87%	src/adv_gd/adv_gd_protocol.md	329	342/472 against the 394/478 ceiling
+seed.0.anchors	7/282	src/adv_gd/adv_gd_protocol.md	349	anchors correct/found
+seed.0.prec	0.025	src/adv_gd/adv_gd_protocol.md	349	anchor precision
+seed.0.cos	0.845	src/adv_gd/adv_gd_protocol.md	349	mean match cosine
+seed.1.anchors	0/257	src/adv_gd/adv_gd_protocol.md	350	anchors correct/found
+seed.1.prec	0.000	src/adv_gd/adv_gd_protocol.md	350	anchor precision
+seed.1.cos	0.824	src/adv_gd/adv_gd_protocol.md	350	mean match cosine
+seed.2.anchors	832/857	src/adv_gd/adv_gd_protocol.md	351	anchors correct/found
+seed.2.prec	0.971	src/adv_gd/adv_gd_protocol.md	351	anchor precision
+seed.2.cos	0.958	src/adv_gd/adv_gd_protocol.md	351	mean match cosine
+seed.3.anchors	829/854	src/adv_gd/adv_gd_protocol.md	352	anchors correct/found
+seed.3.prec	0.971	src/adv_gd/adv_gd_protocol.md	352	anchor precision
+seed.3.cos	0.959	src/adv_gd/adv_gd_protocol.md	352	mean match cosine
+phase2.sumW	equal to all printed digits	src/adv_gd/adv_gd_protocol.md	343	two Phase-2 runs at seed 0, same cached embedding
+grid.none.good	2/4	src/adv_gd/adv_gd_protocol.md	369	seeds reaching a good alignment
+grid.none.best	0.971	src/adv_gd/adv_gd_protocol.md	369	best precision
+grid.none.pick	0.971	src/adv_gd/adv_gd_protocol.md	369	precision of the mean-cosine pick
+grid.renorm.good	2/4	src/adv_gd/adv_gd_protocol.md	370	seeds reaching a good alignment
+grid.renorm.best	0.976	src/adv_gd/adv_gd_protocol.md	370	best precision
+grid.renorm.pick	0.976	src/adv_gd/adv_gd_protocol.md	370	precision of the mean-cosine pick
+grid.center_renorm.good	0/4	src/adv_gd/adv_gd_protocol.md	371	seeds reaching a good alignment
+grid.center_renorm.best	0.190	src/adv_gd/adv_gd_protocol.md	371	best precision
+grid.center_renorm.pick	0.190	src/adv_gd/adv_gd_protocol.md	371	precision of the mean-cosine pick
+grid.runs	12	src/adv_gd/adv_gd_protocol.md	364	three modes by four seeds
+grid.center_3x	0/246	src/adv_gd/adv_gd_protocol.md	405	center_renorm, three times the adversarial budget
+grid.early_runs	3	src/adv_gd/adv_gd_protocol.md	397	earlier seed-0-only comparison, numbers not given
+b05.restart_cos	0.8296,0.9557,0.9554,0.8405	src/adv_gd/adv_gd_protocol.md	385	mean cosine of restarts 0-3
+b05.selected_found	859	src/adv_gd/adv_gd_protocol.md	387	anchors found by the selected restart
+b05.overlap_pct	90%	src/adv_gd/adv_gd_protocol.md	384	edge overlap of b05_s0 as written
+b10.overlap_pct	81%	src/adv_gd/adv_gd_protocol.md	385	edge overlap of b10_s0 as written
+b05.selected_cos	0.9557	src/adv_gd/adv_gd_protocol.md	566	mean cosine of the selected restart
+cmp.ours.anchors	829/854	src/adv_gd/adv_gd_protocol.md	473	ours
+cmp.paper.anchors	753/755	src/adv_gd/adv_gd_protocol.md	473	paper Table 2, beta 0.1
+cmp.ours.prec	0.971	src/adv_gd/adv_gd_protocol.md	474	ours
+cmp.paper.prec	0.997	src/adv_gd/adv_gd_protocol.md	474	paper
+cmp.matchable	27,444	src/adv_gd/adv_gd_protocol.md	475	denominator of chi
+cmp.ours.chi	0.913	src/adv_gd/adv_gd_protocol.md	475	ours
+cmp.paper.chi	~0.97	src/adv_gd/adv_gd_protocol.md	475	paper, read off Fig. 3(b)
+cmp.mapped	25,727	src/adv_gd/adv_gd_protocol.md	476	mapped
+cmp.ours.gamma	0.974	src/adv_gd/adv_gd_protocol.md	476	ours
+cmp.stage0	8,301	src/adv_gd/adv_gd_protocol.md	479	mapped after the restricted stage, five sweeps
+cmp.stage1	17,452	src/adv_gd/adv_gd_protocol.md	480	added after lifting the restriction, eight sweeps
+cmp.stage_sum	25,753	src/adv_gd/adv_gd_protocol.md	481	sum of the two stage counts as written
+cmp.stage_sum_check	25753	computed		8,301 + 17,452 recomputed by this script
+perfect.n	854	src/adv_gd/adv_gd_protocol.md	495	true images of the top-degree nodes
+perfect.all.0.5.mapped	25,782	src/adv_gd/adv_gd_protocol.md	500	sigma support, theta = all.0.5
+perfect.all.0.5.correct	25,125	src/adv_gd/adv_gd_protocol.md	500	sigma support, theta = all.0.5
+perfect.all.0.5.chi	0.9155	src/adv_gd/adv_gd_protocol.md	500	sigma support, theta = all.0.5
+perfect.all.0.5.gamma	0.9745	src/adv_gd/adv_gd_protocol.md	500	sigma support, theta = all.0.5
+perfect.all.1.0.mapped	25,777	src/adv_gd/adv_gd_protocol.md	501	sigma support, theta = all.1.0
+perfect.all.1.0.correct	25,145	src/adv_gd/adv_gd_protocol.md	501	sigma support, theta = all.1.0
+perfect.all.1.0.chi	0.9162	src/adv_gd/adv_gd_protocol.md	501	sigma support, theta = all.1.0
+perfect.all.1.0.gamma	0.9755	src/adv_gd/adv_gd_protocol.md	501	sigma support, theta = all.1.0
+perfect.nonzero.0.5.mapped	24,321	src/adv_gd/adv_gd_protocol.md	502	sigma support, theta = nonzero.0.5
+perfect.nonzero.0.5.correct	23,992	src/adv_gd/adv_gd_protocol.md	502	sigma support, theta = nonzero.0.5
+perfect.nonzero.0.5.chi	0.8742	src/adv_gd/adv_gd_protocol.md	502	sigma support, theta = nonzero.0.5
+perfect.nonzero.0.5.gamma	0.9865	src/adv_gd/adv_gd_protocol.md	502	sigma support, theta = nonzero.0.5
+perfect.gain	0.002	src/adv_gd/adv_gd_protocol.md	505	chi gain of perfect anchors over the pipeline, as written
+bp.beta	0.0513	src/adv_gd/adv_gd_protocol.md	534	beta' of the pair
+bp.b10.overlap	0.81	src/adv_gd/adv_gd_protocol.md	540	edge overlap
+bp.b10.anchors	829/854	src/adv_gd/adv_gd_protocol.md	540	anchors correct/found
+bp.b10.prec	0.971	src/adv_gd/adv_gd_protocol.md	540	anchor precision
+bp.b10.chi	0.913	src/adv_gd/adv_gd_protocol.md	540	chi
+bp.b10.gamma	0.974	src/adv_gd/adv_gd_protocol.md	540	gamma
+bp.b05.overlap	0.90	src/adv_gd/adv_gd_protocol.md	541	edge overlap
+bp.b05.anchors	846/859	src/adv_gd/adv_gd_protocol.md	541	anchors correct/found
+bp.b05.prec	0.985	src/adv_gd/adv_gd_protocol.md	541	anchor precision
+bp.b05.chi	0.943	src/adv_gd/adv_gd_protocol.md	541	chi
+bp.b05.gamma	0.990	src/adv_gd/adv_gd_protocol.md	541	gamma
+bp.b05.seconds	6,284	src/adv_gd/adv_gd_protocol.md	571	wall time of the b05_s0 run as written now
+cost.cell_s	6,284	src/adv_gd/adv_gd_protocol.md	253	one four-restart cell on the RTX 5070
+cost.run_h	1.7	src/adv_gd/adv_gd_protocol.md	250	a full four-restart run on an RTX 5070
+phipsi.rejected	26,748	src/adv_gd/adv_gd_protocol.md	589	unmapped nodes rejected by the buggy run
+phipsi.old	50/800	src/adv_gd/adv_gd_protocol.md	594	self-test on the old code
+phipsi.new	800/800	src/adv_gd/adv_gd_protocol.md	595	self-test on the fixed code
+hash.pairs	25,782	src/adv_gd/adv_gd_protocol.md	437	mapping size of the hash-seed check
+hash.seeds	0,1,12345	src/adv_gd/adv_gd_protocol.md	438	PYTHONHASHSEED values; chi equal to six decimals
+records.pre_policy	two	src/adv_gd/adv_gd_protocol.md	457	pre-policy figures with a record
+phipsi.graph	gnm(800, 6000, seed 11)	4b950cb1:src/adv_gd/propagation.py	192	self-test graph
+phipsi.anchors	50	4b950cb1:src/adv_gd/propagation.py	204	self-test anchors
+phipsi.theta	0.5	4b950cb1:src/adv_gd/propagation.py	207	self-test theta
+git.4b950cb1.date	2026-10-07 23:31:20 -0400	git log		feat(adv-gd): Add the Adv-GD reimplementation and a run-record policy
+git.cbc2ae7e.date	2026-10-07 23:31:55 -0400	git log		feat(adv-gd): Add the beta x seed sweep driver
+git.7ee83149.date	2026-10-22 02:41:19 -0400	git log		docs: fact-check docs, docstrings and help text against code and records
+git.4b950cb1.msg_runs	Of roughly twenty-five scored runs over two days, two survive	git log 4b950cb1		commit message
+git.generator_added	fbf6bc09 2026-10-06 11:36:11 -0400	git log		first commit of the pair generator
+v1.cmp.ours.anchors	830/854	4b950cb1:src/adv_gd/adv_gd_protocol.md	352	first version
+v1.cmp.ours.prec	0.972	4b950cb1:src/adv_gd/adv_gd_protocol.md	353	first version
+v1.bp.b05.seconds	6,511	4b950cb1:src/adv_gd/adv_gd_protocol.md	435	first version
+v2.cost.cell_s	6,511	cbc2ae7e:src/adv_gd/adv_gd_protocol.md	231	sweep section as added
+v2.cost.run_h	1.8	cbc2ae7e:src/adv_gd/adv_gd_protocol.md	228	sweep section as added
+v1.gae_repro	bit-reproducible at a fixed seed	4b950cb1:src/adv_gd/adv_gd_protocol.md	308	first version; corrected 2026-10-22
+v3.cmp.ours.anchors	829/854	7ee83149:src/adv_gd/adv_gd_protocol.md	465	after the fact-check
+v1.has[394/478]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	179	present in the first version
+v1.has[823/848]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	180	present in the first version
+v1.has[342/472]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	204	present in the first version
+v1.has[7/282]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	205	present in the first version
+v1.has[832/857]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	244	present in the first version
+v1.has[0.190]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	264	present in the first version
+v1.has[0/246]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	296	present in the first version
+v1.has[0.9162]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	378	present in the first version
+v1.has[0.8296, 0.9557]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	276	present in the first version
+v1.has[8,301]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	358	present in the first version
+v1.has[17,452]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	359	present in the first version
+v1.has[846/859]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	405	present in the first version
+v1.has[50/800]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	457	present in the first version
+v1.has[800/800]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	458	present in the first version
+v1.has[12345]	yes	4b950cb1:src/adv_gd/adv_gd_protocol.md	322	present in the first version
+rec.b10.backfilled	True	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	3	
+rec.b10.status	exploratory	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	5	
+rec.b10.status_exit	ok	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	154	
+rec.b10.beta	0.1	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	13	
+rec.b10.seed	0	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	12	
+rec.b10.gae_epochs	None	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	31	
+rec.b10.theta	0.5	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	32	
+rec.b10.eccen_support	all	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	33	
+rec.b10.n_restarts	4	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	29	
+rec.b10.selection	mean_match_cosine	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	35	
+rec.b10.selected_seed	3	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	36	
+rec.b10.seconds	182.4	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	153	
+rec.b10.matchable_nodes	27444	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	91	
+rec.b10.pair_dir	runs\cit-HepTh_b10_s0	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	116	
+rec.b10.started_utc	None	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	8	
+rec.b10.git	None	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	10	
+rec.b10.env	None	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	11	
+rec.b10.argv	None	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	9	
+rec.b10.normalize	none	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	28	
+rec.b10.note	Backfilled from <pair>/adv_gd_result.json after the logging policy was introduced. git state, environment and argv at the time of the run are unknown and recorded as null; input digests were taken at backfill time, not at run time. Metrics are as the driver saved them. This is a salvaged result, not a reproducible record.	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	6	
+rec.b10.record_incomplete	git,env,argv,started_utc	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	155	
+rec.b10.outputs	0	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	139	number of output files recorded
+rec.b10.metrics.anchor_precision	0.9707259953161592	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	145	
+rec.b10.metrics.anchors_correct	829	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	144	
+rec.b10.metrics.anchors_found	854	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	143	
+rec.b10.metrics.auc_g1	0.9957519075	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	141	
+rec.b10.metrics.auc_g2	0.99547338	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	142	
+rec.b10.metrics.chi	0.9130957586357674	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	150	
+rec.b10.metrics.correct	25059	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	149	
+rec.b10.metrics.gamma	0.9740350604423369	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	151	
+rec.b10.metrics.mapped	25727	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	148	
+rec.b10.metrics.paper_correct	753	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	146	
+rec.b10.metrics.paper_found	755	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	147	
+rec.b10.pair_stats.overlap_ratio	0.8085867976212442	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		pair_stats
+rec.b10.pair_stats.shared_edges	284853	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		pair_stats
+rec.b10.pair_stats.edges_a	316950	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		pair_stats
+rec.b10.pair_stats.edges_u	316696	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		pair_stats
+rec.b10.pair_stats.beta	0.1	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		pair_stats
+rec.b10.restart0	282 anchors, cos 0.8451	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	37	
+rec.b10.restart1	257 anchors, cos 0.8238	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	37	
+rec.b10.restart2	857 anchors, cos 0.9583	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	37	
+rec.b10.restart3	854 anchors, cos 0.9588	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json	37	
+rec.b10.g1_sha	cfc462e1	results/runs/backfill_cit-HepTh_b10_s0_3edcf4b5/record.json		G1.edgelist digest prefix, taken at backfill time
+rec.b05.backfilled	True	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	3	
+rec.b05.status	exploratory	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	5	
+rec.b05.status_exit	ok	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	154	
+rec.b05.beta	0.0513	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	13	
+rec.b05.seed	0	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	12	
+rec.b05.gae_epochs	600	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	31	
+rec.b05.theta	0.5	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	32	
+rec.b05.eccen_support	all	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	33	
+rec.b05.n_restarts	4	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	29	
+rec.b05.selection	mean_match_cosine	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	35	
+rec.b05.selected_seed	1	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	36	
+rec.b05.seconds	6284.1	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	153	
+rec.b05.matchable_nodes	27606	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	91	
+rec.b05.pair_dir	runs\cit-HepTh_b05_s0	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	116	
+rec.b05.started_utc	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	8	
+rec.b05.git	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	10	
+rec.b05.env	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	11	
+rec.b05.argv	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	9	
+rec.b05.normalize	none	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	28	
+rec.b05.note	Backfilled from <pair>/adv_gd_result.json after the logging policy was introduced. git state, environment and argv at the time of the run are unknown and recorded as null; input digests were taken at backfill time, not at run time. Metrics are as the driver saved them. This is a salvaged result, not a reproducible record.	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	6	
+rec.b05.record_incomplete	git,env,argv,started_utc	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	155	
+rec.b05.outputs	0	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	139	number of output files recorded
+rec.b05.metrics.anchor_precision	0.9848661233993015	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	145	
+rec.b05.metrics.anchors_correct	846	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	144	
+rec.b05.metrics.anchors_found	859	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	143	
+rec.b05.metrics.auc_g1	0.9959800925	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	141	
+rec.b05.metrics.auc_g2	0.99558179	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	142	
+rec.b05.metrics.chi	0.9426573933202926	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	150	
+rec.b05.metrics.correct	26023	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	149	
+rec.b05.metrics.gamma	0.9900700045655152	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	151	
+rec.b05.metrics.mapped	26284	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	148	
+rec.b05.metrics.paper_correct	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	146	
+rec.b05.metrics.paper_found	None	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	147	
+rec.b05.pair_stats.overlap_ratio	0.8994365357593993	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		pair_stats
+rec.b05.pair_stats.shared_edges	316858	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		pair_stats
+rec.b05.pair_stats.edges_a	334229	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		pair_stats
+rec.b05.pair_stats.edges_u	333988	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		pair_stats
+rec.b05.pair_stats.beta	0.0513	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		pair_stats
+rec.b05.restart0	250 anchors, cos 0.8296	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	37	
+rec.b05.restart1	859 anchors, cos 0.9557	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	37	
+rec.b05.restart2	861 anchors, cos 0.9554	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	37	
+rec.b05.restart3	273 anchors, cos 0.8405	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json	37	
+rec.b05.g1_sha	72c687f1	results/runs/backfill_cit-HepTh_b05_s0_db3e0a51/record.json		G1.edgelist digest prefix, taken at backfill time
+idx.b10.line	2	results/runs/index.jsonl	2	backfilled; see record
+idx.b05.line	1	results/runs/index.jsonl	1	backfilled; see record
+git.backfill_added	4b950cb1 2026-10-07 23:31:20 -0400	git log		commit that added the two backfilled records
+later.b10.seed0	chi 0.9165, 839/859	results/runs/20261019T0437Z_cit-HepTh_b10_s0_564c7353/record.json		sweep_nominal/cit-HepTh_b10_s0, gae seed 0
+later.b10.seed1	chi 0.9165, 839/859	results/runs/20261019T0437Z_cit-HepTh_b10_s0_ecd0a6fb/record.json		sweep_nominal/cit-HepTh_b10_s0, gae seed 0
+later.b10.seed2	chi 0.9165, 839/859	results/runs/20261019T0442Z_cit-HepTh_b10_s0_9c2d6dc3/record.json		sweep_nominal/cit-HepTh_b10_s0, gae seed 0
+later.b10.seed3	chi 0.9151, 833/857	results/runs/20261019T0442Z_cit-HepTh_b10_s0_9e618cc8/record.json		sweep_nominal/cit-HepTh_b10_s0, gae seed 0
+later.b10.n	4	results/runs		adv_gd records, gae seed 0
+later.b10.mean_chi	0.9161	computed		mean chi of align seeds 0-3
+later.b10.mean_prec	0.9755	computed		mean anchor precision of align seeds 0-3
+later.b10.pair_stats	beta 0.1, shared 284853, overlap 0.8086, matchable 27444	results/runs/20261019T0437Z_cit-HepTh_b10_s0_564c7353/record.json		pair_stats of the cluster pair
+later.b10.g1_sha	e4c18d1d	results/runs		G1.edgelist digest prefix of the cluster pair
+later.b10.same_counts_as_backfill	yes	computed		edge and node counts equal to the backfill pair
+later.b05.seed0	chi 0.9428, 864/874	results/runs/20261012T0238Z_cit-HepTh_b05_s0_9b068680/record.json		sweep_divergence/cit-HepTh_b05_s0, gae seed 0
+later.b05.seed1	chi 0.9424, 858/870	results/runs/20261012T0241Z_cit-HepTh_b05_s0_1ce44225/record.json		sweep_divergence/cit-HepTh_b05_s0, gae seed 0
+later.b05.seed2	chi 0.9417, 856/868	results/runs/20261012T0241Z_cit-HepTh_b05_s0_ad1fcd8b/record.json		sweep_divergence/cit-HepTh_b05_s0, gae seed 0
+later.b05.seed3	chi 0.9424, 859/873	results/runs/20261012T0244Z_cit-HepTh_b05_s0_4dae9ed0/record.json		sweep_divergence/cit-HepTh_b05_s0, gae seed 0
+later.b05.n	4	results/runs		adv_gd records, gae seed 0
+later.b05.mean_chi	0.9423	computed		mean chi of align seeds 0-3
+later.b05.mean_prec	0.9862	computed		mean anchor precision of align seeds 0-3
+later.b05.pair_stats	beta 0.051317, shared 316847, overlap 0.8994, matchable 27605	results/runs/20261012T0238Z_cit-HepTh_b05_s0_9b068680/record.json		pair_stats of the cluster pair
+later.b05.g1_sha	a9e393fc	results/runs		G1.edgelist digest prefix of the cluster pair
+later.b05.same_counts_as_backfill	no	computed		edge and node counts equal to the backfill pair
+mach.15f5b59e	2026-10-08T02:47:11+00:00; exit ok; logging machinery check, not a result: adv_steps 20 and one restart; NVIDIA GeForce RTX 5070 Laptop GPU; torch 2.12.0.dev20260329+cu128; git 26e58ba3; inputs equal to backfill b10: yes	results/runs/20261008T0247Z_cit-HepTh_b10_s0_15f5b59e/record.json		Windows-11-10.0.26200-SP0
+mach.0e618028	2026-10-08T02:48:29+00:00; exit ok; logging machinery check of the phase 3 artifact path, not a result; NVIDIA GeForce RTX 5070 Laptop GPU; torch 2.12.0.dev20260329+cu128; git 26e58ba3; inputs equal to backfill b10: yes	results/runs/20261008T0248Z_cit-HepTh_b10_s0_0e618028/record.json		Windows-11-10.0.26200-SP0
+mach.69d6f7a1	2026-10-08T02:48:01+00:00; exit error; deliberate failure: does a crashed run still leave a record; NVIDIA GeForce RTX 5070 Laptop GPU; torch 2.12.0.dev20260329+cu128; git 26e58ba3; inputs equal to backfill b10: yes	results/runs/20261008T0248Z_cit-HepTh_b10_s0_69d6f7a1/record.json		Windows-11-10.0.26200-SP0
+book.L1_1.prec	0.9755	exp_L1_1.tex	121	Adv-GD precision, nominal 0.1, pair seed 0, mean of align seeds 0-3
+book.L1_1.chi	0.9161	exp_L1_1.tex	121	Adv-GD chi, same cell
+book.L1.chi	0.942	exp_L1.tex	132	Adv-GD chi, divergence 0.1 (pair b05_s0), mean of align seeds 0-3
+book.L1.anchors	859/871	exp_L1.tex	110	correct/found, mean of align seeds 0-3
+book.L1.prec	0.986	exp_L1.tex	110	precision
+book.E3.chiA	0.9161	exp_E3.tex	203	arm A (Adv-GD) chi at b10_s0
+book.E3.chiA_gae	0.9161,0.9177,0.9179	exp_E3.tex	334	arm A chi at GAE seeds 0, 1, 2
+book.L2.basin	44/72 at noised beta, 2/7 at beta 0, Fisher p 0.12	exp_L2.tex	281	good-basin outcomes
+book.L2.selection	confirmed	exp_L2.tex	348	restart selection by mean cosine
+book.L2.retrain	different embeddings	exp_L2.tex	357	GAE retrain at the same seed
+book.L2.epochs	478/848	exp_L2.tex	366	L0 ceiling found counts, quoted
+diff.L1_1.chi	+0.0030	computed		exp_L1_1.tex:121 minus REC b10 chi
+diff.L1_1.prec	+0.0048	computed		exp_L1_1.tex:121 minus REC b10 anchor_precision
+diff.E3.chiA	+0.0030	computed		exp_E3.tex:203 minus REC b10 chi
+diff.E3.chiA_gae	+0.0030,+0.0046,+0.0048	computed		exp_E3.tex:334 minus REC b10 chi
+diff.L1.chi	-0.0007	computed		exp_L1.tex:132 minus REC b05 chi
+diff.L1.prec	+0.0011	computed		exp_L1.tex:110 minus REC b05 anchor_precision
+diff.rec_vs_prot.b10.chi	+0.0001	computed		REC b10 chi minus protocol 0.913
+diff.rec_vs_prot.b05.chi	-0.0003	computed		REC b05 chi minus protocol 0.943
+diff.gae.auc	+0.008	computed		AUC 600 minus AUC 200 epochs
+diff.perfect_gain	+0.0024	computed		perfect anchors chi (theta 0.5, all) minus REC b10 chi
+meth.ceiling_200_epochs	present	meth_advgd.tex	141	ceiling, 200 epochs
+meth.grid_none_and_renorm	present	meth_advgd.tex	190	grid none and renorm
+meth.grid_centering	present	meth_advgd.tex	191	grid centering
+meth.seed_table	present	meth_advgd.tex	281	seed table
+meth.selection_criterion	present	meth_advgd.tex	282	selection criterion
+meth.perfect_anchors_all	present	meth_advgd.tex	355	perfect anchors, all
+meth.hash-seed_check	present	meth_advgd.tex	61	hash-seed check
+ldev.measured	0.9682	src/beta_noise_generator/perturbation_protocol.md	86	edge overlap of data/labeled_dev
+ldev.predicted	0.9685	src/beta_noise_generator/perturbation_protocol.md	87	predicted from the effective beta
+ldev.effective_rates	2.2% G1, 1.0% G2	src/beta_noise_generator/perturbation_protocol.md	150	effective deletion rates (also in meth_data.tex:51)
+diff.ldev	+0.0003	computed		labeled_dev predicted minus measured
+ldev.both_dirs	84.2%	src/beta_noise_generator/perturbation_protocol.md	147	surviving undirected edges with both directions
+ldev.added	fbf6bc09 2026-10-06 11:36:11 -0400	git log		commit that added the document with these lines
+ldev.in_logbook	none	overleaf_writeups/**/*.tex		files other than exp_L0.tex holding 0.9682 or 84.2
+pol.n	110	docs/experiment_logging_policy.md	316	baseline_centrality records analysed
+pol.survive	28	docs/experiment_logging_policy.md	318	chi >= 0.7137
+pol.survive_min	0.7137	docs/experiment_logging_policy.md	318	
+pol.collapse	82	docs/experiment_logging_policy.md	318	
+pol.collapse_max	0.0082	docs/experiment_logging_policy.md	319	
+pol.low	65 records at overlap <= 0.6985, chi <= 0.0062	docs/experiment_logging_policy.md	320	
+pol.o8994	all 5 survive at 0.8994, chi 0.78-0.87	docs/experiment_logging_policy.md	321	
+pol.o1	20 records, 16 survive, 4 k_core failures, chi <= 0.0004	docs/experiment_logging_policy.md	323	
+pol.band	0.7985-0.8108: 7 of 20 survive	docs/experiment_logging_policy.md	324	
+pol.band_measure	degree 3, eigenvector 2, pagerank 1, k_core 1, k_truss 0 (of 4)	docs/experiment_logging_policy.md	324	lines 324-325
+pol.mapped	survivors 24,230-26,679, collapsed 1,306-4,544	docs/experiment_logging_policy.md	336	lines 336-337
+pol.pure	0.977 at 1.0 to 0.0051 and 0.0030 at 0.8994; <= 0.0051 below 1.0	docs/experiment_logging_policy.md	340	lines 340-341
+pol.stage0	sweep 1  stage 0  +0 -> 1,000 mapped	docs/experiment_logging_policy.md	330	
+pol.added	a679cf9c 2026-10-22 11:59:23 -0400	git log -S		commit that added the 110-record text
+re.n	110	results/runs (recomputed)		baseline_centrality_{5 measures}, started before 2026-10-22T15:59:23 UTC
+re.survive	28 (min chi 0.7137)	results/runs (recomputed)		chi >= 0.5
+re.collapse	82 (max chi 0.0082)	results/runs (recomputed)		chi < 0.5
+re.between	0	results/runs (recomputed)		chi in [0.01, 0.70)
+re.low	65 records, 0 survive, max chi 0.0062	results/runs (recomputed)		overlap <= 0.6985
+re.o8994	5 records, 5 survive, chi 0.7800-0.8667	results/runs (recomputed)		overlap 0.8994
+re.o1	20 records, 16 survive, failures k_core, max failed chi 0.0004	results/runs (recomputed)		overlap 1.0
+re.band	7 of 20 survive	results/runs (recomputed)		overlap 0.7985-0.8108
+re.band_measure	degree 3/4, eigenvector 2/4, k_core 1/4, k_truss 0/4, pagerank 1/4	results/runs (recomputed)		survivors per measure in the band
+re.mapped	survivors 24230-26679, collapsed 1306-4544	results/runs/*/stderr.log (recomputed)		last '-> N mapped' of each stderr.log
+re.stage0	110 of 110 first lines are 'sweep 1 stage 0 +0 -> 1,000 mapped'; max stage-0 addition 0	results/runs/*/stderr.log (recomputed)		first sweep line, whitespace collapsed
+re.pure	eigenvector 0.9763/0.9767/0.9771, pagerank 0.9766/0.9770/0.9770 at 1.0; eigenvector 0.0051, pagerank 0.0030 at 0.8994; max below 1.0 0.0051	results/runs (recomputed)		pure_chi
+sacct.1006_1007	49534 bash TIMEOUT 2026-10-06T19:35:43; 49535 bash TIMEOUT 2026-10-07T07:40:39; 49536 bash TIMEOUT 2026-10-07T11:44:23; 49615 other_project FAILED 2026-10-07T13:54:19; 49616 other_project FAILED 2026-10-07T13:54:19; 49617 other_project CANCELLED 2026-10-07T13:40:17; 49618 other_project FAILED 2026-10-07T15:47:46; 49619 other_project FAILED 2026-10-07T15:47:46; 49775 bash COMPLETED 2026-10-07T16:33:24; 49799 other_project COMPLETED 2026-10-07T18:27:24; 49800 other_project COMPLETED 2026-10-07T18:27:24; 49820 bash FAILED 2026-10-07T19:12:08; 49821 bash TIMEOUT 2026-10-07T19:37:16; 49911 bash TIMEOUT 2026-10-07T23:19:33; 49912 bash OUT_OF_MEMORY 2026-10-07T23:42:01; 49913 bash OUT_OF_MEMORY 2026-10-07T23:45:15	sacct export		jobs started 2026-10-06 and 2026-10-07 (local time)
+sacct.adv_named_before_1008	0	sacct export		jobs before 2026-10-08 with adv, gd or gae in the name
+raw.logs_earliest	20261008T060850Z	/data/mmyatmau/Graph-De-Anonymization/logs		earliest time stamp in a job-log name
+raw.runs_pre_1008	0	runs/**/adv_gd_result*.json		result files older than 2026-10-08
+raw.git_result_files	none	git log --all		commits that touched an adv_gd_result file

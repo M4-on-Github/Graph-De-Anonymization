@@ -1,0 +1,7 @@
+run_id	kind	status	status_exit	started_utc	platform	host	git_head	note	anchors_correct	anchors_found	chi	git_commit_that_added_it
+20261008T0247Z_cit-HepTh_b10_s0_15f5b59e	adv_gd	exploratory	ok	2026-10-08T02:47:11+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	logging machinery check, not a result: adv_steps 20 and one restart	0	233		4b950cb1 2026-10-07 23:31:20 -0400
+20261008T0248Z_cit-HepTh_b10_s0_0e618028	adv_gd	exploratory	ok	2026-10-08T02:48:29+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	logging machinery check of the phase 3 artifact path, not a result	0	233	0.0	4b950cb1 2026-10-07 23:31:20 -0400
+20261008T0248Z_cit-HepTh_b10_s0_69d6f7a1	adv_gd	exploratory	error	2026-10-08T02:48:01+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	deliberate failure: does a crashed run still leave a record				4b950cb1 2026-10-07 23:31:20 -0400
+20261008T0314Z_cit-HepTh_b10_s0_1361c608	perturbation	confirmatory	ok	2026-10-08T03:14:32+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	provenance wiring check: deliberate collision, 2% sample				4b950cb1 2026-10-07 23:31:20 -0400
+20261008T0314Z_cit-HepTh_b10_s0_3bfae568	perturbation	confirmatory	ok	2026-10-08T03:14:20+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	provenance wiring check: 5% node sample				4b950cb1 2026-10-07 23:31:20 -0400
+20261008T0314Z_probe_reject_b10_s0_df2a676d	perturbation	confirmatory	verify_failed	2026-10-08T03:14:55+00:00	Windows-11-10.0.26200-SP0	M4	26e58ba39f30	unit check of the rejected-draw record path				4b950cb1 2026-10-07 23:31:20 -0400

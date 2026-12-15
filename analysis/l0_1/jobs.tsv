@@ -1,0 +1,28 @@
+job	name	array_rows	states	first_start_utc	last_end_utc	nodes	scope
+49915	build_gda	1	COMPLETED 1	2026-10-08 04:07:33	2026-10-08 04:12:30	pleiades-1-3	in entry
+49917	gda_generate	1	FAILED 1	2026-10-08 04:40:34	2026-10-08 04:40:35	pleiades-1-3	in entry
+49920	gda_generate	1	COMPLETED 1	2026-10-08 04:42:34	2026-10-08 04:44:31	pleiades-1-3	in entry
+49921	gda_sb	144	COMPLETED 132; FAILED 12	2026-10-08 04:44:31	2026-10-08 05:20:12	pleiades-0-17,pleiades-0-23,pleiades-1-3	in entry
+49922	gda_sf	30	CANCELLED 24; FAILED 6	2026-10-08 04:44:31	2026-10-08 04:47:48	pleiades-0-17,pleiades-0-23	in entry
+49985	build_gda	1	COMPLETED 1	2026-10-08 04:48:29	2026-10-08 05:17:46	pleiades-0-23	in entry
+50101	gda_sf	30	COMPLETED 30	2026-10-08 05:18:27	2026-10-08 13:16:48	pleiades-0-17,pleiades-0-23,pleiades-1-3	in entry
+50138	gda_gen	1	COMPLETED 1	2026-10-08 06:08:50	2026-10-08 06:09:43	pleiades-0-17	in entry
+50139	gda_adv	24	COMPLETED 2; FAILED 22	2026-10-08 06:09:43	2026-10-08 06:27:52	pleiades-0-23,pleiades-1-3	in entry
+50140	gda_abl	6	FAILED 6	2026-10-08 06:21:09	2026-10-08 06:22:33	pleiades-1-3	in entry
+50141	gda_bl_sf	6	COMPLETED 6	2026-10-08 06:09:52	2026-10-08 06:26:28	pleiades-0-17	in entry
+50142	gda_bl_ir	6	COMPLETED 6	2026-10-08 06:09:52	2026-10-08 06:20:22	pleiades-0-17,pleiades-0-23	in entry
+50186	gda_bl_cr	6	COMPLETED 5; FAILED 1	2026-10-08 07:07:55	2026-10-08 07:37:04	pleiades-0-17	in entry
+50187	gda_bl_cc	6	COMPLETED 6	2026-10-08 07:07:55	2026-10-08 07:18:50	pleiades-0-17	in entry
+50199	gda_adv	22	COMPLETED 22	2026-10-08 13:55:50	2026-10-08 14:47:29	pleiades-0-23	in entry
+50200	gda_adv	6	COMPLETED 6	2026-10-08 14:42:10	2026-10-08 14:53:04	pleiades-0-23	in entry
+49911	bash	1	TIMEOUT 1	2026-10-08 03:19:33	2026-10-08 07:19:48	pleiades-1-3	other
+49912	bash	1	OUT_OF_MEMORY 1	2026-10-08 03:42:01	2026-10-08 03:45:01	pleiades-1-3	other
+49913	bash	1	OUT_OF_MEMORY 1	2026-10-08 03:45:15	2026-10-08 04:06:07	pleiades-1-3	other
+49914	bash	1	OUT_OF_MEMORY 1	2026-10-08 04:06:21	2026-10-08 06:11:10	pleiades-1-3	other
+50128		0					other
+50129		0					other
+50130		0					other
+50131		0					other
+50154	bash	1	CANCELLED 1	2026-10-08 06:11:37	2026-10-08 06:11:37		other
+50155	bash	1	FAILED 1	2026-10-08 06:22:19	2026-10-09 00:48:52	pleiades-1-3	other
+50198	bash	1	TIMEOUT 1	2026-10-08 12:58:29	2026-10-08 16:58:54	pleiades-1-3	other

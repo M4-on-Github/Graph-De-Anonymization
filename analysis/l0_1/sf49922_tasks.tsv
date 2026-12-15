@@ -1,0 +1,31 @@
+task	method	beta_nominal	slurm_state	node	start_utc	end_utc	commit	log_exists	error_or_cancel_line	source
+0	pagerank	0.0	FAILED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:44:40	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_0.err:28
+1	eigen	0.0	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49948 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_1.err:3
+2	degree	0.0	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49949 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_2.err:3
+3	k-core	0.0	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49950 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_3.err:2
+4	k-truss	0.0	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49951 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_4.err:2
+5	pagerank	0.1	FAILED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:44:42	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_5.err:28
+6	eigen	0.1	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49953 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_6.err:3
+7	degree	0.1	CANCELLED	pleiades-0-17	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49954 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_7.err:3
+8	k-core	0.1	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49955 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_8.err:2
+9	k-truss	0.1	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49956 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_9.err:2
+10	pagerank	0.2	FAILED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:44:45	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_10.err:28
+11	eigen	0.2	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49958 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_11.err:3
+12	degree	0.2	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49959 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_12.err:3
+13	k-core	0.2	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49960 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_13.err:2
+14	k-truss	0.2	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49961 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_14.err:2
+15	pagerank	0.3	FAILED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:44:45	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_15.err:28
+16	eigen	0.3	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49963 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_16.err:3
+17	degree	0.3	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49964 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_17.err:3
+18	k-core	0.3	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49965 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_18.err:3
+19	k-truss	0.3	CANCELLED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49966 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_19.err:2
+20	pagerank	0.4	FAILED	pleiades-0-23	2026-10-08 04:44:31	2026-10-08 04:44:42	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_20.err:28
+21	eigen	0.4	CANCELLED	pleiades-0-17	2026-10-08 04:44:43	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49968 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_21.err:3
+22	degree	0.4	CANCELLED	pleiades-0-17	2026-10-08 04:44:43	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49969 ON pleiades-0-17 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_22.err:3
+23	k-core	0.4	CANCELLED	pleiades-0-23	2026-10-08 04:44:46	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49970 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_23.err:3
+24	k-truss	0.4	CANCELLED	pleiades-0-23	2026-10-08 04:44:46	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49971 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_24.err:2
+25	pagerank	0.5	FAILED	pleiades-0-23	2026-10-08 04:44:46	2026-10-08 04:44:55	8965046	yes	ModuleNotFoundError: No module named 'scipy'	gda_sf_49922_25.err:28
+26	eigen	0.5	CANCELLED	pleiades-0-23	2026-10-08 04:44:55	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49973 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_26.err:3
+27	degree	0.5	CANCELLED	pleiades-0-23	2026-10-08 04:45:13	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49974 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_27.err:3
+28	k-core	0.5	CANCELLED	pleiades-0-23	2026-10-08 04:45:13	2026-10-08 04:47:48	8965046	yes	slurmstepd: error: *** JOB 49975 ON pleiades-0-23 CANCELLED AT 2026-10-08T00:47:48 ***	gda_sf_49922_28.err:3
+29	k-truss	0.5	CANCELLED	None assigned	2026-10-08 04:47:48	2026-10-08 04:47:48		no		
