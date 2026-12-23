@@ -42,6 +42,13 @@ in a fixed order: number of features descending, then mask descending
 --feature-subsets 6 5 keeps those sizes only. --entry G7 puts "G7" in place of
 "G5" in the record notes.
 
+G9 controlled-start rows, side B: T_k{k}_m{m}_d{d}, default arm B seeded with the
+first k pairs of C_d (true pairs of the arm C seed set) and the first m of W_d
+(wrong pairs inside the pools), from <pair>/g9_seeds/T_k{k}_m{m}_d{d}.txt made in
+the task (GROUND TRUTH, controls; scripts/g5_seed_files.py, START_GRID).
+--start-grid appends the 23 (k, m) rows of each draw of --draws (default 0 1 2)
+to --rows, by draw, then k, then m.
+
 The plan is beta x pair seed (beta-major), rebuilt identically by every array task
 from the same flags; --task-id indexes it. Side B refuses to start (exit 7, no
 record) when --device cuda is given and torch sees no CUDA, and checks again
@@ -131,6 +138,11 @@ def feature_subset_rows(sizes=None) -> list:
 
 
 def row_desc(side: str, row: str) -> str:
+    if row.startswith("T_"):
+        from g5_seed_files import start_row_cell
+        k, m, d = start_row_cell(row)
+        return (f"start: the first {k} pairs of C_{d} (true pairs of the arm C seed "
+                f"set) + the first {m} of W_{d} (wrong pairs in the pools), draw {d}")
     if row.startswith("F"):
         feats = ", ".join(feature_row_features(row))
         return (f"features {feats}" if side == "C" else
@@ -169,7 +181,7 @@ def build_plan(args) -> list:
 
 def _note(args, cell, row, desc) -> str:
     gt = " GROUND-TRUTH CONTROL (seeds built from the ground truth);" \
-        if row in GROUND_TRUTH_ROWS else ""
+        if row in GROUND_TRUTH_ROWS or row.startswith("T_") else ""
     return ((args.note + " | ") if args.note else "") + (
         f"{args.entry} stage {args.stage} row {row}: {desc};{gt} pair {cell['pair'].name}, "
         f"nominal beta {cell['beta']}, pair seed {cell['pair_seed']}, driver task "
@@ -244,6 +256,11 @@ def run_b(args, cell, rows) -> int:
         if f_rows:      # G7: one seed file per feature subset, <pair>/g7_seeds/
             seed_paths.update(g5_seed_files.write_feature_seed_files(
                 pair, args.dataset, f_rows, loaded=loaded))
+        t_rows = {r: g5_seed_files.start_row_cell(r) for r in rows
+                  if r.startswith("T_")}
+        if t_rows:      # G9: the controlled starts, <pair>/g9_seeds/
+            seed_paths.update(g5_seed_files.write_start_seed_files(
+                pair, args.dataset, t_rows, loaded=loaded))
     except w_control.ControlError as exc:
         print(f"ABORT ({type(exc).__name__}): {exc}", file=sys.stderr)
         return exc.exit_code
@@ -255,7 +272,7 @@ def run_b(args, cell, rows) -> int:
             print(f"ABORT (DeviceUnavailable) before row {row}: CUDA is gone",
                   file=sys.stderr)
             return 7
-        spec = B_ROWS.get(row, {"seed_row": row})      # an F row: its seed file
+        spec = B_ROWS.get(row, {"seed_row": row})      # an F or T row: its seed file
         kw = {k: v for k, v in spec.items() if k != "seed_row"}
         if "seed_row" in spec:
             kw["seed_file"] = seed_paths[spec["seed_row"]]
@@ -297,6 +314,12 @@ def make_parser() -> argparse.ArgumentParser:
                     help="G7: append the F rows (all 57, or those with K features, "
                          "K in 2-6) to --rows, by size descending, then mask "
                          "descending.")
+    ap.add_argument("--start-grid", action="store_true",
+                    help="G9, side B: append the controlled-start rows "
+                         "T_k<k>_m<m>_d<d> (23 per draw; seeds built from the "
+                         "ground truth) to --rows, by draw, then k, then m.")
+    ap.add_argument("--draws", type=int, nargs="+", default=None,
+                    help="G9: the draws of --start-grid (default 0 1 2).")
     ap.add_argument("--entry", default="G5",
                     help="Log entry named in the record notes (default G5).")
     ap.add_argument("--dataset", default="hepth", choices=sorted(PARENTS))
@@ -336,6 +359,12 @@ def main(argv=None) -> int:
                 ap.error("--feature-subsets takes 'all' or sizes in 2-6, got "
                          f"{args.feature_subsets}")
         rows = list(args.rows or []) + feature_subset_rows(sizes)
+    if args.draws is not None and not args.start_grid:
+        ap.error("--draws needs --start-grid")
+    if args.start_grid:
+        from g5_seed_files import START_DRAWS, start_rows
+        rows = (list(rows) if args.rows or args.feature_subsets else []) + list(
+            start_rows(args.draws if args.draws is not None else START_DRAWS))
     if not rows:
         ap.error("stage 3 has no default rows: pass --rows")
     known = C_DESC if args.side == "C" else B_DESC
@@ -345,12 +374,22 @@ def main(argv=None) -> int:
                 feature_row_features(r)
             except ValueError as exc:
                 ap.error(str(exc))
-    bad = [r for r in rows if r not in known and not r.startswith("F")]
+    t_rows = [r for r in rows if r.startswith("T_")]
+    if t_rows and args.side != "B":
+        ap.error("the G9 start rows T_k<k>_m<m>_d<d> are rows of side B")
+    if t_rows:
+        from g5_seed_files import start_row_cell
+        for r in t_rows:
+            try:
+                start_row_cell(r)
+            except ValueError as exc:
+                ap.error(str(exc))
+    bad = [r for r in rows if r not in known and not r.startswith(("F", "T_"))]
     if bad:
         ap.error(f"rows {bad} are not rows of side {args.side} ({', '.join(known)})")
-    dup = sorted({r for r in rows if r.startswith("F") and rows.count(r) > 1})
+    dup = sorted({r for r in rows if r.startswith(("F", "T_")) and rows.count(r) > 1})
     if dup:
-        ap.error(f"feature-subset rows given twice: {dup}")
+        ap.error(f"feature-subset or start rows given twice: {dup}")
     cells = build_plan(args)
 
     if args.plan or args.task_id is None:
