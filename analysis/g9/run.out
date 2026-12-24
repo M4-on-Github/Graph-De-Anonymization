@@ -1,0 +1,9 @@
+records 621, valid cells 621 of 621, invalid 0, missing 0, duplicates 0
+seconds sum 2412.3 (0.6701 GPU-h)
+fig2 beta 0.1: \draw plot coordinates {(0,0.0000) (1,0.0000) (2,0.0370) (3,0.3333) (4,0.6667) (5,0.9630) (6,1.0000) (7,1.0000)};
+fig2 beta 0.3: \draw plot coordinates {(0,0.0000) (1,0.0000) (2,0.0370) (3,0.3333) (4,0.5926) (5,0.9259) (6,1.0000) (7,1.0000)};
+fig2 beta 0.5: \draw plot coordinates {(0,0.0000) (1,0.0000) (2,0.0000) (3,0.3333) (4,0.5556) (5,0.9630) (6,1.0000) (7,1.0000)};
+verdicts at 0.5: {"T1": true, "T2": false, "T2 lean": false, "T3": false, "T4": false, "T5": false, "T5 lean": false}
+cut 0.25: takeoff 334, change 17, predictions that change ['T2', 'T3']
+cut 0.75: takeoff 309, change 8, predictions that change []
+checks: OK

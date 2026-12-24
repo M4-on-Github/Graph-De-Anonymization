@@ -1,0 +1,20 @@
+phase 1: cached embeddings (read only)
+  z1 84d90805  z2 31385a06
+  hash rule: pass  (4 align-seed records, seeds [0, 1, 2, 3], flags [])
+  reconstruction AUC  G1 0.9967  G2 0.9965
+W_0 source: composite_centrality_anchors
+  G5 row T_k0_m500_d2: seeds read from the seed file
+  seed pairs 0/500  precision 0.0000
+phase 2: refinement from W_0
+W_0: Procrustes fit to 500 seed pairs
+    refine 0/5  anchors 246  mean cosine 0.5933
+    refine 1/5  anchors 243  mean cosine 0.7160
+    refine 2/5  anchors 245  mean cosine 0.7516
+    refine 3/5  anchors 254  mean cosine 0.7808
+    refine 4/5  anchors 255  mean cosine 0.7962
+    refine 5/5  anchors 274  mean cosine 0.8003
+phase 3: not run (--phases 12)
+
+  seed pairs       0/500  precision 0.0000
+  anchors (final)  1/274  precision 0.0036
+  4s total

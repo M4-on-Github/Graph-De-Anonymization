@@ -1,0 +1,4 @@
+cut	takeoff_of_cells	n_cells	change_class_vs_0.5	predictions_that_change	verdicts	kstar_0.1/0.3/0.5
+0.5	317	621			{"T1": true, "T2": false, "T2 lean": false, "T3": false, "T4": false, "T5": false, "T5 lean": false}	100 / 100 / 100
+0.25	334	621	17	T2 T3	{"T1": true, "T2": true, "T2 lean": false, "T3": true, "T4": false, "T5": false, "T5 lean": false}	50 / 100 / 50
+0.75	309	621	8	none	{"T1": true, "T2": false, "T2 lean": false, "T3": false, "T4": false, "T5": false, "T5 lean": false}	100 / 100 / 100

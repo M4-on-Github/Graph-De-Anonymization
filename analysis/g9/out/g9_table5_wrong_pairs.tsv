@@ -1,0 +1,22 @@
+quantity	value
+matched cells	108
+takeoff at m=0 only	31
+takeoff at m=500 only	0
+both	77
+neither	0
+McNemar exact two-sided p	9.313225746154785e-10
+mean s(500)-s(0) cit-HepTh_b10_s0	-0.2540
+mean s(500)-s(0) cit-HepTh_b10_s1	-0.2704
+mean s(500)-s(0) cit-HepTh_b10_s2	-0.2744
+mean s(500)-s(0) cit-HepTh_b30_s0	-0.3396
+mean s(500)-s(0) cit-HepTh_b30_s1	-0.2530
+mean s(500)-s(0) cit-HepTh_b30_s2	-0.3513
+mean s(500)-s(0) cit-HepTh_b50_s0	-0.2914
+mean s(500)-s(0) cit-HepTh_b50_s1	-0.2716
+mean s(500)-s(0) cit-HepTh_b50_s2	-0.2499
+median	-0.2716
+min	-0.3513
+max	-0.2499
+sum	-2.5555
+sign-flip patterns with |sum| >= observed	2 of 512
+sign-flip exact two-sided p	0.0039

@@ -1,0 +1,17 @@
+{
+  "run_id": "20261224T0002Z_cit-HepTh_b10_s0_3c5c4520",
+  "started_utc": "2026-12-24T00:02:37+00:00",
+  "kind": "adv_gd_w_control_ablation",
+  "pair": "cit-HepTh_b10_s0",
+  "status": "exploratory",
+  "status_exit": "ok",
+  "seed": 0,
+  "beta": 0.1,
+  "n_restarts": null,
+  "anchor_precision": 0.9754959159859977,
+  "chi": null,
+  "gamma": null,
+  "seconds": 3.7,
+  "git": "606a88ce7e87",
+  "note": "G9 stage 1 row T_k200_m500_d1: start: the first 200 pairs of C_1 (true pairs of the arm C seed set) + the first 500 of W_1 (wrong pairs in the pools), draw 1; GROUND-TRUTH CONTROL (seeds built from the ground truth); pair cit-HepTh_b10_s0, nominal beta 0.1, pair seed 0, driver task 0"
+}
